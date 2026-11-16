@@ -76,7 +76,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(26, 26, 26, 0.8));
+  background: linear-gradient(135deg, rgba(var(--color-gold-rgb), 0.9), rgba(18, 16, 28, 0.8));
   display: flex;
   align-items: center;
   justify-content: center;

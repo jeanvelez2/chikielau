@@ -1,0 +1,182 @@
+/* ===== Review list: a ledger of reviews (title, verdict, rating, genre) ===== */
+.latest-reviews {
+  padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+}
+
+.latest-reviews__inner {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.latest-reviews__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.latest-reviews__header .section-title {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-black-tertiary);
+}
+
+.review-row[hidden] {
+  display: none;
+}
+
+.review-row {
+  display: grid;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-black-tertiary);
+}
+
+.review-row__title {
+  font-size: var(--font-size-h4);
+  font-style: italic;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.review-row__title a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.review-row__title a:hover,
+.review-row__title a:focus {
+  color: var(--color-gold-light);
+  text-decoration: underline;
+}
+
+.review-row__author {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+.review-row__verdict {
+  max-width: 62ch;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.review-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.review-row__genre {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .review-row {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: var(--spacing-xl);
+  }
+
+  .review-row__meta {
+    align-items: flex-start;
+  }
+}
+
+.review-row__date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Search and genre filter on the review list page */
+.review-search {
+  max-width: 28rem;
+  margin-top: var(--spacing-md);
+}
+
+.review-search input {
+  width: 100%;
+  height: var(--input-height);
+  padding: var(--input-padding);
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: var(--border-width) solid var(--input-border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-md);
+}
+
+.review-search input:focus {
+  outline: none;
+  border-color: var(--input-focus-border-color);
+}
+
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.genre-filter__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.genre-filter__link:hover,
+.genre-filter__link:focus {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.genre-filter__link[aria-current] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  border-bottom-color: var(--color-gold-primary);
+}
+
+.review-count {
+  min-height: 1.5em;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Typeset cover: used until a photo of the book is added */
+.typeset-cover {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--spacing-sm);
+  background: linear-gradient(160deg, var(--color-black-tertiary), var(--color-black-primary));
+  border: 1px solid rgba(var(--color-gold-rgb), 0.45);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.typeset-cover__title {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--color-cream-primary);
+}
+
+.typeset-cover__author {
+  font-size: var(--font-size-sm);
+  color: var(--color-gold-primary);
+}

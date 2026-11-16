@@ -2,38 +2,46 @@
 
 ## Color Tokens
 
-All colors are defined as CSS custom properties in `css/variables.css`.
+All colors are defined as CSS custom properties in `css/variables.css`. Direction: night sky and parchment. Gold is used sparingly (logo, rating stars, primary button, links, active nav). Token names keep the original "black / gold / cream" vocabulary. Never hardcode these values in `css/modules/*.css`.
 
-### Brand Colors
+### Brand Colors (dark theme, default)
 | Token | Value | Usage |
 |---|---|---|
-| `--color-black-primary` | #1A1A1A | Page backgrounds |
-| `--color-black-secondary` | #2C2C2C | Cards, inputs, secondary surfaces |
-| `--color-gold-primary` | #D4AF37 | Accent, links, buttons, highlights |
-| `--color-gold-light` | #F4E4C1 | Hover states, subtle gold accents |
-| `--color-cream-primary` | #FFF8E7 | Primary text |
-| `--color-cream-secondary` | #F5F5DC | Secondary light text |
-| `--color-neutral-warm-1` | #D7CCC8 | Secondary text |
-| `--color-neutral-warm-2` | #BCAAA4 | Muted text, captions |
+| `--color-black-primary` | #12101C | Midnight ink: page background |
+| `--color-black-secondary` | #231E33 | Dusk plum: raised surfaces, inputs |
+| `--color-black-tertiary` | #322B47 | Borders and dividers |
+| `--color-gold-primary` | #C9A24A | Foil gold: accent, links, primary button |
+| `--color-gold-rgb` | 201, 162, 74 | For `rgba(var(--color-gold-rgb), alpha)` |
+| `--color-gold-light` | #E6CB86 | Hover states |
+| `--color-cream-primary` | #EFE6D3 | Parchment: primary text |
+| `--color-cream-secondary` | #E4DAC4 | Secondary light text |
+| `--color-neutral-warm-1` | #B9B6C9 | Moon silver: secondary text |
+| `--color-neutral-warm-2` | #9C98B0 | Muted text, captions |
 
 ### Semantic Aliases
 | Token | Maps to | Purpose |
 |---|---|---|
-| `--color-text-primary` | #FFF8E7 | Body text |
-| `--color-text-secondary` | #D7CCC8 | Subtitles, metadata |
-| `--color-text-muted` | #BCAAA4 | Captions, hints |
-| `--color-background-primary` | #1A1A1A | Page background |
-| `--color-background-secondary` | #2C2C2C | Card/section background |
-| `--color-accent` | #D4AF37 | Interactive elements |
-| `--color-error` | #D4AF37 | Error states (gold for brand consistency) |
-| `--color-success` | #D4AF37 | Success states (gold for brand consistency) |
+| `--color-text-primary` | #EFE6D3 | Body text |
+| `--color-text-secondary` | #B9B6C9 | Subtitles, metadata |
+| `--color-text-muted` | #9C98B0 | Captions, hints |
+| `--color-background-primary` | #12101C | Page background |
+| `--color-background-secondary` | #231E33 | Card/section background |
+| `--color-section-bg`, `-alt`, `-strong` | translucent plum/ink | Section backgrounds over the starfield |
+| `--color-accent` | #C9A24A | Interactive elements |
+| `--color-error` | #E07A83 | Error states (ember rose), always paired with a leading icon |
+| `--color-success` | #C9A24A | Success states, always paired with a leading icon |
+
+### Light theme (`[data-theme="light"]`, parchment)
+Same token names, light values, defined in `css/modules/base.css`: page #EFE6D3, surfaces #E4D9C0, text #1A1726, gold #6F5614, error #A8323F. The footer and cover/image overlays re-scope the dark tokens so they stay dark.
 
 ## Typography
 
 | Token | Value | Usage |
 |---|---|---|
-| `--font-primary` | 'Playfair Display', Georgia, serif | Headings |
-| `--font-secondary` | 'Lato', 'Helvetica Neue', Arial, sans-serif | Body text |
+| `--font-primary` | 'Fraunces', Georgia, serif | Headings, book titles (italic) |
+| `--font-secondary` | 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif | Body and interface text |
+
+Both families are self-hosted in `assets/fonts/` (SIL OFL, see `FONT-LICENSES.txt`) and declared in `css/fonts.css`. No all-caps labels; keep body lines under about 65 characters (`max-width` in `ch`).
 
 ### Heading Scale (mobile → tablet → desktop → large)
 | Level | Mobile | 768px+ | 1024px+ | 1440px+ |
@@ -70,7 +78,7 @@ All colors are defined as CSS custom properties in `css/variables.css`.
 | `--shadow-sm` | `0 2px 4px rgba(0,0,0,0.3)` |
 | `--shadow-md` | `0 4px 8px rgba(0,0,0,0.4)` |
 | `--shadow-lg` | `0 8px 16px rgba(0,0,0,0.5)` |
-| `--shadow-gold` | `0 4px 12px rgba(212,175,55,0.3)` |
+| `--shadow-gold` | `0 4px 12px rgba(var(--color-gold-rgb),0.3)` |
 
 ## Z-Index Scale
 
@@ -96,6 +104,6 @@ All colors are defined as CSS custom properties in `css/variables.css`.
 ## Form Elements
 
 - Input height: 48px (`--input-height`)
-- Input background: #2C2C2C (`--input-background`)
-- Focus border: #D4AF37 (`--input-focus-border-color`)
+- Input background: `--input-background` (midnight ink)
+- Focus border: `--input-focus-border-color` (foil gold)
 - Button height: 48px, padding: `0.75rem 2rem`, border-radius: 4px

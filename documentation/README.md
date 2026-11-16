@@ -255,6 +255,6 @@ For issues or questions:
 
 - Design: Custom celestial theme
 - Icons: Custom SVG icons
-- Fonts: Google Fonts (Playfair Display, Lato)
+- Fonts: Self-hosted fonts (Fraunces, Source Sans 3)
 - Hosting: Vercel
 - Automation: GitHub Actions

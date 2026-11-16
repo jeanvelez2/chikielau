@@ -1,33 +1,49 @@
-/* Self-hosted Google Fonts */
+/* Self-hosted fonts (SIL OFL 1.1, see assets/fonts/FONT-LICENSES.txt). Latin subset covers English and Spanish. */
 
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Fraunces';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../assets/fonts/playfair-display-latin.woff2') format('woff2');
+  src: url('../assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 300;
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../assets/fonts/lato-300-latin.woff2') format('woff2');
+  src: url('../assets/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Lato';
+  font-family: 'Source Sans 3';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/lato-400-latin.woff2') format('woff2');
+  src: url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Lato';
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/lato-700-latin.woff2') format('woff2');
+  src: url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');
 }

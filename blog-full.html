@@ -387,14 +387,15 @@
   </script>
   
   <!-- CSS -->
-  <link rel="stylesheet" href="css/variables.css?v=12">
-  <link rel="stylesheet" href="css/styles.min.css?v=18">
+  <script src="js/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="css/variables.css?v=14">
+  <link rel="stylesheet" href="css/styles.min.css?v=30">
   
   
   <!-- Google Fonts -->
-  <link rel="stylesheet" href="css/fonts.css?v=12">
-  <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=13">
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -402,7 +403,7 @@
     <div class="header-container">
       <div class="logo">
         <a href="index.html">
-          <img src="assets/images/logo-200.webp" alt="Chikielau Logo - Celestial book lover" width="50" height="50">
+          <img src="assets/images/logo-200-v2.webp" alt="Chikielau Logo - Celestial book lover" width="50" height="50">
         </a>
       </div>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -429,15 +430,12 @@
   
   <main id="main">
     <!-- Blog Archive Header -->
-    <section class="blog-header">
+    <section class="blog-header blog-header--left">
       <div class="blog-header-container">
-        <h1 class="page-title">Book Reviews</h1>
-        <p class="page-subtitle">
-          Dive into my cosmic collection of book reviews. From contemporary fiction to epic fantasy, 
-          discover honest ratings, thoughtful analysis, and recommendations that shine as bright as the stars.
-        </p>
-        <div class="search-box" style="max-width:400px;margin:var(--spacing-md) auto 0;">
-          <input type="search" id="blogSearch" placeholder="Search reviews..." aria-label="Search book reviews" style="width:100%;padding:10px 16px;background:var(--color-black-secondary);border:1px solid var(--color-black-secondary);border-radius:4px;color:var(--color-text-primary);font-size:1rem;" data-i18n-placeholder="blog.search.placeholder">
+        <h1 class="page-title" data-i18n="blog.title">Book Reviews</h1>
+        <p class="page-subtitle" data-i18n="blog.subtitle">Dive into my cosmic collection of book reviews. From contemporary fiction to epic fantasy, discover honest ratings, thoughtful analysis, and recommendations that shine as bright as the stars.</p>
+        <div class="review-search">
+          <input type="search" id="blogSearch" placeholder="Search reviews..." aria-label="Search book reviews" data-i18n-aria="blog.search.label" data-i18n-placeholder="blog.search.placeholder">
         </div>
       </div>
     </section>
@@ -445,374 +443,165 @@
     <!-- Blog Posts Grid -->
     <section class="blog-archive">
       <div class="blog-archive-container">
-        <div class="posts-grid reveal-child">
-          <!-- Blog Post Card 1 -->
-          <article class="post-card post-card-large">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-1.svg" alt="The Midnight Library book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fiction</span>
-              </div>
+        <nav class="genre-filter" aria-label="Filter reviews by genre" data-i18n-aria="blog.filter.label">
+          <a href="blog-full.html" class="genre-filter__link" data-genre="" aria-current="page" data-i18n="blog.filter.all">All</a>
+          <a href="blog-full.html?genre=Fantasy" class="genre-filter__link" data-genre="Fantasy">Fantasy</a>
+          <a href="blog-full.html?genre=Literary%20Fiction" class="genre-filter__link" data-genre="Literary Fiction">Literary Fiction</a>
+          <a href="blog-full.html?genre=Romance" class="genre-filter__link" data-genre="Romance">Romance</a>
+          <a href="blog-full.html?genre=Historical%20Fiction" class="genre-filter__link" data-genre="Historical Fiction">Historical Fiction</a>
+          <a href="blog-full.html?genre=Mythology" class="genre-filter__link" data-genre="Mythology">Mythology</a>
+          <a href="blog-full.html?genre=Contemporary%20Fiction" class="genre-filter__link" data-genre="Contemporary Fiction">Contemporary Fiction</a>
+          <a href="blog-full.html?genre=Epic%20Fantasy" class="genre-filter__link" data-genre="Epic Fantasy">Epic Fantasy</a>
+          <a href="blog-full.html?genre=Science%20Fiction" class="genre-filter__link" data-genre="Science Fiction">Science Fiction</a>
+          <a href="blog-full.html?genre=Urban%20Fantasy" class="genre-filter__link" data-genre="Urban Fantasy">Urban Fantasy</a>
+        </nav>
+        <p class="review-count" id="reviewCount" role="status" aria-live="polite"></p>
+        <ol class="review-list">
+          <li class="review-row" data-genres="Contemporary Fiction|Fantasy">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-midnight-library.html">The Midnight Library</a></h2>
+              <p class="review-row__author">Matt Haig</p>
+              <p class="review-row__verdict">A profound exploration of regret, choice, and the infinite paths our lives could take. Matt Haig has crafted a story that resonates deeply with anyone who's ever wondered "what if?"</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="5" role="img" aria-label="Rating: 5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-midnight-library.html">The Midnight Library: A Journey Through Infinite Possibilities</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2026-01-15">January 15, 2026</time>
-              </p>
-              <p class="post-card-excerpt">
-                A profound exploration of regret, choice, and the infinite paths our lives could take. 
-                Matt Haig crafts a story that resonates deeply with anyone who's ever wondered "what if?" 
-                This book will make you appreciate the life you're living while dreaming of all the others.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Contemporary Fiction, Fantasy</span>
+              <time class="review-row__date" datetime="2026-01-15">January 15, 2026</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 2 -->
-          <article class="post-card post-card-medium">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-2.svg" alt="Fourth Wing book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Fantasy|Romance">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/fourth-wing.html">Fourth Wing</a></h2>
+              <p class="review-row__author">Rebecca Yarros</p>
+              <p class="review-row__verdict">Rebecca Yarros delivers an addictive blend of dragon riders, forbidden romance, and deadly academia that will keep you turning pages late into the night.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4.5" role="img" aria-label="Rating: 4.5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star half" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4.5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/fourth-wing.html">Fourth Wing: Dragons, Romance, and Deadly Academia</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2026-01-10">January 10, 2026</time>
-              </p>
-              <p class="post-card-excerpt">
-                Rebecca Yarros delivers an addictive blend of dragon riders, forbidden romance, and high-stakes competition. 
-                This book consumed my entire weekend and I regret nothing.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4.5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Fantasy, Romance</span>
+              <time class="review-row__date" datetime="2026-01-10">January 10, 2026</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 3 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-3.svg" alt="The Seven Husbands of Evelyn Hugo book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Historical Fiction</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Historical Fiction|Romance">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-seven-husbands-of-evelyn-hugo.html">The Seven Husbands of Evelyn Hugo</a></h2>
+              <p class="review-row__author">Taylor Jenkins Reid</p>
+              <p class="review-row__verdict">A captivating tale of Old Hollywood glamour, secrets, and the price of fame. Taylor Jenkins Reid crafts a story that's impossible to put down.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="5" role="img" aria-label="Rating: 5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-seven-husbands-of-evelyn-hugo.html">The Seven Husbands of Evelyn Hugo</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2026-01-05">January 5, 2026</time>
-              </p>
-              <p class="post-card-excerpt">
-                A captivating tale of Old Hollywood glamour, secrets, and the price of fame. Taylor Jenkins Reid has crafted an unforgettable character.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Historical Fiction, Romance</span>
+              <time class="review-row__date" datetime="2026-01-05">January 5, 2026</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 4 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-4.svg" alt="Project Hail Mary book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Science Fiction</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Science Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/project-hail-mary.html">Project Hail Mary</a></h2>
+              <p class="review-row__author">Andy Weir</p>
+              <p class="review-row__verdict">Andy Weir's latest is a thrilling space adventure with humor and heart. Perfect for fans of The Martian who want something even more ambitious.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4.5" role="img" aria-label="Rating: 4.5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star half" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4.5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/project-hail-mary.html">Project Hail Mary: Science Meets Heart</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-12-28">December 28, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Andy Weir's latest is a thrilling space adventure with humor and heart. Perfect for fans of The Martian.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4.5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Science Fiction</span>
+              <time class="review-row__date" datetime="2025-12-28">December 28, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 5 -->
-          <article class="post-card post-card-large">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-5.svg" alt="The Song of Achilles book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Mythology</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Mythology|Literary Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-song-of-achilles.html">The Song of Achilles</a></h2>
+              <p class="review-row__author">Madeline Miller</p>
+              <p class="review-row__verdict">Madeline Miller reimagines the Trojan War through the eyes of Patroclus, creating a devastating love story that transcends time.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="5" role="img" aria-label="Rating: 5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-song-of-achilles.html">The Song of Achilles: A Love Story for the Ages</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-12-20">December 20, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Madeline Miller reimagines the Trojan War through the eyes of Patroclus, creating a heart-wrenching 
-                tale of love, honor, and destiny. This book destroyed me in the best possible way.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Mythology, Literary Fiction</span>
+              <time class="review-row__date" datetime="2025-12-20">December 20, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 6 -->
-          <article class="post-card post-card-medium">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-6.svg" alt="House of Earth and Blood book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Urban Fantasy">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/house-of-earth-and-blood.html">House of Earth and Blood</a></h2>
+              <p class="review-row__author">Sarah J. Maas</p>
+              <p class="review-row__verdict">Sarah J. Maas ventures into urban fantasy with a sprawling world of fae, angels, and demons that will consume your every waking moment.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4" role="img" aria-label="Rating: 4 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star empty" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/house-of-earth-and-blood.html">House of Earth and Blood: Urban Fantasy Meets Epic World-Building</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-12-15">December 15, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Sarah J. Maas ventures into urban fantasy with a sprawling world of fae, angels, and shifters. 
-                A slow burn that pays off spectacularly.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star empty" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Urban Fantasy</span>
+              <time class="review-row__date" datetime="2025-12-15">December 15, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 7 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-7.svg" alt="The Invisible Life of Addie LaRue book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Fantasy|Historical Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-invisible-life-of-addie-larue.html">The Invisible Life of Addie LaRue</a></h2>
+              <p class="review-row__author">V.E. Schwab</p>
+              <p class="review-row__verdict">V.E. Schwab weaves a haunting tale of a woman cursed to be forgotten by everyone she meets, spanning 300 years of art, love, and defiance.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4.5" role="img" aria-label="Rating: 4.5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star half" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4.5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-invisible-life-of-addie-larue.html">The Invisible Life of Addie LaRue</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-12-08">December 8, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                V.E. Schwab weaves a haunting tale of a woman cursed to be forgotten by everyone she meets.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4.5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Fantasy, Historical Fiction</span>
+              <time class="review-row__date" datetime="2025-12-08">December 8, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 8 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-8.svg" alt="A Court of Thorns and Roses book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy Romance</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Fantasy|Romance">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/a-court-of-thorns-and-roses.html">A Court of Thorns and Roses</a></h2>
+              <p class="review-row__author">Sarah J. Maas</p>
+              <p class="review-row__verdict">A Beauty and the Beast retelling with fae politics, romance, and adventure. The series that launched a thousand BookTok videos.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4" role="img" aria-label="Rating: 4 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star empty" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/a-court-of-thorns-and-roses.html">A Court of Thorns and Roses</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-12-01">December 1, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                A Beauty and the Beast retelling with fae politics, romance, and adventure. The series only gets better.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star empty" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Fantasy, Romance</span>
+              <time class="review-row__date" datetime="2025-12-01">December 1, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 9 -->
-          <article class="post-card post-card-large">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-9.svg" alt="The Night Circus book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Fantasy|Literary Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-night-circus.html">The Night Circus</a></h2>
+              <p class="review-row__author">Erin Morgenstern</p>
+              <p class="review-row__verdict">Erin Morgenstern creates an enchanting world where a mysterious circus appears without warning, and two young magicians are locked in a contest that will determine their fates.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="5" role="img" aria-label="Rating: 5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-night-circus.html">The Night Circus: A Magical Competition of Love and Illusion</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-11-25">November 25, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Erin Morgenstern creates an enchanting world where a mysterious circus appears without warning, 
-                hosting a competition between two young magicians. Atmospheric, romantic, and utterly mesmerizing.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Fantasy, Literary Fiction</span>
+              <time class="review-row__date" datetime="2025-11-25">November 25, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 10 -->
-          <article class="post-card post-card-medium">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-10.svg" alt="Circe book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Mythology</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Mythology|Literary Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/circe.html">Circe</a></h2>
+              <p class="review-row__author">Madeline Miller</p>
+              <p class="review-row__verdict">Madeline Miller gives voice to one of mythology's most misunderstood characters, crafting a feminist epic about power, transformation, and finding your place in the world.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="5" role="img" aria-label="Rating: 5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/circe.html">Circe: The Witch's Tale of Power and Transformation</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-11-18">November 18, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Madeline Miller gives voice to one of mythology's most misunderstood characters. 
-                A powerful story of finding your own strength.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Full Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Mythology, Literary Fiction</span>
+              <time class="review-row__date" datetime="2025-11-18">November 18, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 11 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-11.svg" alt="The Priory of the Orange Tree book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Epic Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Epic Fantasy">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-priory-of-the-orange-tree.html">The Priory of the Orange Tree</a></h2>
+              <p class="review-row__author">Samantha Shannon</p>
+              <p class="review-row__verdict">Samantha Shannon delivers an epic standalone fantasy with dragons, queens, and a world on the brink of destruction. No series commitment required.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4.5" role="img" aria-label="Rating: 4.5 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star half" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4.5 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-priory-of-the-orange-tree.html">The Priory of the Orange Tree</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-11-10">November 10, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                Samantha Shannon delivers an epic standalone fantasy with dragons, queens, and ancient magic.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4.5 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star half" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Epic Fantasy</span>
+              <time class="review-row__date" datetime="2025-11-10">November 10, 2025</time>
             </div>
-          </article>
-          
-          <!-- Blog Post Card 12 -->
-          <article class="post-card post-card-small">
-            <div class="post-card-image">
-              <img src="assets/images/placeholders/blog-featured-12.svg" alt="The Starless Sea book review" loading="lazy">
-              <div class="post-overlay">
-                <span class="post-category">Fantasy</span>
-              </div>
+          </li>
+          <li class="review-row" data-genres="Fantasy|Literary Fiction">
+            <div class="review-row__main">
+              <h2 class="review-row__title"><a href="reviews/the-starless-sea.html">The Starless Sea</a></h2>
+              <p class="review-row__author">Erin Morgenstern</p>
+              <p class="review-row__verdict">A love letter to stories and storytelling. Erin Morgenstern's follow-up to The Night Circus is a labyrinthine journey through a hidden underground world of books and magic.</p>
             </div>
-            <div class="post-card-content">
-              <div class="star-rating" data-rating="4" role="img" aria-label="Rating: 4 out of 5 stars">
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star filled" aria-hidden="true">★</span>
-                <span class="star empty" aria-hidden="true">★</span>
-                <span class="sr-only">Rating: 4 out of 5 stars</span>
-              </div>
-              <h2 class="post-card-title">
-                <a href="reviews/the-starless-sea.html">The Starless Sea</a>
-              </h2>
-              <p class="post-card-meta">
-                <time datetime="2025-11-03">November 3, 2025</time>
-              </p>
-              <p class="post-card-excerpt">
-                A love letter to stories and storytelling. Erin Morgenstern's follow-up to The Night Circus is equally enchanting.
-              </p>
-              <a href="blog-post.html" class="btn-read-more">Read Review</a>
+            <div class="review-row__meta">
+              <div class="star-rating" role="img" aria-label="Rating: 4 out of 5 stars"><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star filled" aria-hidden="true">★</span><span class="star empty" aria-hidden="true">★</span></div>
+              <span class="review-row__genre">Fantasy, Literary Fiction</span>
+              <time class="review-row__date" datetime="2025-11-03">November 3, 2025</time>
             </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
@@ -821,7 +610,7 @@
     <div class="footer-container">
       <div class="footer-content">
         <div class="footer-newsletter">
-          <h3 data-i18n="footer.newsletter.title">Join My Book Club</h3>
+          <h2 data-i18n="footer.newsletter.title">Join My Book Club</h2>
           <p data-i18n="footer.newsletter.text">Get weekly book recommendations and exclusive content delivered to your inbox!</p>
           <form class="newsletter-form" action="#" method="post">
             <div class="form-group">
@@ -834,7 +623,7 @@
           </form>
         </div>
         <div class="footer-social">
-          <h3 data-i18n="footer.social.title">Follow Me</h3>
+          <h2 data-i18n="footer.social.title">Follow Me</h2>
           <div class="social-icons">
             <a href="https://instagram.com/chikielau" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram" aria-label="Follow Chikielau on Instagram">
               <img src="assets/images/icons/instagram.svg" alt="">
@@ -877,8 +666,8 @@
   
   <!-- JavaScript -->
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=1" defer></script>
-  <script src="js/script.js?v=2" defer></script>
-  <script src="js/pages.js?v=2" defer></script>
+  <script src="js/translations.js?v=4" defer></script>
+  <script src="js/script.js?v=6" defer></script>
+  <script src="js/pages.js?v=5" defer></script>
 </body>
 </html>

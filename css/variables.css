@@ -1,50 +1,49 @@
 /* ===================================
    CSS Custom Properties (Variables)
-   Template 2: Celestial Bookshelf
-   Dramatic dark celestial theme with gold highlights
-   
-   CUSTOMIZATION GUIDE:
-   - To change colors: Update the color values in the Brand Colors section
-   - To adjust spacing: Modify the Spacing Scale values
-   - To change fonts: Update font-primary and font-secondary with your Google Fonts
-   - All values use CSS custom properties for easy theme customization
+   Night sky and parchment: midnight ink and dusk plum surfaces, parchment text,
+   foil gold used sparingly (logo, rating stars, primary button).
+   Token names keep the original "black / gold / cream" vocabulary.
    =================================== */
 
 :root {
   /* ===== Brand Colors ===== */
-  /* Primary blacks - deep, dramatic backgrounds */
-  --color-black-primary: #1A1A1A;
-  --color-black-secondary: #2C2C2C;
-  --color-black-tertiary: #2C2C2C;  /* Changed from #3A3A3A to approved brand color */
-  
-  /* Gold accents - celestial highlights */
-  --color-gold-primary: #D4AF37;
-  --color-gold-light: #F4E4C1;
-  --color-gold-dark: #D4AF37;  /* Changed from #B8941F to approved brand color */
-  
-  /* Cream tones - for text and subtle accents */
-  --color-cream-primary: #FFF8E7;
-  --color-cream-secondary: #F5F5DC;
-  
-  /* Warm neutrals - supporting colors */
-  --color-neutral-warm-1: #D7CCC8;
-  --color-neutral-warm-2: #BCAAA4;
-  
+  /* Midnight ink and dusk plum: page and raised surfaces */
+  --color-black-primary: #12101C;
+  --color-black-secondary: #231E33;
+  --color-black-tertiary: #322B47;  /* borders and dividers on plum surfaces */
+
+  /* Foil gold: logo, rating stars, primary button */
+  --color-gold-primary: #C9A24A;
+  --color-gold-rgb: 201, 162, 74;   /* for rgba(var(--color-gold-rgb), alpha) */
+  --color-gold-light: #E6CB86;
+  --color-gold-dark: #9C7A2B;
+
+  /* Parchment: text on dark, page in light mode */
+  --color-cream-primary: #EFE6D3;
+  --color-cream-secondary: #E4DAC4;
+
+  /* Moon silver: secondary text and lines */
+  --color-neutral-warm-1: #B9B6C9;
+  --color-neutral-warm-2: #9C98B0;
+
   /* Semantic colors */
-  --color-text-primary: #FFF8E7;
-  --color-text-secondary: #D7CCC8;
-  --color-text-muted: #BCAAA4;
-  --color-background-primary: #1A1A1A;
-  --color-background-secondary: #2C2C2C;
-  --color-background-tertiary: #2C2C2C;  /* Changed from #3A3A3A to approved brand color */
-  --color-accent: #D4AF37;
-  --color-error: #D4AF37;  /* Changed from #E57373 to gold for brand consistency */
-  --color-success: #D4AF37;  /* Changed from #81C784 to gold for brand consistency */
-  
+  --color-text-primary: #EFE6D3;
+  --color-text-secondary: #B9B6C9;
+  --color-text-muted: #9C98B0;
+  --color-background-primary: #12101C;
+  --color-background-secondary: #231E33;
+  --color-background-tertiary: #322B47;
+  --color-section-bg: rgba(35, 30, 51, 0.75);
+  --color-section-bg-alt: rgba(18, 16, 28, 0.75);
+  --color-section-bg-strong: rgba(35, 30, 51, 0.85);
+  --color-accent: #C9A24A;
+  --color-error: #E07A83;    /* ember rose */
+  --color-success: #C9A24A;
+
   /* ===== Typography ===== */
   /* Font families */
-  --font-primary: 'Playfair Display', Georgia, serif;
-  --font-secondary: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --font-primary: 'Fraunces', Georgia, serif;
+  --font-secondary: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
   
   /* Font sizes - mobile-first base */
   --font-size-base: 16px;
@@ -102,7 +101,7 @@
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
-  --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.3);
+  --shadow-gold: 0 4px 12px rgba(var(--color-gold-rgb), 0.3);
   
   /* ===== Transitions ===== */
   --transition-speed-fast: 0.15s;
@@ -122,10 +121,10 @@
   /* ===== Form Elements ===== */
   --input-height: 48px;
   --input-padding: 0.75rem 1rem;
-  --input-border-color: #2C2C2C;  /* Changed from #3A3A3A to approved brand color */
-  --input-focus-border-color: #D4AF37;
-  --input-background: #2C2C2C;
-  --input-text-color: #FFF8E7;
+  --input-border-color: var(--color-neutral-warm-2);  /* 3:1 or better against the surfaces */
+  --input-focus-border-color: var(--color-gold-primary);
+  --input-background: var(--color-black-primary);
+  --input-text-color: var(--color-text-primary);
   
   /* ===== Buttons ===== */
   --button-height: 48px;

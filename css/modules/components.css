@@ -79,7 +79,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--input-focus-border-color);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 0 3px rgba(var(--color-gold-rgb), 0.2);
 }
 
 input::placeholder,
@@ -102,6 +102,19 @@ label {
 input.error,
 textarea.error {
   border-color: var(--color-error);
+  border-style: dashed;
+}
+
+.error-message::before {
+  content: '\2715\00a0';
+}
+
+.success-message::before {
+  content: '\2713\00a0';
+}
+
+.success-message.error::before {
+  content: '\2715\00a0';
 }
 
 .error-message {
@@ -172,8 +185,8 @@ textarea.error {
 }
 
 .logo img {
-  width: 120px;
-  height: 120px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
 }
 
@@ -212,7 +225,7 @@ textarea.error {
   display: block;
   font-family: var(--font-primary);
   font-size: var(--font-size-lg);
-  color: var(--color-cream-primary);
+  color: var(--color-text-primary);
   text-decoration: none;
   padding: var(--spacing-sm);
   border-left: 3px solid transparent;
@@ -241,8 +254,8 @@ textarea.error {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;

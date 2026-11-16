@@ -19,8 +19,8 @@
   margin-bottom: var(--spacing-xl);
 }
 
-.footer-newsletter h3,
-.footer-social h3 {
+.footer-newsletter h2,
+.footer-social h2 {
   color: var(--color-gold-primary);
   margin-bottom: var(--spacing-md);
 }
@@ -31,12 +31,14 @@
 
 .newsletter-form .form-group {
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-sm);
 }
 
 .newsletter-form input {
   flex: 1;
+  min-width: 0;
 }
 
 .newsletter-form button {
@@ -197,7 +199,7 @@
   left: 0;
   top: 0;
   color: var(--color-gold-primary);
-  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  text-shadow: 0 0 8px rgba(var(--color-gold-rgb), 0.5);
 }
 
 /* Half star using clip-path */
@@ -213,7 +215,7 @@
   top: 0;
   color: var(--color-gold-primary);
   clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
-  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  text-shadow: 0 0 8px rgba(var(--color-gold-rgb), 0.5);
 }
 
 .star-rating .star.half::after {

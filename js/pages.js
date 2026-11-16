@@ -7,12 +7,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.getElementById('blogSearch')?.addEventListener('input', function() {
-    const q = this.value.toLowerCase();
-    document.querySelectorAll('.post-card').forEach(card => {
-      card.style.display = !q || card.textContent.toLowerCase().includes(q) ? '' : 'none';
+  // Review list: text search plus genre filter (?genre=Fantasy)
+  const rows = document.querySelectorAll('.review-row');
+  const searchBox = document.getElementById('blogSearch');
+  const countEl = document.getElementById('reviewCount');
+  const genreLinks = [...document.querySelectorAll('.genre-filter__link')];
+  let activeGenre = '';
+  try {
+    const wanted = (new URLSearchParams(location.search).get('genre') || '').trim().toLowerCase();
+    const known = genreLinks.find(l => l.dataset.genre && l.dataset.genre.toLowerCase() === wanted);
+    activeGenre = known ? known.dataset.genre : '';
+  } catch { activeGenre = ''; }
+
+  function applyFilters() {
+    const q = (searchBox ? searchBox.value : '').toLowerCase();
+    let shown = 0;
+    rows.forEach(row => {
+      const genres = (row.dataset.genres || '').split('|');
+      const match = (!activeGenre || genres.includes(activeGenre)) && (!q || row.textContent.toLowerCase().includes(q));
+      row.hidden = !match;
+      if (match) shown++;
+    });
+    genreLinks.forEach(link => {
+      if ((link.dataset.genre || '') === activeGenre) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    if (countEl && rows.length) {
+      const say = (key, fallback, params) => {
+        const lm = window.languageManager;
+        let text = lm ? lm.translate(key, params) : fallback;
+        if (!lm) Object.keys(params || {}).forEach(p => { text = text.replace('{' + p + '}', params[p]); });
+        return text;
+      };
+      if (shown === 0) countEl.textContent = say('blog.status.none', 'No reviews match. Try another genre or a different search.');
+      else if (activeGenre || q) countEl.textContent = say('blog.status.some', 'Showing {shown} of {total} reviews', { shown, total: rows.length });
+      else countEl.textContent = say('blog.status.all', 'Showing all {total} reviews', { total: rows.length });
+    }
+  }
+
+  if (searchBox) searchBox.addEventListener('input', applyFilters);
+  genreLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let the browser open a new tab or window
+      e.preventDefault();
+      activeGenre = link.dataset.genre || '';
+      try { history.replaceState(null, '', activeGenre ? '?genre=' + encodeURIComponent(activeGenre) : location.pathname); } catch {}
+      applyFilters();
     });
   });
+  applyFilters();
+  if (countEl && !activeGenre && !(searchBox && searchBox.value)) countEl.textContent = '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(applyFilters, 0)));
 
   // R10 #9: Reading time
   const rc = document.querySelector('.review-content');
@@ -56,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = location.href;
 
     const copyBtn = document.createElement('button');
-    copyBtn.textContent = '🔗 Copy Link';
+    copyBtn.textContent = 'Copy link';
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => {});
     });
@@ -64,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (navigator.share) {
       const shareBtn = document.createElement('button');
-      shareBtn.textContent = '📤 Share';
+      shareBtn.textContent = 'Share';
       shareBtn.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
       div.appendChild(shareBtn);
     }

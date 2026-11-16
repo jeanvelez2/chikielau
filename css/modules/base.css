@@ -56,26 +56,16 @@ body::before {
   pointer-events: none;
   background-color: var(--color-background-primary);
   background-image: 
-    radial-gradient(circle, var(--color-gold-primary) 3px, transparent 3px),
-    radial-gradient(circle, var(--color-gold-light) 2px, transparent 2px),
-    radial-gradient(circle, var(--color-gold-primary) 2px, transparent 2px),
-    radial-gradient(circle, var(--color-gold-primary) 1.5px, transparent 1.5px),
-    radial-gradient(circle, var(--color-gold-light) 1px, transparent 1px),
-    radial-gradient(circle, var(--color-gold-primary) 1px, transparent 1px),
-    radial-gradient(circle, rgba(212, 175, 55, 0.9) 1.5px, transparent 1.5px);
+    radial-gradient(circle, var(--color-neutral-warm-1) 3px, transparent 3px),
+    radial-gradient(circle, var(--color-cream-primary) 2px, transparent 2px),
+    radial-gradient(circle, var(--color-neutral-warm-1) 2px, transparent 2px),
+    radial-gradient(circle, var(--color-neutral-warm-1) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--color-cream-primary) 1px, transparent 1px),
+    radial-gradient(circle, var(--color-neutral-warm-1) 1px, transparent 1px),
+    radial-gradient(circle, var(--color-neutral-warm-1) 1.5px, transparent 1.5px);
   background-size: 400px 400px, 300px 300px, 220px 220px, 180px 180px, 140px 140px, 90px 90px, 120px 120px;
   background-position: 0 0, 40px 60px, 130px 270px, 70px 100px, 250px 30px, 180px 180px, 300px 50px;
-  opacity: 1;
-  animation: twinkle 3s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 1;
-  }
+  opacity: 0.45;
 }
 
 /* Starfield transparency - sections show stars through */
@@ -89,24 +79,23 @@ body .favorite-genres,
 body .personal-touches,
 body .contact-form-section,
 body .contact-faq {
-  background-color: rgba(44, 44, 44, 0.75);
+  background-color: var(--color-section-bg);
 }
 
 body .blog-header,
-body .hero-split,
 body .shop-header,
 body .about-hero,
 body .about-cta,
 body .contact-hero,
 body .post-header {
-  background-color: rgba(26, 26, 26, 0.75);
+  background-color: var(--color-section-bg-alt);
   background-image: none;
 }
 
 body .post-content,
 body .contact-form-wrapper,
 body .shop-container {
-  background-color: rgba(44, 44, 44, 0.85);
+  background-color: var(--color-section-bg-strong);
 }
 
 /* Ensure content is above the starfield */
@@ -142,26 +131,78 @@ main,
   border-radius: 4px;
   line-height: 1;
 }
+@media (pointer: coarse), (max-width: 1023px) {
+  .theme-toggle { min-width: 44px; min-height: 44px; }
+}
 .theme-toggle:hover { border-color: var(--color-gold-primary); color: var(--color-gold-primary); }
 
 [data-theme="light"] {
-  --color-black-primary: #F5F0E8;
-  --color-black-secondary: #EDE7DB;
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #4A4A4A;
-  --color-text-muted: #6A6A6A;
-  --color-background-primary: #F5F0E8;
-  --color-background-secondary: #EDE7DB;
-  --color-gold-primary: #7A6518;
-  --color-gold-light: #A8912E;
-  --color-accent: #7A6518;
-  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
-  --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
-  --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+  /* Parchment day theme: same token names, light values */
+  --color-black-primary: #EFE6D3;
+  --color-black-secondary: #E4D9C0;
+  --color-black-tertiary: #D3C6A6;
+  --color-text-primary: #1A1726;
+  --color-text-secondary: #4B455E;
+  --color-text-muted: #5C566E;
+  --color-background-primary: #EFE6D3;
+  --color-background-secondary: #E4D9C0;
+  --color-background-tertiary: #D3C6A6;
+  --color-gold-primary: #6F5614;
+  --color-gold-rgb: 111, 86, 20;
+  --color-gold-light: #5E4810;
+  --color-accent: #6F5614;
+  --color-error: #A8323F;
+  --color-section-bg: rgba(228, 217, 192, 0.75);
+  --color-section-bg-alt: rgba(239, 230, 211, 0.75);
+  --color-section-bg-strong: rgba(228, 217, 192, 0.85);
+  --color-cream-primary: #1A1726;
+  --color-cream-secondary: #2B2640;
+  --color-neutral-warm-1: #4B455E;
+  --color-neutral-warm-2: #5C566E;
+  --shadow-sm: 0 2px 4px rgba(26, 23, 38, 0.12);
+  --shadow-md: 0 4px 8px rgba(26, 23, 38, 0.14);
+  --shadow-lg: 0 8px 16px rgba(26, 23, 38, 0.18);
 }
-[data-theme="light"] .nav-container,
-[data-theme="light"] header { background: #F5F0E8; }
-[data-theme="light"] .footer { background: #1A1A1A; color: #FFF8E7; }
+[data-theme="light"] .site-header { background: #EFE6D3; }
+
+/* Gold artwork that is not recolourable via tokens needs to be darker on parchment */
+[data-theme="light"] .site-header .logo img { filter: brightness(0.62) saturate(1.25); }
+[data-theme="light"] .social-links .social-link img,
+[data-theme="light"] .social-icons-large .social-link img { filter: brightness(0.45) saturate(1.2); }
+[data-theme="light"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236F5614' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+/* Footer and image overlays stay dark in light mode: restore the dark tokens inside them */
+[data-theme="light"] .site-footer,
+[data-theme="light"] .book-cover,
+[data-theme="light"] .featured-review__cover {
+  --color-black-primary: #12101C;
+  --color-black-secondary: #231E33;
+  --color-black-tertiary: #322B47;
+  --color-background-primary: #12101C;
+  --color-background-secondary: #231E33;
+  --color-background-tertiary: #322B47;
+  --color-text-primary: #EFE6D3;
+  --color-text-secondary: #B9B6C9;
+  --color-text-muted: #9C98B0;
+  --color-cream-primary: #EFE6D3;
+  --color-cream-secondary: #E4DAC4;
+  --color-neutral-warm-1: #B9B6C9;
+  --color-neutral-warm-2: #9C98B0;
+  --color-gold-primary: #C9A24A;
+  --color-gold-rgb: 201, 162, 74;
+  --color-gold-light: #E6CB86;
+  --color-accent: #C9A24A;
+  --color-error: #E07A83;
+  --color-section-bg: rgba(35, 30, 51, 0.75);
+  --color-section-bg-alt: rgba(18, 16, 28, 0.75);
+  --color-section-bg-strong: rgba(35, 30, 51, 0.85);
+  --input-background: #12101C;
+  --input-border-color: #9C98B0;
+  --input-text-color: #EFE6D3;
+}
+[data-theme="light"] .site-footer { background: #12101C; color: #EFE6D3; }
 
 .skip-link {
   position: absolute;
@@ -185,7 +226,7 @@ main,
 /* ===== Base Typography ===== */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-primary);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-heading);
   color: var(--color-cream-primary);
   margin-bottom: var(--spacing-md);
@@ -193,7 +234,7 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
   font-size: var(--font-size-h1);
-  color: var(--color-gold-primary);
+  color: var(--color-text-primary);
 }
 
 h2 {
