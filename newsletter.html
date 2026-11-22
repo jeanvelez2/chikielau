@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Newsletter coming soon from Chikielau. Subscribe for book recommendations and exclusive content.">
+  <meta name="description" content="Subscribe to the Chikielau newsletter for book reviews, reading recommendations and literary discoveries.">
   <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
   <link rel="canonical" href="https://chikielau.com/newsletter.html">
   <meta property="og:title" content="Newsletter - Chikielau">
@@ -15,20 +15,20 @@
   <meta name="twitter:title" content="Newsletter - Chikielau">
   <meta name="twitter:description" content="Subscribe for book recommendations and exclusive content from Chikielau.">
   <meta name="twitter:image" content="https://chikielau.com/assets/images/og-image.jpg">
-  <title>Newsletter - Coming Soon - Chikielau</title>
+  <title>Newsletter - Chikielau</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Newsletter - Chikielau",
     "url": "https://chikielau.com/newsletter.html",
-    "description": "Subscribe for book recommendations and exclusive content from Chikielau.",
+    "description": "Subscribe to the Chikielau newsletter for book reviews, reading recommendations and literary discoveries.",
     "isPartOf": { "@type": "WebSite", "name": "Chikielau", "url": "https://chikielau.com" }
   }
   </script>
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=31">
+  <link rel="stylesheet" href="css/styles.min.css?v=32">
   <link rel="stylesheet" href="css/fonts.css?v=13">
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,7 +47,6 @@
           <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
           <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li>
           <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
-          <li><a href="shop.html" class="nav-link" data-i18n="nav.shop">Shop</a></li>
           <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -64,15 +63,22 @@
   </header>
 
   <main id="main">
-    <div class="coming-soon-container" style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;z-index:1;">
-      <h1 style="font-family:var(--font-primary);font-size:4rem;color:var(--color-gold-primary);margin-bottom:1rem;" data-i18n="comingsoon.title">Coming Soon</h1>
-      <p style="font-family:var(--font-secondary);font-size:1.5rem;color:var(--color-text-primary);max-width:600px;line-height:1.6;" data-i18n="comingsoon.newsletter">
-        Weekly book recommendations and exclusive content are on the way. Subscribe through the footer to be notified when we launch.
-      </p>
-      <p style="margin-top: var(--spacing-md);">
-        <a href="/api/newsletter-archive" class="btn-outline" data-i18n="newsletter.archive">Browse Past Newsletters</a>
-      </p>
-    </div>
+    <section class="newsletter-page">
+      <h1 data-i18n="newsletter.page.title">The Chikielau Newsletter</h1>
+      <p class="newsletter-page__text" data-i18n="newsletter.page.text">New reviews, reading recommendations and the occasional literary discovery, straight to your inbox.</p>
+      <form class="newsletter-form" action="#" method="post">
+        <div class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_contact" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-group">
+          <label for="page-email" class="sr-only" data-i18n="footer.newsletter.placeholder">Email address</label>
+          <input type="email" id="page-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
+          <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
+        </div>
+        <span class="error-message" role="alert"></span>
+        <span class="success-message" role="status"></span>
+      </form>
+      <p class="newsletter-page__note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+      <p><a href="/api/newsletter-archive" class="btn-outline" data-i18n="newsletter.archive">Browse Past Newsletters</a></p>
+    </section>
   </main>
 <footer class="site-footer">
     <div class="footer-container">
@@ -114,7 +120,7 @@
   </footer>
 
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=5" defer></script>
-  <script src="js/script.js?v=7" defer></script>
+  <script src="js/translations.js?v=6" defer></script>
+  <script src="js/script.js?v=8" defer></script>
 </body>
 </html>

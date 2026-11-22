@@ -44,6 +44,7 @@
 |-- reviews/                   # One HTML page per review
 |-- scripts/                   # build.cjs, dev-server.cjs (CommonJS)
 |-- tests/                     # api.test.js (npm test), test-contrast.cjs (npm run test:contrast)
+|-- eslint.config.js           # npm run lint (undefined and unused variables)
 |-- data/reading-status.json   # Currently reading and reading challenge
 |-- documentation/             # Setup guides and AUDIT_FIX_PLAN.md
 |-- .github/workflows/         # refresh-instagram-token.yml, test.yml
@@ -58,9 +59,9 @@
 
 All pages are in the root directory, review pages in `reviews/`:
 - `index.html` - Homepage
-- `blog.html`, `blog-full.html` - Review listing
+- `blog.html` - Review listing (`/blog-full` redirects here)
 - `reviews/*.html` - Individual reviews
-- `shop.html`, `shop-full.html` - Shop (coming soon)
+- `shop.html`, `shop-full.html` - Hidden (`noindex`, not in nav or sitemap)
 - `about.html`, `contact.html`, `newsletter.html`
 - `privacy.html` - Privacy and cookie notice
 - `404.html`, `admin.html` (noindex)

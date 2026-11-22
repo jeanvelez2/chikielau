@@ -19,5 +19,4 @@ instructions: |
 
   Example: `css/styles.css?v=11` → `css/styles.css?v=12`
 
-  HTML files to check: index.html, blog.html, blog-full.html, blog-post.html,
-  shop.html, shop-full.html, about.html, contact.html, newsletter.html
+  HTML files to check: every root .html page, privacy.html, admin.html and reviews/*.html (run `npm run build` first)

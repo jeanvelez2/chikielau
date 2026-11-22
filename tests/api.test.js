@@ -86,6 +86,7 @@ function makeRes() {
 }
 
 let contact, health, subscribe, confirm, unsubscribe, prefs, track, cron, adminNewsletters, adminGuard, email, config;
+let archive, instagram, cronRefresh, adminSubscribers, adminReasons;
 
 before(async () => {
   contact = (await import('../api/contact.js')).default;
@@ -97,6 +98,11 @@ before(async () => {
   track = (await import('../api/newsletter-track.js')).default;
   cron = (await import('../api/cron-newsletter.js')).default;
   adminNewsletters = (await import('../api/admin/newsletters.js')).default;
+  archive = (await import('../api/newsletter-archive.js')).default;
+  instagram = (await import('../api/instagram.js')).default;
+  cronRefresh = (await import('../api/cron-refresh.js')).default;
+  adminSubscribers = (await import('../api/admin/subscribers.js')).default;
+  adminReasons = (await import('../api/admin/unsub-reasons.js')).default;
   adminGuard = await import('../api/_lib/admin.js');
   email = await import('../api/_lib/email.js');
   config = await import('../api/_lib/config.js');
@@ -358,18 +364,19 @@ test('preferences: POST saves frequency, rejects invalid value, requires subscri
 
 // ---------- tracking ----------
 
-test('track: only a signed request is counted, and the address is stored hashed', async () => {
-  const addr = 'a@example.com';
-  await track({ method: 'GET', headers: {}, query: { id: 'n1', e: addr, t: 'f'.repeat(32) } }, makeRes());
+test('track: only a signed request is counted, and no address is stored', async () => {
+  const u = email.recipientId('a@example.com');
+  await track({ method: 'GET', headers: {}, query: { id: 'n1', u, t: 'f'.repeat(32) } }, makeRes());
   assert.equal(await redis.hget('newsletter-opens:n1', 'total'), null);
 
   const res = makeRes();
-  await track({ method: 'GET', headers: {}, query: { id: 'n1', e: addr, t: email.makeTrackToken('n1', addr) } }, res);
+  await track({ method: 'GET', headers: {}, query: { id: 'n1', u, t: email.makeTrackToken('n1', u) } }, res);
   assert.equal(res.headers['Content-Type'], 'image/gif');
   assert.equal(await redis.hget('newsletter-opens:n1', 'total'), 1);
-  const unique = await redis.smembers('newsletter-opens:n1:unique');
-  assert.equal(unique.length, 1);
-  assert.ok(!unique[0].includes('@'));
+  assert.deepEqual(await redis.smembers('newsletter-opens:n1:unique'), [u]);
+
+  await track({ method: 'GET', headers: {}, query: { id: 'test', u, t: email.makeTrackToken('test', u) } }, makeRes());
+  assert.equal(await redis.hget('newsletter-opens:test', 'total'), null, 'test sends are never counted');
 });
 
 // ---------- email helpers ----------
@@ -402,7 +409,9 @@ test('email helpers: buildEmail has unsubscribe, signed tracking and optional po
   const { html, text, unsubUrl } = email.buildEmail('Subject', 'Body **bold**', 'a@b.com', 'n1');
   delete process.env.MAIL_POSTAL_ADDRESS;
   assert.ok(unsubUrl.includes('/api/newsletter-unsubscribe?email=a%40b.com&token='));
-  assert.ok(html.includes('/api/newsletter-track?id=n1') && html.includes('&t='));
+  const pixel = html.match(/newsletter-track\?[^"]+/)[0];
+  assert.ok(pixel.includes('id=n1') && pixel.includes('&u=') && pixel.includes('&t='));
+  assert.ok(!pixel.includes('a%40b.com') && !pixel.includes('a@b.com'), 'tracking URL must not contain the address');
   assert.ok(html.includes('1 Example St, Town') && text.includes('1 Example St, Town'));
   assert.ok(text.includes('Unsubscribe:'));
   assert.ok(!email.buildEmail('S', 'B', 'a@b.com', 'test').html.includes('newsletter-track'));
@@ -545,6 +554,127 @@ test('admin newsletters: create, normalise schedule, send once, reject re-send a
   assert.equal(res.statusCode, 200);
   assert.equal(await redis.exists(`newsletter-sent:${id}`), 0);
   assert.equal(await redis.exists(`newsletter:${id}`), 0);
+});
+
+// ---------- archive, instagram, token refresh, admin subscribers ----------
+
+test('archive: lists only sent newsletters, escapes subjects, uses no inline handlers, redirects past the last page', async () => {
+  await redis.lpush('newsletters', 'a'); await redis.lpush('newsletters', 'b');
+  await redis.hset('newsletter:a', { subject: '<b>Hi</b>', body: '**bold**', status: 'sent', sentAt: '2026-01-02T00:00:00.000Z' });
+  await redis.hset('newsletter:b', { subject: 'Secret draft', body: 'x', status: 'draft' });
+
+  let res = makeRes();
+  await archive({ method: 'GET', headers: {}, query: {} }, res);
+  assert.equal(res.statusCode, 200);
+  assert.ok(res.body.includes('&lt;b&gt;Hi&lt;/b&gt;') && !res.body.includes('<b>Hi</b>'));
+  assert.ok(res.body.includes('<strong>bold</strong>') && res.body.includes('<details'));
+  assert.ok(!res.body.includes('Secret draft') && !/ on(click|load)=/.test(res.body));
+
+  res = makeRes();
+  await archive({ method: 'GET', headers: {}, query: { page: '9' } }, res);
+  assert.equal(res.statusCode, 302);
+  assert.equal(res.headers.Location, '?page=1');
+});
+
+test('instagram: maps posts, sanitises links, caps the limit, reports expired tokens', async (t) => {
+  process.env.INSTAGRAM_ACCESS_TOKEN = 'tok';
+  const calls = [];
+  let reply = { ok: true, status: 200, json: async () => ({ data: [
+    { id: '1', media_type: 'VIDEO', media_url: 'v.mp4', thumbnail_url: 'thumb.jpg', permalink: 'http://evil.example', timestamp: 't' },
+    { id: '2', media_type: 'IMAGE', media_url: 'img.jpg', permalink: 'https://instagram.com/p/2', caption: 'Hi', timestamp: 't' }
+  ] }) };
+  t.mock.method(globalThis, 'fetch', async (url) => { calls.push(String(url)); return reply; });
+
+  let res = makeRes();
+  await instagram({ method: 'GET', headers: {}, query: { limit: '999' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.ok(calls[0].includes('limit=25'));
+  assert.deepEqual(res.body.posts.map(p => [p.url, p.permalink]), [['thumb.jpg', '#'], ['img.jpg', 'https://instagram.com/p/2']]);
+
+  res = makeRes();
+  await instagram({ method: 'GET', headers: {}, query: {} }, res);
+  assert.ok(calls[1].includes('limit=6'));
+
+  reply = { ok: false, status: 400, json: async () => ({ error: { code: 190 } }) };
+  res = makeRes();
+  await instagram({ method: 'GET', headers: {}, query: {} }, res);
+  assert.equal(res.statusCode, 401);
+
+  delete process.env.INSTAGRAM_ACCESS_TOKEN;
+  res = makeRes();
+  await instagram({ method: 'GET', headers: {}, query: {} }, res);
+  assert.equal(res.statusCode, 500);
+
+  res = makeRes();
+  await instagram({ method: 'POST', headers: {} }, res);
+  assert.equal(res.statusCode, 405);
+});
+
+test('cron-refresh: checks method and secret, refreshes the token, updates the env var, calls only a Vercel deploy hook', async (t) => {
+  Object.assign(process.env, { INSTAGRAM_ACCESS_TOKEN: 'old', VERCEL_API_TOKEN: 'vt', VERCEL_PROJECT_ID: 'p1' });
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, opts = {}) => {
+    const u = String(url);
+    calls.push(`${opts.method || 'GET'} ${u}`);
+    const ok = (body) => ({ ok: true, status: 200, json: async () => body, text: async () => '' });
+    if (u.includes('refresh_access_token')) return ok({ access_token: 'new', expires_in: 5184000 });
+    if (u.endsWith('/v9/projects/p1/env')) return ok({ envs: [{ id: 'e1', key: 'INSTAGRAM_ACCESS_TOKEN', target: ['production'] }] });
+    return ok({});
+  });
+  const auth = { authorization: 'Bearer test-cron-secret' };
+
+  let res = makeRes();
+  await cronRefresh({ method: 'PUT', headers: auth }, res);
+  assert.equal(res.statusCode, 405);
+  res = makeRes();
+  await cronRefresh({ method: 'GET', headers: {} }, res);
+  assert.equal(res.statusCode, 401);
+
+  process.env.VERCEL_DEPLOY_HOOK_URL = 'https://evil.example/hook';
+  res = makeRes();
+  await cronRefresh({ method: 'GET', headers: auth }, res);
+  assert.equal(res.statusCode, 200);
+  assert.ok(calls.some(c => c.startsWith('PATCH') && c.includes('/env/e1')));
+  assert.ok(!calls.some(c => c.includes('evil.example')), 'hook must be a Vercel URL');
+
+  process.env.VERCEL_DEPLOY_HOOK_URL = 'https://api.vercel.com/v1/integrations/deploy/abc';
+  res = makeRes();
+  await cronRefresh({ method: 'POST', headers: auth }, res);
+  assert.ok(calls.some(c => c.startsWith('POST') && c.includes('/integrations/deploy/abc')));
+  delete process.env.VERCEL_DEPLOY_HOOK_URL;
+});
+
+test('admin subscribers: needs consent to import, validates addresses, exports safely, deletes', async () => {
+  const call = async (method, body, query = {}) => { const res = makeRes(); await adminSubscribers({ method, headers: adminHeaders, body, query }, res); return res; };
+
+  const anon = makeRes();
+  await adminSubscribers({ method: 'GET', headers: {}, query: {} }, anon);
+  assert.equal(anon.statusCode, 401);
+
+  assert.equal((await call('POST', { emails: ['a@x.com'] })).statusCode, 400, 'consent flag required');
+  const res = await call('POST', { emails: ['new@x.com', 'bad', '<svg/onload=x>@a.b', 42], consentConfirmed: true });
+  assert.deepEqual([res.body.sent, res.body.skipped, res.body.remaining], [1, 3, 0]);
+  assert.equal(sent.length, 1);
+  assert.equal(await redis.exists('pending:new@x.com'), 1);
+
+  await addSubscribers('csv@x.com');
+  await redis.hset('subscriber:csv@x.com', { subscribedAt: 'd', source: '=cmd|calc' });
+  const csv = await call('GET', undefined, { format: 'csv' });
+  assert.ok(csv.body.includes('"\'=cmd|calc"'), 'formula prefix is neutralised');
+
+  assert.equal((await call('DELETE', { email: { x: 1 } })).statusCode, 400);
+  assert.equal((await call('DELETE', { email: 'CSV@x.com' })).statusCode, 200);
+  assert.equal(await redis.sismember('subscribers', 'csv@x.com'), 0);
+});
+
+test('admin unsub-reasons: never returns an email, even from older entries', async () => {
+  await redis.lpush('unsub-reasons', JSON.stringify({ email: 'old@x.com', reason: 'Other', date: 'd1' }));
+  await redis.lpush('unsub-reasons', JSON.stringify({ reason: 'Too frequent', date: 'd2' }));
+  const res = makeRes();
+  await adminReasons({ method: 'GET', headers: adminHeaders, query: {} }, res);
+  assert.equal(res.statusCode, 200);
+  assert.ok(!JSON.stringify(res.body).includes('old@x.com'));
+  assert.equal(res.body.reasons.length, 2);
 });
 
 // ---------- config ----------

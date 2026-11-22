@@ -89,8 +89,8 @@ In GitHub → Settings → Secrets, add:
 │   └── workflows/
 │       └── refresh-instagram-token.yml  # GitHub Actions
 ├── index.html                 # Homepage
-├── blog.html                  # Blog (coming soon)
-├── shop.html                  # Shop (coming soon)
+├── blog.html                  # Review listing
+├── shop.html                  # Shop (hidden, noindex)
 ├── about.html                 # About page
 ├── contact.html               # Contact page
 ├── vercel.json                # Vercel configuration

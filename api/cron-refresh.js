@@ -46,10 +46,6 @@ export default async function handler(req, res) {
     if (!newToken) return res.status(502).json({ error: 'No token in refresh response' });
     
     // Step 2: Update the environment variable in Vercel
-    const vercelApiUrl = teamId 
-      ? `https://api.vercel.com/v10/projects/${projectId}/env/INSTAGRAM_ACCESS_TOKEN?teamId=${teamId}`
-      : `https://api.vercel.com/v10/projects/${projectId}/env/INSTAGRAM_ACCESS_TOKEN`;
-    
     // First, get the current env var ID
     const getEnvUrl = teamId
       ? `https://api.vercel.com/v9/projects/${projectId}/env?teamId=${teamId}`

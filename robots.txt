@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /api/
 Allow: /api/newsletter-archive
 Disallow: /partials/

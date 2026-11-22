@@ -26,8 +26,9 @@ class InstagramFeed {
   /**
    * Translate with a fallback when the language manager is not ready
    */
-  t(key, fallback) {
-    return window.languageManager ? window.languageManager.translate(key) : fallback;
+  t(key, fallback, params = {}) {
+    if (window.languageManager) return window.languageManager.translate(key, params);
+    return Object.keys(params).reduce((text, p) => text.replace('{' + p + '}', params[p]), fallback);
   }
 
   /**
@@ -143,11 +144,11 @@ class InstagramFeed {
     item.href = post.permalink;
     item.target = '_blank';
     item.rel = 'noopener noreferrer';
-    item.setAttribute('aria-label', `View Instagram post: ${this.truncateText(post.caption, 50)}`);
+    item.setAttribute('aria-label', this.t('instagram.post.view', 'View Instagram post: {caption}', { caption: this.truncateText(post.caption, 50) }));
     
     const img = document.createElement('img');
     img.src = post.url;
-    img.alt = this.truncateText(post.caption, 100) || 'Instagram post';
+    img.alt = this.truncateText(post.caption, 100) || this.t('instagram.post.alt', 'Instagram post');
     img.loading = 'lazy';
     
     const overlay = document.createElement('div');

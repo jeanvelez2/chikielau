@@ -22,10 +22,10 @@ Chikielau is a bilingual (EN/ES) dark-themed book review website with a celestia
 ## Pages
 
 - `index.html` — Homepage: hero, featured reviews, Instagram feed, newsletter modal
-- `blog.html` / `blog-full.html` — Blog listing (coming soon)
+- `blog.html` - Review listing with genre filter and search (`?genre=`, `?q=`)
 - `reviews/*.html` — One page per book review
 - `privacy.html` — Privacy and cookie notice (EN and ES blocks)
-- `shop.html` / `shop-full.html` — Shop listing (coming soon)
+- `shop.html` / `shop-full.html` - Hidden and `noindex` until there are real products. Not in the nav or sitemap
 - `about.html` — Bio, reading stats, favorite genres
 - `contact.html` — Contact form
 - `newsletter.html` — Newsletter page

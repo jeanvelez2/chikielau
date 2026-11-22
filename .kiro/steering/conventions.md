@@ -58,6 +58,7 @@
 ## Translation Keys
 
 - Dot-notation namespacing: `section.subsection.element` (e.g., `hero.title`, `form.error.required`)
+- Run `npm run lint` and `npm test` before committing. CI runs both
 - Both `en` and `es` keys must always be added together, in `js/translations.js`. Static legal pages use `data-lang-block="en"` and `"es"` blocks
 - Never hardcode user-visible English in JS. Use `window.languageManager.translate(key, params)` and, for generated elements, `data-i18n` plus `data-i18n-params`
 - HTML elements get `data-i18n="key"`, the default English text stays as innerHTML

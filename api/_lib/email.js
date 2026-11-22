@@ -1,4 +1,4 @@
-import { createHmac } from 'crypto';
+import { createHmac, createHash } from 'crypto';
 import { BASE_URL } from './config.js';
 
 /** Escape HTML special characters including single quotes */
@@ -26,8 +26,11 @@ export function makeUnsubToken(email) { return hmac(`unsub:${email}`); }
 /** Generate 128-bit HMAC confirmation token for an email @param {string} email */
 export function makeConfirmToken(email) { return hmac(email); }
 
-/** Signed token for the open-tracking pixel. Binds the newsletter id and recipient. */
-export function makeTrackToken(newsletterId, email) { return hmac(`track:${newsletterId}:${email}`); }
+/** Opaque recipient id for the tracking pixel, so the address itself never appears in a URL. */
+export function recipientId(email) { return createHash('sha256').update(email).digest('hex').slice(0, 24); }
+
+/** Signed token for the open-tracking pixel. Binds the newsletter id and recipient id. */
+export function makeTrackToken(newsletterId, recipient) { return hmac(`track:${newsletterId}:${recipient}`); }
 
 /** Sanitize a URL: only allow http(s) and relative paths */
 function safeUrl(url) {
@@ -70,7 +73,7 @@ export function buildEmail(subject, body, email, newsletterId, opts = {}) {
   const unsubToken = makeUnsubToken(email);
   const unsubUrl = `${BASE_URL}/api/newsletter-unsubscribe?email=${encodeURIComponent(email)}&token=${unsubToken}`;
   const prefsUrl = `${BASE_URL}/api/newsletter-preferences?email=${encodeURIComponent(email)}&token=${unsubToken}`;
-  const trackUrl = `${BASE_URL}/api/newsletter-track?id=${encodeURIComponent(newsletterId)}&e=${encodeURIComponent(email)}&t=${makeTrackToken(newsletterId, email)}`;
+  const trackUrl = `${BASE_URL}/api/newsletter-track?id=${encodeURIComponent(newsletterId)}&u=${recipientId(email)}&t=${makeTrackToken(newsletterId, recipientId(email))}`;
   const htmlBody = markdownToHtml(body);
   const postal = process.env.MAIL_POSTAL_ADDRESS || '';
   const preheader = opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;">${escapeHtml(opts.preheader)}</div>` : '';

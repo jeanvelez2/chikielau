@@ -663,7 +663,6 @@ document.getElementById('shortcutsBtn').addEventListener('click', () => {
 });
 
 // #4 Newsletter status filter
-let allNewsletters = [];
 document.getElementById('nlFilter').addEventListener('change', (e) => {
   const v = e.target.value;
   const items = document.querySelectorAll('.newsletter-item');
@@ -709,8 +708,6 @@ try {
 } catch {}
 
 // #7 Undo delete (newsletter)
-let undoTimer = null;
-const origRemoveNl = removeNl;
 
 // #11 Retry failed sends
 function attachRetryListeners() {

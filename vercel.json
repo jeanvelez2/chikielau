@@ -4,12 +4,33 @@
   "redirects": [
     {
       "source": "/blog-post.html",
-      "destination": "/blog-full",
+      "destination": "/blog",
       "statusCode": 301
     },
     {
       "source": "/blog-post",
-      "destination": "/blog-full",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-full.html",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-full",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.chikielau.com"
+        }
+      ],
+      "destination": "https://chikielau.com/$1",
       "statusCode": 301
     }
   ],
@@ -118,6 +139,15 @@
         {
           "key": "Access-Control-Allow-Headers",
           "value": "Content-Type, Authorization, x-refresh-secret, x-admin-secret, x-csrf-token"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

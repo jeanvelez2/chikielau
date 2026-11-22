@@ -61,6 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
       applyFilters();
     });
   });
+  if (searchBox) {
+    try {
+      const initial = new URLSearchParams(location.search).get('q');
+      if (initial) searchBox.value = initial.slice(0, 100);
+    } catch { /* ignore a malformed query string */ }
+  }
   applyFilters();
   if (countEl && !activeGenre && !(searchBox && searchBox.value)) countEl.textContent = '';
   document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(applyFilters, 0)));
@@ -91,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         genres.forEach(g => {
           const a = document.createElement('a');
           a.className = 'genre-pill';
-          a.href = '../blog-full.html?genre=' + encodeURIComponent(g);
+          a.href = '../blog.html?genre=' + encodeURIComponent(g);
           a.textContent = g;
           div.appendChild(a);
         });

@@ -44,7 +44,6 @@ const footer = read('partials/footer.html').trim();
 const activeMap = {
   'index.html': 'nav.home',
   'blog.html': 'nav.blog',
-  'blog-full.html': 'nav.blog',
   'about.html': 'nav.about',
   'shop.html': 'nav.shop',
   'shop-full.html': 'nav.shop',

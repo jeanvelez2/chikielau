@@ -2566,3 +2566,10 @@ img[loading="lazy"].loaded { filter: none; }
 .legal-page code { color: var(--color-gold-light); }
 .legal-updated { color: var(--color-text-muted); }
 html[lang="es"] [data-lang-block="en"], html:not([lang="es"]) [data-lang-block="es"] { display: none; }
+
+/* Newsletter sign-up page */
+.newsletter-page { position: relative; z-index: 1; max-width: 60ch; min-height: 60vh; margin: 0 auto; padding: var(--spacing-2xl) var(--spacing-md); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--spacing-md); }
+.newsletter-page h1 { font-family: var(--font-primary); color: var(--color-gold-primary); margin: 0; }
+.newsletter-page .newsletter-form { width: 100%; }
+.newsletter-page__text { color: var(--color-text-primary); font-size: 1.15rem; }
+.newsletter-page__note { color: var(--color-text-muted); font-size: 0.9rem; }

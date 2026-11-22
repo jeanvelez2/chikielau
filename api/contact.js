@@ -50,6 +50,8 @@ export default async function handler(req, res) {
       auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }
     });
 
+    // Subject is plain text: drop line breaks, do not HTML-escape
+    const subjectTopic = topic ? topic.replace(/[\r\n]+/g, ' ').trim() : '';
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message);
@@ -58,7 +60,7 @@ export default async function handler(req, res) {
       from: process.env.GMAIL_USER,
       to: process.env.GMAIL_USER,
       replyTo: email,
-      subject: `${topic ? `[${escapeHtml(topic)}] ` : ''}New Contact Form Message from ${safeName}`,
+      subject: `${subjectTopic ? `[${subjectTopic}] ` : ''}New Contact Form Message from ${name.replace(/[\r\n]+/g, ' ').trim()}`,
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}${topic ? `\nTopic: ${topic}` : ''}\n\nMessage:\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

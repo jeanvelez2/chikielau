@@ -24,12 +24,21 @@ function validateEmail(email) {
 }
 
 /**
+ * Find the error element for an input. Some forms keep it outside the input's wrapper, so fall back to the form.
+ * @param {HTMLInputElement} input
+ * @returns {HTMLElement|null}
+ */
+function findErrorElement(input) {
+  return input.parentElement.querySelector('.error-message') || (input.form ? input.form.querySelector('.error-message') : null);
+}
+
+/**
  * Display error message for form input
  * @param {HTMLElement} input - Input element
  * @param {string} message - Error message to display
  */
 function showError(input, message) {
-  const errorElement = input.parentElement.querySelector('.error-message');
+  const errorElement = findErrorElement(input);
   if (errorElement) {
     // Use translation if available
     const translatedMessage = window.languageManager ? window.languageManager.translate(message) : message;
@@ -45,7 +54,7 @@ function showError(input, message) {
  * @param {HTMLElement} input - Input element
  */
 function clearError(input) {
-  const errorElement = input.parentElement.querySelector('.error-message');
+  const errorElement = findErrorElement(input);
   if (errorElement) {
     errorElement.textContent = '';
     errorElement.style.display = 'none';
@@ -384,8 +393,6 @@ async function submitContactForm(form) {
       },
       body: JSON.stringify(formData)
     });
-    
-    const data = await response.json();
     
     if (response.ok) {
       // Show success message
