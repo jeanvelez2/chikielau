@@ -4,7 +4,8 @@ import { safeCompare } from './_lib/config.js';
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  if (!safeCompare(req.headers.authorization || '', `Bearer ${process.env.CRON_SECRET}`)) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || !safeCompare(req.headers.authorization || '', `Bearer ${secret}`)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 

@@ -16,7 +16,7 @@ A beautiful, dark-themed book review website with Instagram integration and auto
 
 - HTML5, CSS3, JavaScript (Vanilla)
 - Vercel Serverless Functions
-- Instagram Basic Display API
+- Instagram API (Basic Display was retired in December 2024; use a business or creator account, see INSTAGRAM_SETUP.md)
 - GitHub Actions for automation
 
 ## Quick Start

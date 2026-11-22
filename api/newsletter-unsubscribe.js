@@ -1,131 +1,137 @@
 import { Redis } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
-import { makeUnsubToken } from './_lib/email.js';
-import { BASE_URL, safeCompare } from './_lib/config.js';
+import { makeUnsubToken, escapeHtml } from './_lib/email.js';
+import { safeCompare, clientIp } from './_lib/config.js';
+import { page, shell, pickLang, privatePage } from './_lib/pages.js';
 
 const redis = Redis.fromEnv();
 const ratelimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(5, '1 h'),
-  prefix: 'unsub-reason',
+  limiter: Ratelimit.slidingWindow(20, '1 h'),
+  prefix: 'unsub',
 });
 
+const REASONS = ['Too frequent', 'Not relevant', 'Never signed up', 'Other'];
+
+const T = {
+  en: {
+    invalid: ['Invalid link', 'This unsubscribe link is invalid.'],
+    error: ['Error', 'Something went wrong. Please try again.'],
+    limited: ['Too many requests', 'Please try again later.'],
+    confirmTitle: 'Unsubscribe?',
+    confirmText: 'Confirm that you want to stop receiving the Chikielau newsletter.',
+    confirmBtn: 'Unsubscribe',
+    doneTitle: 'Unsubscribed',
+    doneText: 'You have been unsubscribed from the Chikielau newsletter. Sorry to see you go!',
+    goneTitle: 'Already unsubscribed',
+    goneText: 'You are already unsubscribed from the Chikielau newsletter.',
+    why: 'Mind telling us why? (optional)',
+    reasons: ['Too many emails', 'Content not relevant', 'I never signed up', 'Other'],
+    send: 'Send feedback',
+    thanksTitle: 'Thank you',
+    thanksText: 'Thanks for the feedback!'
+  },
+  es: {
+    invalid: ['Enlace no válido', 'Este enlace para cancelar la suscripción no es válido.'],
+    error: ['Error', 'Algo salió mal. Por favor intenta de nuevo.'],
+    limited: ['Demasiadas solicitudes', 'Por favor intenta más tarde.'],
+    confirmTitle: '¿Cancelar suscripción?',
+    confirmText: 'Confirma que ya no quieres recibir el boletín de Chikielau.',
+    confirmBtn: 'Cancelar suscripción',
+    doneTitle: 'Suscripción cancelada',
+    doneText: 'Te has desuscrito del boletín de Chikielau. ¡Lamentamos verte partir!',
+    goneTitle: 'Ya estabas desuscrito',
+    goneText: 'Ya estás desuscrito del boletín de Chikielau.',
+    why: '¿Nos cuentas por qué? (opcional)',
+    reasons: ['Demasiados correos', 'Contenido no relevante', 'Nunca me suscribí', 'Otro'],
+    send: 'Enviar',
+    thanksTitle: 'Gracias',
+    thanksText: '¡Gracias por tu opinión!'
+  }
+};
+
+/** Read email and token from the query string first, then the body. Works for JSON, form and one-click posts. */
+function readCredentials(req) {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const email = req.query?.email || body.email;
+  const token = req.query?.token || body.token;
+  if (typeof email !== 'string' || typeof token !== 'string' || !email || !token) return null;
+  return { email: email.toLowerCase().trim(), token };
+}
+
+function actionUrl(email, token) {
+  return `/api/newsletter-unsubscribe?email=${encodeURIComponent(email)}&token=${encodeURIComponent(token)}`;
+}
+
+function confirmPage(email, token, lang) {
+  const t = T[lang];
+  return shell(t.confirmTitle, `<p>${escapeHtml(t.confirmText)}</p>
+<form method="post" action="${escapeHtml(actionUrl(email, token))}"><button class="btn" type="submit">${escapeHtml(t.confirmBtn)}</button></form>`, { lang });
+}
+
+function donePage(email, token, lang, alreadyGone) {
+  const t = T[lang];
+  if (alreadyGone) return page(t.goneTitle, t.goneText, lang);
+  const options = REASONS.map((value, i) =>
+    `<label><input type="radio" name="reason" value="${escapeHtml(value)}" required> <span>${escapeHtml(t.reasons[i])}</span></label>`).join('\n');
+  return shell(t.doneTitle, `<p>${escapeHtml(t.doneText)}</p>
+<p class="muted">${escapeHtml(t.why)}</p>
+<form method="post" action="${escapeHtml(actionUrl(email, token))}">
+<div class="opts">${options}</div>
+<button class="btn" type="submit">${escapeHtml(t.send)}</button>
+</form>`, { lang });
+}
+
 export default async function handler(req, res) {
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://graph.instagram.com; frame-ancestors 'none'");
-  if (req.method === 'GET') {
-    const { email, token } = req.query;
-    if (!email || !token) {
-      return res.status(400).send(page('Invalid link', 'This unsubscribe link is invalid.'));
-    }
-
-    const lower = email.toLowerCase();
-    if (!safeCompare(token, makeUnsubToken(lower))) {
-      return res.status(400).send(page('Invalid link', 'This unsubscribe link is invalid.'));
-    }
-
-    try {
-      const exists = await redis.sismember('subscribers', lower);
-      if (!exists) return res.status(200).send(unsubPage(lower, token, true));
-      await redis.srem('subscribers', lower);
-      await redis.del(`subscriber:${lower}`);
-      return res.status(200).send(unsubPage(lower, token, false));
-    } catch (error) {
-      console.error('Unsubscribe error:', error);
-      return res.status(500).send(page('Error', 'Something went wrong. Please try again.'));
-    }
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (req.method === 'POST') {
-    try {
-      const ip = req.headers['x-forwarded-for']?.split(',')[0] || 'unknown';
-      const { success: allowed } = await ratelimit.limit(ip);
-      if (!allowed) return res.status(429).json({ error: 'Too many requests' });
-    } catch { /* allow request if rate limiter fails */ }
+  privatePage(res);
+  const lang = pickLang(req);
+  const t = T[lang];
+  const wantsJson = String(req.headers?.['content-type'] || '').includes('application/json');
+  const fail = (code, [title, text]) => wantsJson
+    ? res.status(code).json({ error: text })
+    : res.status(code).send(page(title, text, lang));
 
-    const { email, token, reason } = req.body;
-    if (!email || !token) return res.status(400).json({ error: 'Invalid request' });
+  const creds = readCredentials(req);
+  if (!creds || !safeCompare(creds.token, makeUnsubToken(creds.email))) return fail(400, t.invalid);
+  const { email, token } = creds;
 
-    const lower = email.toLowerCase();
-    if (!safeCompare(token, makeUnsubToken(lower))) {
-      return res.status(400).json({ error: 'Invalid token' });
-    }
+  // GET only shows a confirmation form. Link scanners that prefetch the URL must not unsubscribe anyone.
+  if (req.method === 'GET') return res.status(200).send(confirmPage(email, token, lang));
 
-    if (reason && reason.length <= 500) {
-      await redis.lpush('unsub-reasons', JSON.stringify({ email: lower, reason, date: new Date().toISOString() }));
-    }
-
-    return res.status(200).json({ success: true });
-  }
-
-  return res.status(405).json({ error: 'Method not allowed' });
-}
-
-function page(title, message) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>${title} - Chikielau</title>
-<style>body{background:#1A1A1A;color:#FFF8E7;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
-.box{text-align:center;max-width:500px;padding:40px}.box h1{color:#D4AF37;font-family:Georgia,serif}
-.box a{color:#D4AF37}</style></head>
-<body><div class="box"><h1>${title}</h1><p>${message}</p><p><a href="${BASE_URL}">← Back to Chikielau</a></p></div></body></html>`;
-}
-
-function unsubPage(email, token, alreadyGone) {
-  const safeEmail = email.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/`/g, '\\`').replace(/\$/g, '\\$').replace(/<\//g, '<\\/');
-  const safeToken = token.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/`/g, '\\`').replace(/\$/g, '\\$').replace(/<\//g, '<\\/');
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Unsubscribed - Chikielau</title>
-<style>body{background:#1A1A1A;color:#FFF8E7;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
-.box{text-align:center;max-width:500px;padding:40px}.box h1{color:#D4AF37;font-family:Georgia,serif}
-.box a{color:#D4AF37}
-.reasons{display:flex;flex-direction:column;gap:8px;margin:20px 0;text-align:left}
-.reasons label{cursor:pointer;padding:8px 12px;border:1px solid #2C2C2C;border-radius:4px}
-.reasons label:hover{border-color:#D4AF37}
-.reasons input[type="radio"]{margin-right:8px}
-#reasonMsg{color:#8f8;display:none;margin-top:12px}
-button.btn-reason{background:#D4AF37;color:#1A1A1A;border:none;padding:8px 24px;border-radius:4px;cursor:pointer;font-weight:bold;margin-top:12px}
-</style></head>
-<body><div class="box">
-<h1 id="t-title">${alreadyGone ? 'Already Unsubscribed' : 'Unsubscribed'}</h1>
-<p id="t-msg">${alreadyGone ? 'You are already unsubscribed from the Chikielau newsletter.' : 'You have been unsubscribed from the Chikielau newsletter. Sorry to see you go!'}</p>
-${alreadyGone ? '' : `<p style="color:#BCAAA4;font-size:14px;" id="t-why">Mind telling us why? (optional)</p>
-<div class="reasons">
-  <label><input type="radio" name="reason" value="Too frequent"> <span class="t-r1">Too many emails</span></label>
-  <label><input type="radio" name="reason" value="Not relevant"> <span class="t-r2">Content not relevant</span></label>
-  <label><input type="radio" name="reason" value="Never signed up"> <span class="t-r3">I never signed up</span></label>
-  <label><input type="radio" name="reason" value="Other"> <span class="t-r4">Other</span></label>
-</div>
-<button class="btn-reason" id="sendReason">Send Feedback</button>
-<p id="reasonMsg">Thanks for the feedback!</p>`}
-<p><a href="${BASE_URL}" id="t-back">← Back to Chikielau</a></p>
-</div>
-<script>
-if (navigator.language && navigator.language.startsWith('es')) {
-  document.getElementById('t-title').textContent=${alreadyGone ? "'Ya desuscrito'" : "'Desuscrito'"};
-  document.getElementById('t-msg').textContent=${alreadyGone ? "'Ya estás desuscrito del boletín de Chikielau.'" : "'Te has desuscrito del boletín de Chikielau. ¡Lamentamos verte partir!'"};
-  document.getElementById('t-back').textContent='← Volver a Chikielau';
-  ${!alreadyGone ? `document.getElementById('t-why').textContent='¿Nos cuentas por qué? (opcional)';
-  document.querySelector('.t-r1').textContent='Demasiados correos';
-  document.querySelector('.t-r2').textContent='Contenido no relevante';
-  document.querySelector('.t-r3').textContent='Nunca me suscribí';
-  document.querySelector('.t-r4').textContent='Otro';
-  document.getElementById('sendReason').textContent='Enviar';
-  document.getElementById('reasonMsg').textContent='¡Gracias por tu opinión!';` : ''}
-}
-${!alreadyGone ? `document.getElementById('sendReason').addEventListener('click', async () => {
-  const checked = document.querySelector('input[name="reason"]:checked');
-  if (!checked) return;
   try {
-    await fetch('/api/newsletter-unsubscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: '${safeEmail}', token: '${safeToken}', reason: checked.value })
-    });
-  } catch {}
-  document.getElementById('sendReason').style.display = 'none';
-  document.getElementById('reasonMsg').style.display = 'block';
-  document.querySelector('.reasons').style.display = 'none';
-});` : ''}
-</script></body></html>`;
+    const { success } = await ratelimit.limit(clientIp(req));
+    if (!success) return fail(429, t.limited);
+  } catch { /* an unsubscribe must never be blocked by a rate limiter outage */ }
+
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+
+    // Feedback form: store the reason only (no email), then thank the user.
+    if (typeof body.reason === 'string' && body.reason) {
+      if (REASONS.includes(body.reason)) {
+        await redis.lpush('unsub-reasons', JSON.stringify({ reason: body.reason, date: new Date().toISOString() }));
+        await redis.ltrim('unsub-reasons', 0, 499);
+      }
+      return wantsJson
+        ? res.status(200).json({ success: true })
+        : res.status(200).send(page(t.thanksTitle, t.thanksText, lang));
+    }
+
+    // Unsubscribe action: confirm form submit, or RFC 8058 one-click POST from the mail client.
+    const exists = await redis.sismember('subscribers', email);
+    if (exists) {
+      await redis.srem('subscribers', email);
+      await redis.del(`subscriber:${email}`);
+    }
+    return wantsJson
+      ? res.status(200).json({ success: true })
+      : res.status(200).send(donePage(email, token, lang, !exists));
+  } catch (error) {
+    console.error('Unsubscribe error:', error);
+    return fail(500, t.error);
+  }
 }

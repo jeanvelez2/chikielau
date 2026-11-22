@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
+import { clientIp } from './_lib/config.js';
 
 const ratelimit = new Ratelimit({
   redis: Redis.fromEnv(),
@@ -13,8 +14,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const ip = req.headers['x-forwarded-for']?.split(',')[0] || 'anonymous';
-    const { success } = await ratelimit.limit(ip);
+    const { success } = await ratelimit.limit(clientIp(req));
     if (!success) return res.status(429).json({ error: 'Too many requests' });
   } catch { /* allow request if rate limiter fails */ }
 

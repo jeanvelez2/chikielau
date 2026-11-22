@@ -6,6 +6,9 @@
 import { safeCompare } from './_lib/config.js';
 
 export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret || !safeCompare(req.headers.authorization || '', `Bearer ${cronSecret}`)) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -95,7 +98,13 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'Failed to update token' });
     }
     
-    // Success!
+    // A changed env var only reaches new deployments. If a deploy hook is configured, trigger a redeploy so the
+    // running site picks up the new token. The old token stays valid until it expires, so this is not urgent.
+    const hook = process.env.VERCEL_DEPLOY_HOOK_URL;
+    if (hook && hook.startsWith('https://api.vercel.com/')) {
+      try { await fetch(hook, { method: 'POST' }); } catch (e) { console.error('Deploy hook failed:', e.message); }
+    }
+
     return res.status(200).json({
       success: true,
       message: 'Instagram token refreshed and updated automatically',

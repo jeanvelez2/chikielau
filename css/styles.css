@@ -832,6 +832,8 @@ textarea.error {
 }
 
 
+.instagram-error__link { margin-top: var(--spacing-sm); display: inline-block; }
+
 /* ===== Footer Component ===== */
 .site-footer {
   background-color: var(--color-background-secondary);
@@ -2551,3 +2553,16 @@ select:focus {
 /* Image blur-up */
 img[loading="lazy"] { filter: blur(10px); transition: filter 0.5s ease; }
 img[loading="lazy"].loaded { filter: none; }
+
+/* Honeypot field for bots. Hidden from sighted users and assistive tech. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Legal pages: show the block that matches the page language */
+.legal-page { position: relative; z-index: 1; max-width: 75ch; margin: 0 auto; padding: var(--spacing-xl) var(--spacing-md); }
+.legal-page h1 { font-family: var(--font-primary); color: var(--color-gold-primary); margin-bottom: var(--spacing-xs); }
+.legal-page h2 { font-family: var(--font-primary); font-size: 1.5rem; margin-top: var(--spacing-lg); }
+.legal-page ul { padding-left: var(--spacing-md); }
+.legal-page li { margin-bottom: var(--spacing-xs); }
+.legal-page code { color: var(--color-gold-light); }
+.legal-updated { color: var(--color-text-muted); }
+html[lang="es"] [data-lang-block="en"], html:not([lang="es"]) [data-lang-block="es"] { display: none; }

@@ -160,14 +160,14 @@ async function loadNewsletters() {
         <div class="newsletter-meta">
           <span class="badge badge-${n.status}">${n.status}</span>
           <span>${n.createdAt ? new Date(n.createdAt).toLocaleDateString() : ''}</span>
-          ${n.sentTo !== undefined && n.status === 'sent' ? `<span>Sent to ${n.sentTo}</span>` : ''}
+          ${n.sentTo !== undefined && (n.status === 'sent' || n.status === 'partial') ? `<span>Sent to ${n.sentTo}</span>` : ''}
           ${n.failedTo ? `<span style="color:#f88;">Failed: ${(() => { try { const f = typeof n.failedTo === 'string' ? JSON.parse(n.failedTo) : n.failedTo; return f.length; } catch { return '?'; } })()}</span><button class="btn-sm" style="background:#5e2e2e;color:#f88;" data-failed-nl="${n.id}" data-failed-emails="${esc(JSON.stringify(typeof n.failedTo === 'string' ? JSON.parse(n.failedTo) : n.failedTo))}">View Failed</button><button class="btn-sm btn-send" data-retry-nl="${n.id}">Retry Failed</button>` : ''}
           ${n.scheduledAt ? `<span>Scheduled: ${new Date(n.scheduledAt).toLocaleString()}</span>` : ''}
           <span class="opens-info" data-opens-id="${n.id}"></span>
           ${n.status === 'draft' || n.status === 'scheduled' ? `<button class="btn-sm btn-edit" data-edit-nl="${n.id}">Edit</button>` : ''}
           ${n.status === 'sent' ? `<button class="btn-sm btn-edit" data-view-nl="${n.id}">View</button>` : ''}
           <button class="btn-sm btn-edit" data-clone-nl="${n.id}">Clone</button>
-          ${n.status === 'draft' ? `<button class="btn-sm btn-send" data-send-nl="${n.id}">Send</button>` : ''}
+          ${['draft', 'partial', 'sending', 'failed'].includes(n.status) ? `<button class="btn-sm btn-send" data-send-nl="${n.id}">${n.status === 'draft' ? 'Send' : 'Resume'}</button>` : ''}
           <button class="btn-danger" data-remove-nl="${n.id}">Delete</button>
         </div>
       </div>`).join('');
@@ -187,7 +187,7 @@ async function loadNewsletters() {
         const nl = nls.find(n => n.id === btn.dataset.viewNl);
         if (!nl) return;
         const w = window.open('', '_blank');
-        w.document.write(`<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#1A1A1A;color:#FFF8E7;padding:30px;border-radius:8px;"><h1 style="color:#D4AF37;font-family:Georgia,serif;text-align:center;">${esc(nl.subject)}</h1><div style="line-height:1.6"><p>${mdToHtml(nl.body)}</p></div></div>`);
+        w.document.write(`<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#12101C;color:#EFE6D3;padding:30px;border-radius:8px;"><h1 style="color:#C9A24A;font-family:Georgia,serif;text-align:center;">${esc(nl.subject)}</h1><div style="line-height:1.6"><p>${mdToHtml(nl.body)}</p></div></div>`);
         w.document.close();
       });
     });
@@ -443,17 +443,17 @@ async function submitNewsletter(send, scheduledAt) {
       // Update existing
       data = await api(API.newsletters, {
         method: 'PUT',
-        body: JSON.stringify({ id: editId, subject, body, send, preheader, footerMessage })
+        body: JSON.stringify({ id: editId, subject, body, send, preheader, footerMessage, digest: document.getElementById('nlDigest').checked })
       });
     } else {
       // Create new (or schedule)
       data = await api(API.newsletters, {
         method: 'POST',
-        body: JSON.stringify({ subject, body, send, scheduledAt, preheader, footerMessage })
+        body: JSON.stringify({ subject, body, send, scheduledAt, preheader, footerMessage, digest: document.getElementById('nlDigest').checked })
       });
     }
 
-    const msgText = send ? `Sent to ${data.sentTo} subscriber${data.sentTo != 1 ? 's' : ''}!` : (scheduledAt ? 'Newsletter scheduled!' : 'Draft saved');
+    const msgText = send ? sendSummary(data) : (scheduledAt ? 'Newsletter scheduled!' : 'Draft saved');
     showMsg(msg, msgText, 'success');
     composeDirty = false;
     resetCompose();
@@ -473,6 +473,7 @@ function editNl(id, newsletters) {
   document.getElementById('nlBody').value = nl.body;
   document.getElementById('nlPreheader').value = nl.preheader || '';
   document.getElementById('nlFooter').value = nl.footerMessage || '';
+  document.getElementById('nlDigest').checked = nl.digest === true || nl.digest === 'true';
   document.getElementById('editingId').value = id;
   document.getElementById('previewBox').style.display = 'none';
   nlBody.dispatchEvent(new Event('input'));
@@ -484,6 +485,13 @@ function editNl(id, newsletters) {
   showMsg(document.getElementById('composeMsg'), `Editing: ${nl.subject}`, 'success');
 }
 
+/** Human summary of a send result, including a partial send that needs resuming */
+function sendSummary(data) {
+  const plural = data.sentTo != 1 ? 's' : '';
+  if (data.status === 'partial') return `Sent to ${data.sentTo} subscriber${plural} so far. ${data.remaining} still to send. Use Resume to continue (a quota or time limit stopped this run).`;
+  return `Sent to ${data.sentTo} subscriber${plural}!`;
+}
+
 async function sendExisting(id) {
   if (!confirm(`Send this newsletter to ${subscriberCount} subscriber${subscriberCount !== 1 ? 's' : ''}?`)) return;
   try {
@@ -491,7 +499,7 @@ async function sendExisting(id) {
       method: 'PUT',
       body: JSON.stringify({ id, send: true })
     });
-    showMsg(document.getElementById('composeMsg'), `Sent to ${data.sentTo} subscriber${data.sentTo != 1 ? 's' : ''}!`, 'success');
+    showMsg(document.getElementById('composeMsg'), sendSummary(data), data.status === 'partial' ? 'error' : 'success');
     await loadNewsletters();
   } catch (err) { alert(err.message); }
 }
@@ -600,7 +608,7 @@ async function loadFeedback() {
     list.innerHTML = data.reasons.map(r => `
       <div class="reason-item">
         <span class="reason-text">${esc(r.reason)}</span>
-        <span class="reason-meta">${esc(r.email)}<br>${r.date ? new Date(r.date).toLocaleDateString() : ''}</span>
+        <span class="reason-meta">${r.date ? new Date(r.date).toLocaleDateString() : ''}</span>
       </div>`).join('');
   } catch (err) {
     document.getElementById('feedbackList').innerHTML = `<div class="admin-msg error">${esc(err.message)}</div>`;
@@ -635,8 +643,8 @@ function showMsg(el, text, type) {
 // #7 Undo toast
 function showUndo(msg, onUndo, onConfirm) {
   const toast = document.createElement('div');
-  toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2C2C2C;color:#FFF8E7;padding:12px 20px;border-radius:6px;display:flex;gap:12px;align-items:center;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,0.5);';
-  toast.innerHTML = `<span>${msg}</span><button style="background:#D4AF37;color:#1A1A1A;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-weight:bold;">Undo</button>`;
+  toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#322B47;color:#EFE6D3;padding:12px 20px;border-radius:6px;display:flex;gap:12px;align-items:center;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,0.5);';
+  toast.innerHTML = `<span>${msg}</span><button style="background:#C9A24A;color:#12101C;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-weight:bold;">Undo</button>`;
   document.body.appendChild(toast);
   let undone = false;
   toast.querySelector('button').addEventListener('click', () => { undone = true; toast.remove(); onUndo(); });
@@ -673,15 +681,15 @@ document.getElementById('importFile').addEventListener('change', async (e) => {
   const text = await file.text();
   const emails = text.split(/[\n,]/).map(s => s.trim().replace(/^"|"$/g, '')).filter(s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
   if (!emails.length) { alert('No valid emails found in CSV'); return; }
-  if (!confirm(`Import ${emails.length} email${emails.length > 1 ? 's' : ''}? Confirmation emails will be sent to each.`)) return;
+  if (!confirm(`Import ${emails.length} email${emails.length > 1 ? 's' : ''}? A confirmation email will be sent to each.\n\nOnly continue if these people already agreed to hear from you.`)) return;
   const btn = document.getElementById('importBtn');
   btn.disabled = true; btn.textContent = 'Importing...';
   try {
     const data = await api(API.subscribers, {
       method: 'POST',
-      body: JSON.stringify({ emails })
+      body: JSON.stringify({ emails, consentConfirmed: true })
     });
-    alert(`Import done: ${data.sent} confirmation emails sent, ${data.skipped} skipped`);
+    alert(`Import done: ${data.sent} confirmation emails sent, ${data.skipped} skipped` + (data.remaining ? `. ${data.remaining} not processed (time limit). Import them again.` : ''));
     await loadSubscribers();
   } catch (err) { alert(err.message); }
   finally { btn.disabled = false; btn.textContent = 'Import CSV'; e.target.value = ''; }

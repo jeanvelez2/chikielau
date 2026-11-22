@@ -114,7 +114,7 @@ vercel --prod
 
 ## How It Works
 
-1. **GitHub Actions** runs the workflow on the 1st of every month at midnight UTC
+1. **GitHub Actions** runs the workflow on the 3rd of every month at midnight UTC (the Vercel cron already refreshes on the 1st)
 2. The workflow calls your `/api/cron-refresh` endpoint
 3. The endpoint:
    - Refreshes your Instagram token (extends by 60 days)
@@ -219,7 +219,7 @@ This returns the new token. Update `INSTAGRAM_ACCESS_TOKEN` in Vercel manually.
 ## Next Steps
 
 1. ✅ Set up is complete!
-2. 📅 Token will refresh automatically on the 1st of every month
+2. 📅 Token will refresh automatically on the 1st (Vercel cron) and the 3rd (GitHub backup)
 3. 📊 Monitor via GitHub Actions tab
 4. 🎉 Your Instagram feed stays live forever
 
@@ -235,7 +235,7 @@ This returns the new token. Update `INSTAGRAM_ACCESS_TOKEN` in Vercel manually.
 A: No! This works with the free Hobby plan.
 
 **Q: How often does it run?**
-A: Once per month on the 1st at midnight UTC. You can customize this.
+A: Once per month on the 1st (Vercel cron) with a GitHub backup on the 3rd, both at midnight UTC. You can customize this.
 
 **Q: Can I test it before the scheduled time?**
 A: Yes! Use the "Run workflow" button in GitHub Actions.

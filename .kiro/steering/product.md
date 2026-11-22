@@ -16,18 +16,15 @@ Chikielau is a bilingual (EN/ES) dark-themed book review website with a celestia
 ## Brand Identity
 
 - Dark celestial theme with gold accents
-- Typography: Playfair Display (headings), Lato (body) via Google Fonts
-- Color palette:
-  - Backgrounds: #1A1A1A (primary), #2C2C2C (secondary)
-  - Accent: #D4AF37 (gold)
-  - Text: #FFF8E7 (cream primary), #D7CCC8 (secondary), #BCAAA4 (muted)
-  - Gold light: #F4E4C1, Cream secondary: #F5F5DC
+- Night sky and parchment. Typography: Fraunces (headings), Source Sans 3 (body), both self-hosted in `assets/fonts/`
+- Colors are defined in `css/variables.css` and listed in `design.md`
 
 ## Pages
 
 - `index.html` — Homepage: hero, featured reviews, Instagram feed, newsletter modal
 - `blog.html` / `blog-full.html` — Blog listing (coming soon)
-- `blog-post.html` — Individual blog post template
+- `reviews/*.html` — One page per book review
+- `privacy.html` — Privacy and cookie notice (EN and ES blocks)
 - `shop.html` / `shop-full.html` — Shop listing (coming soon)
 - `about.html` — Bio, reading stats, favorite genres
 - `contact.html` — Contact form

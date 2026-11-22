@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const data = await response.json();
     if (!data.access_token) return res.status(502).json({ error: 'No token in refresh response' });
     
-    // Return the new token and expiration info
+    // Only expiry info is returned. The token itself is never sent to the caller.
     const days = data.expires_in ? Math.floor(data.expires_in / 86400) : null;
     return res.status(200).json({
       success: true,

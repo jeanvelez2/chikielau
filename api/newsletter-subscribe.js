@@ -1,7 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
-import { makeConfirmToken, createTransporter } from './_lib/email.js';
-import { BASE_URL } from './_lib/config.js';
+import { makeConfirmToken, createTransporter, escapeHtml } from './_lib/email.js';
+import { BASE_URL, clientIp, isValidEmail } from './_lib/config.js';
 
 const redis = Redis.fromEnv();
 const ratelimit = new Ratelimit({
@@ -10,43 +10,48 @@ const ratelimit = new Ratelimit({
   prefix: 'newsletter',
 });
 
+const RESEND_COOLDOWN_SECONDS = 300;
+const GENERIC_MESSAGE = 'Check your email to confirm your subscription!';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // This endpoint sends email, so a rate limiter outage must not leave it open.
   try {
-    const ip = req.headers['x-forwarded-for']?.split(',')[0] || 'anonymous';
-    const { success } = await ratelimit.limit(ip);
+    const { success } = await ratelimit.limit(clientIp(req));
     if (!success) return res.status(429).json({ error: 'Too many requests' });
-  } catch { /* allow request if rate limiter fails */ }
+  } catch (err) {
+    console.error('Rate limiter unavailable:', err.message);
+    return res.status(503).json({ error: 'Service temporarily unavailable' });
+  }
 
-  const { email, source, resend } = req.body;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const { email, source, hp_contact: honeypot } = body;
+  if (!isValidEmail(email)) {
     return res.status(400).json({ error: 'Valid email required' });
   }
 
+  // Honeypot: real visitors never see or fill this field. Answer like a success so bots learn nothing.
+  if (typeof honeypot === 'string' && honeypot.trim()) {
+    return res.status(200).json({ success: true, message: GENERIC_MESSAGE });
+  }
+
   const lower = email.toLowerCase();
+  const safeSource = typeof source === 'string' ? source.slice(0, 30) : 'unknown';
 
   try {
+    // Same answer for new, pending and already-subscribed addresses, so the form cannot be used to probe the list.
     const exists = await redis.sismember('subscribers', lower);
-    if (exists) {
-      return res.status(200).json({ success: true, message: 'Already subscribed' });
-    }
+    if (exists) return res.status(200).json({ success: true, message: GENERIC_MESSAGE });
 
-    const reasons = await redis.lrange('unsub-reasons', 0, 199);
-    const wasSubscribed = reasons.some(r => {
-      const entry = typeof r === 'string' ? JSON.parse(r) : r;
-      return entry.email === lower;
-    });
-
-    const pending = await redis.exists(`pending:${lower}`);
-    if (pending && !resend) {
-      return res.status(200).json({ success: true, message: 'Confirmation email already sent. Check your inbox.', canResend: true });
-    }
+    // At most one confirmation email per address every few minutes, whatever the client asks for.
+    const first = await redis.set(`confirm-cooldown:${lower}`, '1', { nx: true, ex: RESEND_COOLDOWN_SECONDS });
+    if (!first) return res.status(200).json({ success: true, message: GENERIC_MESSAGE });
 
     const token = makeConfirmToken(lower);
-    await redis.set(`pending:${lower}`, JSON.stringify({ token, source: source || 'unknown' }), { ex: 86400 });
+    await redis.set(`pending:${lower}`, JSON.stringify({ token, source: safeSource }), { ex: 86400 });
 
     const confirmUrl = `${BASE_URL}/api/newsletter-confirm?email=${encodeURIComponent(lower)}&token=${token}`;
     const transporter = await createTransporter();
@@ -58,27 +63,29 @@ export default async function handler(req, res) {
       subject: 'Confirm your subscription to Chikielau',
       text: `Welcome to Chikielau!\n\nClick the link below to confirm your newsletter subscription:\n${confirmUrl}\n\nThis link expires in 24 hours. If you didn't request this, ignore this email.\n\n---\nchikielau.com`,
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #1A1A1A; color: #FFF8E7; padding: 30px; border-radius: 8px;">
-          <h1 style="color: #D4AF37; font-family: Georgia, serif; text-align: center;">Welcome to Chikielau!</h1>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #12101C; color: #EFE6D3; padding: 30px; border-radius: 8px;">
+          <h1 style="color: #C9A24A; font-family: Georgia, serif; text-align: center;">Welcome to Chikielau!</h1>
           <p style="line-height: 1.6; text-align: center;">Click the button below to confirm your newsletter subscription.</p>
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${confirmUrl}" style="background-color: #D4AF37; color: #1A1A1A; padding: 12px 32px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block;">Confirm Subscription</a>
+            <a href="${escapeHtml(confirmUrl)}" style="background-color: #C9A24A; color: #12101C; padding: 12px 32px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block;">Confirm Subscription</a>
           </div>
-          <p style="color: #BCAAA4; font-size: 12px; text-align: center;">This link expires in 24 hours. If you didn't request this, ignore this email.</p>
-          <hr style="border: 1px solid #2C2C2C; margin: 30px 0;">
-          <p style="color: #BCAAA4; font-size: 12px; text-align: center;">
-            <a href="${BASE_URL}" style="color: #D4AF37;">chikielau.com</a> ·
-            <a href="https://instagram.com/chikielau" style="color: #BCAAA4;">Instagram</a> ·
-            <a href="https://tiktok.com/@chikielau" style="color: #BCAAA4;">TikTok</a> ·
-            <a href="https://goodreads.com/chikielau" style="color: #BCAAA4;">Goodreads</a>
+          <p style="color: #B9B6C9; font-size: 12px; text-align: center;">This link expires in 24 hours. If you didn't request this, ignore this email.</p>
+          <hr style="border: 1px solid #322B47; margin: 30px 0;">
+          <p style="color: #B9B6C9; font-size: 12px; text-align: center;">
+            <a href="${BASE_URL}" style="color: #C9A24A;">chikielau.com</a> &middot;
+            <a href="https://instagram.com/chikielau" style="color: #B9B6C9;">Instagram</a> &middot;
+            <a href="https://tiktok.com/@chikielau" style="color: #B9B6C9;">TikTok</a> &middot;
+            <a href="https://goodreads.com/chikielau" style="color: #B9B6C9;">Goodreads</a>
           </p>
         </div>
       `
     });
 
-    return res.status(200).json({ success: true, message: wasSubscribed ? 'Welcome back! Check your email to re-confirm your subscription.' : 'Check your email to confirm your subscription!' });
+    return res.status(200).json({ success: true, message: GENERIC_MESSAGE });
   } catch (error) {
     console.error('Newsletter subscribe error:', error);
+    // Let the visitor retry right away if the email could not be sent
+    await redis.del(`confirm-cooldown:${lower}`).catch(() => {});
     return res.status(500).json({ error: 'Failed to subscribe' });
   }
 }

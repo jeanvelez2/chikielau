@@ -149,6 +149,7 @@ textarea.error{border-color:var(--color-error);border-style:dashed}
 .instagram-item:hover .instagram-overlay{opacity:1}
 .instagram-item:hover img{transform:scale(1.1)}
 .instagram-icon{font-size:2rem;filter:drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5))}
+.instagram-error__link{margin-top:var(--spacing-sm);display:inline-block}
 .site-footer{background-color:var(--color-background-secondary);border-top:1px solid var(--color-black-tertiary);padding:var(--spacing-2xl) 0 var(--spacing-lg);margin-top:var(--spacing-3xl)}
 .footer-container{max-width:var(--container-max-width);margin:0 auto;padding:0 var(--container-padding)}
 .footer-content{display:grid;grid-template-columns:1fr;gap:var(--spacing-xl);margin-bottom:var(--spacing-xl)}
@@ -488,3 +489,12 @@ select:focus{outline:none;border-color:var(--input-focus-border-color)}
 .challenge-label{font-size:var(--font-size-sm);color:var(--color-text-secondary)}
 img[loading="lazy"]{filter:blur(10px);transition:filter 0.5s ease}
 img[loading="lazy"].loaded{filter:none}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.legal-page{position:relative;z-index:1;max-width:75ch;margin:0 auto;padding:var(--spacing-xl) var(--spacing-md)}
+.legal-page h1{font-family:var(--font-primary);color:var(--color-gold-primary);margin-bottom:var(--spacing-xs)}
+.legal-page h2{font-family:var(--font-primary);font-size:1.5rem;margin-top:var(--spacing-lg)}
+.legal-page ul{padding-left:var(--spacing-md)}
+.legal-page li{margin-bottom:var(--spacing-xs)}
+.legal-page code{color:var(--color-gold-light)}
+.legal-updated{color:var(--color-text-muted)}
+html[lang="es"] [data-lang-block="en"], html:not([lang="es"]) [data-lang-block="es"]{display:none}

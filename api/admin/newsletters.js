@@ -1,11 +1,31 @@
 import { Redis } from '@upstash/redis';
-import { adminAuth } from '../_lib/config.js';
+import { requireAdmin } from '../_lib/admin.js';
+import { isValidEmail } from '../_lib/config.js';
 import { sendNewsletter, buildEmail, createTransporter } from '../_lib/email.js';
 
 const redis = Redis.fromEnv();
 
+const EDIT_LOCKED = ['sent', 'sending', 'partial'];
+const isTrue = v => v === true || v === 'true' || v === 1 || v === '1';
+const isText = (v, max) => typeof v === 'string' && v.length <= max;
+
+/** Run a (possibly resumed) send and shape the JSON response. */
+async function runSend(res, id, nl) {
+  await redis.hset(`newsletter:${id}`, { status: 'sending' });
+  const result = await sendNewsletter(redis, id, String(nl.subject), String(nl.body), {
+    preheader: nl.preheader ? String(nl.preheader) : undefined,
+    footerMessage: nl.footerMessage ? String(nl.footerMessage) : undefined,
+    digest: isTrue(nl.digest)
+  });
+  if (result.status === 'locked') {
+    return res.status(409).json({ error: 'A send for this newsletter is already running' });
+  }
+  return res.status(200).json({ success: true, id, sentTo: result.total, sentNow: result.sent, remaining: result.remaining, status: result.status });
+}
+
 export default async function handler(req, res) {
-  if (!adminAuth(req)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!['GET', 'POST', 'PUT', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed' });
+  if (!(await requireAdmin(req, res))) return;
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'GET') {
@@ -25,16 +45,20 @@ export default async function handler(req, res) {
     }
   }
 
+  const input = req.body && typeof req.body === 'object' ? req.body : {};
+
   if (req.method === 'POST') {
-    const { subject, body, send, scheduledAt, testEmail } = req.body;
+    const { subject, body, send, scheduledAt, testEmail, preheader, footerMessage, digest } = input;
     if (!subject || !body) return res.status(400).json({ error: 'Subject and body required' });
-    if (subject.length > 200 || body.length > 50000) return res.status(400).json({ error: 'Input exceeds maximum length' });
+    if (!isText(subject, 200) || !isText(body, 50000)) return res.status(400).json({ error: 'Subject and body must be text within the length limits' });
+    if (preheader !== undefined && !isText(preheader, 300)) return res.status(400).json({ error: 'Invalid preheader' });
+    if (footerMessage !== undefined && !isText(footerMessage, 500)) return res.status(400).json({ error: 'Invalid footer message' });
 
     if (testEmail) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testEmail)) return res.status(400).json({ error: 'Invalid test email' });
+      if (!isValidEmail(testEmail)) return res.status(400).json({ error: 'Invalid test email' });
       try {
         const transporter = await createTransporter();
-        const { html, text } = buildEmail(subject, body, testEmail, 'test', { preheader: req.body.preheader, footerMessage: req.body.footerMessage });
+        const { html, text } = buildEmail(subject, body, testEmail, 'test', { preheader, footerMessage });
         await transporter.sendMail({
           from: `"Chikielau" <${process.env.GMAIL_USER}>`,
           replyTo: process.env.GMAIL_USER,
@@ -53,24 +77,24 @@ export default async function handler(req, res) {
     try {
       const id = Date.now().toString(36);
       let status = 'draft';
+      let scheduledIso;
       if (scheduledAt) {
         const d = new Date(scheduledAt);
         if (isNaN(d.getTime()) || d <= new Date()) return res.status(400).json({ error: 'Scheduled time must be a valid future date' });
+        scheduledIso = d.toISOString();
         status = 'scheduled';
       } else if (send) status = 'sending';
 
       const newsletter = { subject, body, createdAt: new Date().toISOString(), status };
-      if (scheduledAt) newsletter.scheduledAt = scheduledAt;
-      if (req.body.preheader) newsletter.preheader = req.body.preheader;
-      if (req.body.footerMessage) newsletter.footerMessage = req.body.footerMessage;
+      if (scheduledIso) newsletter.scheduledAt = scheduledIso;
+      if (preheader) newsletter.preheader = preheader;
+      if (footerMessage) newsletter.footerMessage = footerMessage;
+      if (isTrue(digest)) newsletter.digest = 'true';
 
       await redis.hset(`newsletter:${id}`, newsletter);
       await redis.lpush('newsletters', id);
 
-      if (send && !scheduledAt) {
-        const sentCount = await sendNewsletter(redis, id, subject, body, { preheader: req.body.preheader, footerMessage: req.body.footerMessage });
-        return res.status(200).json({ success: true, id, sentTo: sentCount });
-      }
+      if (send && !scheduledIso) return await runSend(res, id, newsletter);
 
       return res.status(200).json({ success: true, id });
     } catch (error) {
@@ -80,12 +104,16 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'PUT') {
-    const { id, subject, body, send, retryFailed } = req.body;
-    if (!id) return res.status(400).json({ error: 'Newsletter ID required' });
+    const { id, subject, body, send, retryFailed, preheader, footerMessage, digest } = input;
+    if (!id || typeof id !== 'string' || id.length > 64) return res.status(400).json({ error: 'Newsletter ID required' });
+    if ((subject !== undefined && !isText(subject, 200)) || (body !== undefined && !isText(body, 50000))
+      || (preheader !== undefined && !isText(preheader, 300)) || (footerMessage !== undefined && !isText(footerMessage, 500))) {
+      return res.status(400).json({ error: 'Invalid input' });
+    }
 
     try {
       const existing = await redis.hgetall(`newsletter:${id}`);
-      if (!existing) return res.status(404).json({ error: 'Newsletter not found' });
+      if (!existing || !Object.keys(existing).length) return res.status(404).json({ error: 'Newsletter not found' });
 
       if (retryFailed) {
         if (!existing.failedTo) return res.status(400).json({ error: 'No failed recipients' });
@@ -95,12 +123,14 @@ export default async function handler(req, res) {
         const stillFailed = [];
         for (const email of failedEmails) {
           try {
-            const { html, text, unsubUrl } = buildEmail(existing.subject, existing.body, email, id, { preheader: existing.preheader, footerMessage: existing.footerMessage });
-            await transporter.sendMail({ from: `"Chikielau" <${process.env.GMAIL_USER}>`, replyTo: process.env.GMAIL_USER, to: email, subject: existing.subject, html, text, headers: { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+            const { html, text, unsubUrl } = buildEmail(String(existing.subject), String(existing.body), email, id, { preheader: existing.preheader, footerMessage: existing.footerMessage });
+            await transporter.sendMail({ from: `"Chikielau" <${process.env.GMAIL_USER}>`, replyTo: process.env.GMAIL_USER, to: email, subject: String(existing.subject), html, text, headers: { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+            await redis.sadd(`newsletter-sent:${id}`, email);
+            await redis.srem(`newsletter-failed:${id}`, email);
             retrySent++;
           } catch { stillFailed.push(email); }
         }
-        const updates = { sentTo: String(Number(existing.sentTo || 0) + retrySent) };
+        const updates = { sentTo: String(await redis.scard(`newsletter-sent:${id}`)) };
         if (stillFailed.length > 0) updates.failedTo = JSON.stringify(stillFailed);
         else await redis.hdel(`newsletter:${id}`, 'failedTo');
         await redis.hset(`newsletter:${id}`, updates);
@@ -109,23 +139,27 @@ export default async function handler(req, res) {
 
       if (send && existing.status === 'sent') return res.status(400).json({ error: 'Newsletter already sent' });
 
-      if (!send && !retryFailed && existing.status === 'scheduled' && existing.scheduledAt) {
+      const wantsEdit = subject || body || preheader !== undefined || footerMessage !== undefined || digest !== undefined;
+      if (wantsEdit && EDIT_LOCKED.includes(existing.status)) {
+        return res.status(400).json({ error: 'Cannot edit a newsletter once sending has started' });
+      }
+
+      if (!send && existing.status === 'scheduled' && existing.scheduledAt) {
         const timeUntil = new Date(existing.scheduledAt) - new Date();
-        if (timeUntil < 300000 && timeUntil > 0) return res.status(400).json({ error: 'Cannot edit — scheduled to send within 5 minutes' });
+        if (timeUntil < 300000 && timeUntil > 0) return res.status(400).json({ error: 'Cannot edit: scheduled to send within 5 minutes' });
       }
 
       const updates = {};
       if (subject) updates.subject = subject;
       if (body) updates.body = body;
-      if (req.body.preheader !== undefined) updates.preheader = req.body.preheader;
-      if (req.body.footerMessage !== undefined) updates.footerMessage = req.body.footerMessage;
+      if (preheader !== undefined) updates.preheader = preheader;
+      if (footerMessage !== undefined) updates.footerMessage = footerMessage;
+      if (digest !== undefined) updates.digest = isTrue(digest) ? 'true' : 'false';
       if (Object.keys(updates).length) await redis.hset(`newsletter:${id}`, updates);
 
       if (send) {
         const nl = await redis.hgetall(`newsletter:${id}`);
-        await redis.hset(`newsletter:${id}`, { status: 'sending' });
-        const sentCount = await sendNewsletter(redis, id, nl.subject, nl.body, { preheader: nl.preheader, footerMessage: nl.footerMessage });
-        return res.status(200).json({ success: true, sentTo: sentCount });
+        return await runSend(res, id, nl);
       }
 
       return res.status(200).json({ success: true });
@@ -135,18 +169,16 @@ export default async function handler(req, res) {
     }
   }
 
-  if (req.method === 'DELETE') {
-    const { id } = req.body;
-    if (!id) return res.status(400).json({ error: 'Newsletter ID required' });
-    try {
-      await redis.lrem('newsletters', 0, id);
-      await redis.del(`newsletter:${id}`);
-      return res.status(200).json({ success: true });
-    } catch (error) {
-      console.error('Delete newsletter error:', error);
-      return res.status(500).json({ error: 'Failed to delete' });
-    }
+  // DELETE
+  const { id } = input;
+  if (!id || typeof id !== 'string' || id.length > 64) return res.status(400).json({ error: 'Newsletter ID required' });
+  try {
+    if (await redis.exists(`lock:send:${id}`)) return res.status(409).json({ error: 'Cannot delete while a send is running' });
+    await redis.lrem('newsletters', 0, id);
+    await redis.del(`newsletter:${id}`, `newsletter-sent:${id}`, `newsletter-failed:${id}`, `newsletter-opens:${id}`, `newsletter-opens:${id}:unique`);
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    console.error('Delete newsletter error:', error);
+    return res.status(500).json({ error: 'Failed to delete' });
   }
-
-  return res.status(405).json({ error: 'Method not allowed' });
 }

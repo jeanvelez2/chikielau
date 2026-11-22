@@ -2,15 +2,15 @@
 
 ## General Rules
 
-- No build tools, bundlers, or transpilers — ship raw HTML/CSS/JS
+- No bundlers or transpilers. Ship raw HTML/CSS/JS. `scripts/build.cjs` only concatenates CSS modules into `styles.css` and `styles.min.css` and injects the header/footer partials into pages. Run `npm run build` after editing `css/modules/*` or `partials/*`
 - No frontend frameworks — vanilla JavaScript only
 - Keep it simple: each file has a single clear responsibility
-- All API functions use ESM (`export default async function handler(req, res)`)
+- All API functions use ESM (`export default async function handler(req, res)`). `package.json` sets `"type": "module"`, so Node scripts that use `require` must be named `.cjs`
 
 ## HTML
 
 - All pages live in the project root (not in subdirectories)
-- Every page includes `variables.css` and `styles.css` with cache-busting query strings (`?v=11`)
+- Every page includes `variables.css`, `styles.min.css` and `fonts.css` with cache-busting query strings (`?v=N`). `/css` and `/js` are served `immutable` for a year, so bump `?v=` on every page whenever the file changes (JS included)
 - Scripts loaded at end of `<body>`: `translations.js` first, then `script.js`, then page-specific scripts
 - Use `data-i18n` attributes for translatable text, `data-i18n-placeholder` for inputs, `data-i18n-aria` for accessibility labels
 - Include Open Graph meta tags and Schema.org JSON-LD on every page
@@ -22,7 +22,7 @@
 ## CSS
 
 - All design tokens defined in `variables.css` as CSS custom properties
-- Never use hardcoded color/spacing values in `styles.css` — always reference `var(--token-name)`
+- Never use hardcoded color/spacing values in `css/modules/*.css`. Always reference `var(--token-name)`
 - Mobile-first: base styles for mobile, then `@media (min-width: 768px)`, `1024px`, `1440px`
 - BEM-inspired naming: `.block`, `.block__element`, `.block--modifier`
 - Use the defined z-index scale (`--z-index-dropdown` through `--z-index-tooltip`)
@@ -49,10 +49,15 @@
 - Return consistent JSON shape: `{ success: true, ... }` or `{ error: "message" }`
 - Use `process.env` for all secrets — never hardcode credentials
 - Dynamic imports for heavy modules (`await import('nodemailer')`)
+- Admin routes call `requireAdmin` (`api/_lib/admin.js`), which throttles failed sign-ins per IP
+- Pages rendered by the API use `api/_lib/pages.js`, plain HTML forms and no inline scripts or `onclick` (the global CSP is `script-src 'self'`)
+- Anything that sends email must fail closed if the rate limiter is down. Unsubscribe must never be blocked
+- Emails use the brand palette from `variables.css` (hex values live in `api/_lib/pages.js` and `api/_lib/email.js`)
 - Log errors with `console.error` for Vercel function logs
 
 ## Translation Keys
 
 - Dot-notation namespacing: `section.subsection.element` (e.g., `hero.title`, `form.error.required`)
-- Both `en` and `es` keys must always be added together
+- Both `en` and `es` keys must always be added together, in `js/translations.js`. Static legal pages use `data-lang-block="en"` and `"es"` blocks
+- Never hardcode user-visible English in JS. Use `window.languageManager.translate(key, params)` and, for generated elements, `data-i18n` plus `data-i18n-params`
 - HTML elements get `data-i18n="key"`, the default English text stays as innerHTML

@@ -1,5 +1,7 @@
 # Instagram Feed Setup Guide
 
+> **Important (checked in the audit):** Meta retired the Instagram Basic Display API in December 2024. The code calls `graph.instagram.com/me/media` and `refresh_access_token`, which belong to the Instagram API with Instagram Login. That needs an Instagram **business or creator** account and a token from the Instagram product of your Meta app. A personal account token from the steps below will no longer work. Check the Vercel function logs for `/api/instagram` errors to see which case you are in.
+
 This guide will help you set up the Instagram Basic Display API integration with **automatic token refresh** for your Vercel-hosted website. Once configured, your Instagram feed will stay live indefinitely without manual intervention.
 
 ## Prerequisites

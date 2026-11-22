@@ -5,21 +5,24 @@
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (no frameworks)
 - **Hosting**: Vercel (serverless platform)
 - **Backend**: Vercel Serverless Functions (Node.js, ESM `export default`)
-- **APIs**: Instagram Basic Display API
+- **APIs**: Instagram API. Basic Display was retired by Meta in December 2024, so the account must be a business or creator account
+- **Data**: Upstash Redis (subscribers, newsletters, rate limits, send progress)
 - **Automation**: GitHub Actions (monthly token refresh backup)
 - **Email**: Gmail SMTP via nodemailer
 
 ## Dependencies
 
-- `nodemailer` (^6.9.7) - Email handling for contact form
+- `nodemailer` (^10.6.1) - Email handling (contact form, newsletter)
+- `@upstash/redis`, `@upstash/ratelimit` - Storage and rate limiting
 - No frontend frameworks or build tools — plain HTML/CSS/JS served statically
 
 ## Vercel Configuration (`vercel.json`)
 
 - Serverless functions in `/api` directory
-- Instagram API function: 1024MB memory, 10s max duration
-- CORS headers: `Access-Control-Allow-Origin: *` on `/api/*`
-- Cron job: `0 0 1 * *` (1st of each month at midnight UTC) → `/api/cron-refresh`
+- Instagram API function: 128MB memory, 10s max duration. Newsletter send, cron and CSV import: 60s
+- CORS headers: `Access-Control-Allow-Origin: https://chikielau.com` on `/api/*`
+- Global CSP: `script-src 'self'` (no inline scripts anywhere, including API-rendered pages)
+- Cron jobs: `0 0 1 * *` runs `/api/cron-refresh`, `0 */6 * * *` runs `/api/cron-newsletter` (sub-daily crons need the Vercel Pro plan). The GitHub workflow refreshes the token on the 3rd so it never collides with the Vercel cron (Instagram only refreshes tokens older than 24 hours)
 
 ## Environment Variables
 
@@ -32,6 +35,11 @@
 - `GMAIL_USER` - Gmail address for contact form
 - `GMAIL_APP_PASSWORD` - Gmail app password (16-char)
 - `INSTAGRAM_TOKEN_SECRET` - Secret for manual refresh endpoint
+- `ADMIN_SECRET` - Admin panel secret
+- `TOKEN_SECRET` - Optional signing key for email links (falls back to `ADMIN_SECRET`). Do not add or change it after emails were sent
+- `MAIL_POSTAL_ADDRESS` - Postal address printed in newsletter emails
+- `VERCEL_DEPLOY_HOOK_URL` - Optional redeploy after the Instagram token env var changes
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` - Redis
 
 ### GitHub Secrets
 - `CRON_SECRET` - Must match Vercel value
@@ -45,6 +53,14 @@
 | `/api/contact` | POST | Submit contact form → Gmail SMTP | None |
 | `/api/cron-refresh` | GET/POST | Auto token refresh (Vercel Cron + GitHub Actions) | `Authorization: Bearer {CRON_SECRET}` |
 | `/api/refresh-token` | POST | Manual token refresh | `x-refresh-secret` header |
+| `/api/newsletter-subscribe` | POST | Start double opt-in (same reply for every address) | None, rate limited, honeypot |
+| `/api/newsletter-confirm` | GET/POST | GET shows a confirm button. POST confirms the signup | Signed token |
+| `/api/newsletter-unsubscribe` | GET/POST | GET shows a confirm form. POST unsubscribes (also RFC 8058 one-click) or stores a reason | Signed token |
+| `/api/newsletter-preferences` | GET/POST | Frequency choice (every or monthly digest) | Signed token |
+| `/api/newsletter-track` | GET | Open-tracking pixel | Signed token |
+| `/api/newsletter-archive` | GET | Public archive of sent newsletters | None |
+| `/api/cron-newsletter` | GET/POST | Send due scheduled newsletters and resume partial ones | `Authorization: Bearer {CRON_SECRET}` |
+| `/api/admin/*` | GET/POST/PUT/DELETE | Subscribers, newsletters, stats | `x-admin-secret`, throttled |
 
 ## Common Commands
 

@@ -14,8 +14,8 @@ class InstagramFeed {
     this.options = {
       limit: options.limit || 6,
       apiEndpoint: options.apiEndpoint || '/api/instagram',
-      loadingText: options.loadingText || 'Loading Instagram posts...',
-      errorText: options.errorText || 'Unable to load Instagram posts',
+      loadingText: options.loadingText || this.t('instagram.loading', 'Loading Instagram posts...'),
+      errorText: options.errorText || this.t('instagram.error', 'Unable to load Instagram posts'),
       cacheKey: 'instagram_feed_cache',
       cacheDuration: options.cacheDuration || 3600000 // 1 hour in milliseconds
     };
@@ -23,6 +23,13 @@ class InstagramFeed {
     this.init();
   }
   
+  /**
+   * Translate with a fallback when the language manager is not ready
+   */
+  t(key, fallback) {
+    return window.languageManager ? window.languageManager.translate(key) : fallback;
+  }
+
   /**
    * Initialize the Instagram feed
    */
@@ -111,7 +118,7 @@ class InstagramFeed {
    */
   renderPosts(posts) {
     if (!posts || posts.length === 0) {
-      this.showError('No posts available');
+      this.showError(this.t('instagram.empty', 'No posts available'));
       return;
     }
     
@@ -161,23 +168,30 @@ class InstagramFeed {
    * Show loading state
    */
   showLoading() {
-    this.container.innerHTML = `
-      <div class="instagram-loading">
-        <p>${this.options.loadingText}</p>
-      </div>
-    `;
+    const wrap = document.createElement('div');
+    wrap.className = 'instagram-loading';
+    const p = document.createElement('p');
+    p.textContent = this.options.loadingText;
+    wrap.appendChild(p);
+    this.container.replaceChildren(wrap);
   }
   
   /**
    * Show error state
    */
   showError(message) {
-    this.container.innerHTML = `
-      <div class="instagram-error">
-        <p>${message || this.options.errorText}</p>
-        <a href="https://instagram.com/chikielau" target="_blank" rel="noopener" class="btn-outline" style="margin-top:1rem;display:inline-block;">Visit Instagram</a>
-      </div>
-    `;
+    const wrap = document.createElement('div');
+    wrap.className = 'instagram-error';
+    const p = document.createElement('p');
+    p.textContent = message || this.options.errorText;
+    const link = document.createElement('a');
+    link.href = 'https://instagram.com/chikielau';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'btn-outline instagram-error__link';
+    link.textContent = this.t('instagram.visit', 'Visit Instagram');
+    wrap.append(p, link);
+    this.container.replaceChildren(wrap);
   }
   
   /**

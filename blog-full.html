@@ -389,7 +389,7 @@
   <!-- CSS -->
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=30">
+  <link rel="stylesheet" href="css/styles.min.css?v=31">
   
   
   <!-- Google Fonts -->
@@ -613,6 +613,7 @@
           <h2 data-i18n="footer.newsletter.title">Join My Book Club</h2>
           <p data-i18n="footer.newsletter.text">Get weekly book recommendations and exclusive content delivered to your inbox!</p>
           <form class="newsletter-form" action="#" method="post">
+            <div class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_contact" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-group">
               <label for="footer-email" class="sr-only" data-i18n="footer.newsletter.placeholder">Email address</label>
               <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
@@ -639,6 +640,7 @@
       </div>
       <div class="footer-info">
         <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
+        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
       </div>
     </div>
   </footer>
@@ -652,6 +654,7 @@
         <h2 id="modalTitle">Join the Book Club</h2>
         <p id="modalDescription">Get weekly book recommendations and exclusive content delivered straight to your inbox!</p>
         <form class="modal-form" action="#" method="post">
+          <div class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_contact" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-group">
             <label for="modal-email" class="sr-only">Email address</label>
             <input type="email" id="modal-email" name="email" autocomplete="email" placeholder="Your email address" required aria-required="true">
@@ -666,8 +669,8 @@
   
   <!-- JavaScript -->
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=4" defer></script>
-  <script src="js/script.js?v=6" defer></script>
-  <script src="js/pages.js?v=5" defer></script>
+  <script src="js/translations.js?v=5" defer></script>
+  <script src="js/script.js?v=7" defer></script>
+  <script src="js/pages.js?v=6" defer></script>
 </body>
 </html>

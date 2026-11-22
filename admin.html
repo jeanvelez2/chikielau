@@ -7,7 +7,7 @@
   <title>Admin - Chikielau</title>
   <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=30">
+  <link rel="stylesheet" href="css/styles.min.css?v=31">
   <link rel="stylesheet" href="css/fonts.css?v=13">
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,6 +54,8 @@
     .badge-sent { background: #2e5e2e; color: #8f8; }
     .badge-sending { background: #5e5e2e; color: #ee8; }
     .badge-scheduled { background: #2e3e5e; color: #8af; }
+    .badge-partial { background: #6b4a1f; color: #fc8; }
+    .badge-failed { background: #5e2e2e; color: #f88; }
     .admin-msg { padding: var(--spacing-sm); border-radius: var(--border-radius-sm); margin-bottom: var(--spacing-sm); display: none; }
     .admin-msg.success { background: #1a3a1a; color: #8f8; display: block; }
     .admin-msg.error { background: #3a1a1a; color: #f88; display: block; }
@@ -141,6 +143,7 @@
         <div class="char-count" id="charCount">0 / 50,000</div>
         <div class="draft-saved" id="draftSaved" style="color:var(--color-text-muted);font-size:0.75rem;display:none;"></div>
         <input type="text" id="nlFooter" placeholder="Custom footer message (optional, e.g. Happy holidays!)" aria-label="Footer message" style="font-size:0.9rem;">
+        <label class="md-help"><input type="checkbox" id="nlDigest"> Monthly digest: also send to subscribers who chose "monthly digest only"</label>
         <div id="previewBox" class="preview-box">
           <h2>Preview</h2>
           <div id="previewContent" class="preview-content"></div>
@@ -198,6 +201,6 @@
   </div>
 
   <noscript><p style="color:#FFF8E7;text-align:center;padding:2rem;">JavaScript is required for the admin dashboard.</p></noscript>
-  <script src="js/admin.js?v=2"></script>
+  <script src="js/admin.js?v=3"></script>
 </body>
 </html>

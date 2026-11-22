@@ -1,6 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
 import { escapeHtml } from './_lib/email.js';
+import { clientIp, isValidEmail } from './_lib/config.js';
 
 const ratelimit = new Ratelimit({
   redis: Redis.fromEnv(),
@@ -14,19 +15,28 @@ export default async function handler(req, res) {
   }
 
   try {
-    const ip = req.headers['x-forwarded-for']?.split(',')[0] || 'anonymous';
-    const { success } = await ratelimit.limit(ip);
+    const { success } = await ratelimit.limit(clientIp(req));
     if (!success) {
       return res.status(429).json({ error: 'Too many requests. Please try again later.' });
     }
 
-    const { name, email, message, topic } = req.body;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { name, email, message, topic, hp_contact: honeypot } = body;
+
+    // Honeypot: real visitors never fill this hidden field.
+    if (typeof honeypot === 'string' && honeypot.trim()) {
+      return res.status(200).json({ success: true, message: 'Message sent successfully' });
+    }
 
     if (!name || !email || !message) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if ([name, email, message].some(v => typeof v !== 'string') || (topic !== undefined && typeof topic !== 'string')) {
+      return res.status(400).json({ error: 'Invalid field type' });
+    }
+
+    if (!isValidEmail(email)) {
       return res.status(400).json({ error: 'Invalid email format' });
     }
 
@@ -52,7 +62,7 @@ export default async function handler(req, res) {
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}${topic ? `\nTopic: ${topic}` : ''}\n\nMessage:\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #D4AF37;">New Contact Form Submission</h2>
+          <h2 style="color: #C9A24A;">New Contact Form Submission</h2>
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 5px; margin: 20px 0;">
             <p><strong>Name:</strong> ${safeName}</p>
             <p><strong>Email:</strong> ${safeEmail}</p>

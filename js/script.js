@@ -81,6 +81,42 @@ function getStorage(key) {
   }
 }
 
+/**
+ * Translate a key with a fallback when the language manager is not ready.
+ * @param {string} key @param {string} fallback @param {Object} [params]
+ */
+function tr(key, fallback, params = {}) {
+  if (window.languageManager) return window.languageManager.translate(key, params);
+  return Object.keys(params).reduce((text, p) => text.replace('{' + p + '}', params[p]), fallback);
+}
+
+/**
+ * Escape text for use inside an HTML template string
+ * @param {*} value
+ */
+function escapeHtml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/**
+ * Show a status message under a form. Errors use the .error modifier.
+ * @param {HTMLElement} el @param {string} text @param {boolean} isError @param {number} hideAfterMs
+ */
+function showFormStatus(el, text, isError, hideAfterMs) {
+  el.textContent = text;
+  el.className = isError ? 'success-message error' : 'success-message success';
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; el.textContent = ''; }, hideAfterMs);
+}
+
+/** Map an HTTP status from our API to a translation key */
+function statusToErrorKey(status) {
+  if (status === 429) return 'form.error.rate';
+  if (status === 400) return 'form.error.invalid';
+  if (status === 503) return 'form.error.unavailable';
+  return 'form.error.server';
+}
+
 /* ============================================
    Component Initialization Functions
    ============================================ */
@@ -137,14 +173,17 @@ function initNewsletterModal() {
   if (getStorage(CONFIG.storageKey)) return;
   
   let modalShown = false;
+  let lastFocus = null;
   
   // Function to show modal
   const showModal = () => {
     if (modalShown) return;
     modalShown = true;
+    lastFocus = document.activeElement;
     
     modal.style.display = 'flex';
     modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('aria-modal', 'true');
     document.body.classList.add('modal-open');
     
     // Focus on first input
@@ -175,7 +214,20 @@ function initNewsletterModal() {
     document.body.classList.remove('modal-open');
     setStorage(CONFIG.storageKey, 'true');
     window.removeEventListener('scroll', handleScroll);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   };
+
+  // Keep Tab inside the dialog while it is open
+  modal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || modal.style.display !== 'flex') return;
+    const focusable = [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter(el => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   
   // Close on button click
   if (closeBtn) {
@@ -196,18 +248,9 @@ function initNewsletterModal() {
     }
   });
   
-  // Close modal when form is submitted successfully
+  // Close the modal a moment after a successful signup (fired by submitNewsletterForm)
   if (modalForm) {
-    modalForm.addEventListener('submit', () => {
-      const checkSuccess = setInterval(() => {
-        const msg = modalForm.querySelector('.success-message[style*="display: block"]');
-        if (msg && !msg.style.color) {
-          clearInterval(checkSuccess);
-          setTimeout(() => closeModal(), 3000);
-        }
-      }, 200);
-      setTimeout(() => clearInterval(checkSuccess), 10000);
-    });
+    modalForm.addEventListener('newsletter:subscribed', () => setTimeout(closeModal, 3000));
   }
 }
 
@@ -247,56 +290,7 @@ function initForms() {
           submitContactForm(form);
         } else {
           // Newsletter form - submit to API
-          const emailInput = form.querySelector('input[type="email"]');
-          const successMessage = form.querySelector('.success-message');
-          // Determine source: modal, footer, or page
-          const isModal = !!form.closest('#newsletterModal');
-          const isFooter = !!form.closest('footer');
-          const source = isModal ? 'modal' : isFooter ? 'footer' : 'page';
-          try {
-            const emailVal = emailInput.value;
-            const res = await fetch('/api/newsletter-subscribe', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: emailVal, source })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            if (successMessage) {
-              successMessage.textContent = data.message || (window.languageManager ? window.languageManager.translate('form.success') : 'Thank you! Your submission was successful.');
-              successMessage.style.display = 'block';
-              form.reset();
-              // Show resend link if confirmation already pending
-              if (data.canResend) {
-                const resendLink = document.createElement('a');
-                resendLink.href = '#';
-                resendLink.textContent = ' Resend confirmation email';
-                resendLink.style.color = 'var(--color-gold-primary)';
-                resendLink.style.fontSize = '0.85rem';
-                resendLink.addEventListener('click', async (ev) => {
-                  ev.preventDefault();
-                  try {
-                    await fetch('/api/newsletter-subscribe', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ email: emailVal, source, resend: true })
-                    });
-                    resendLink.textContent = ' Confirmation resent!';
-                    resendLink.style.pointerEvents = 'none';
-                  } catch {}
-                });
-                successMessage.appendChild(resendLink);
-              }
-              setTimeout(() => { successMessage.style.display = 'none'; successMessage.textContent = ''; }, 8000);
-            }
-          } catch (err) {
-            if (successMessage) {
-              successMessage.textContent = err.message || 'Something went wrong. Please try again.';
-              successMessage.style.display = 'block';
-              successMessage.style.color = 'var(--color-error)';
-              setTimeout(() => { successMessage.style.display = 'none'; successMessage.style.color = ''; }, 5000);
-            }
-          }
+          await submitNewsletterForm(form);
         }
       }
     });
@@ -324,6 +318,41 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
+ * Submit a newsletter signup form to the API and show a translated result
+ * @param {HTMLFormElement} form
+ */
+async function submitNewsletterForm(form) {
+  const emailInput = form.querySelector('input[type="email"]');
+  const statusEl = form.querySelector('.success-message');
+  const button = form.querySelector('button[type="submit"]');
+  if (!emailInput || !statusEl) return;
+
+  const source = form.closest('#newsletterModal') ? 'modal' : form.closest('footer') ? 'footer' : 'page';
+  const honeypot = form.querySelector('[name="hp_contact"]');
+
+  if (button) button.disabled = true;
+  try {
+    const res = await fetch('/api/newsletter-subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: emailInput.value, source, hp_contact: honeypot ? honeypot.value : '' })
+    });
+    if (!res.ok) {
+      showFormStatus(statusEl, tr(statusToErrorKey(res.status), 'Something went wrong. Please try again.'), true, 5000);
+      return;
+    }
+    showFormStatus(statusEl, tr('form.newsletter.success', 'Check your email to confirm your subscription!'), false, 8000);
+    form.reset();
+    form.dispatchEvent(new CustomEvent('newsletter:subscribed', { bubbles: true }));
+  } catch (err) {
+    console.error('Newsletter signup failed:', err);
+    showFormStatus(statusEl, tr('form.error.network', 'Network error. Please check your connection and try again.'), true, 5000);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+/**
  * Submit contact form to API
  * @param {HTMLFormElement} form - Contact form element
  */
@@ -343,7 +372,8 @@ async function submitContactForm(form) {
       name: form.querySelector('#name').value,
       email: form.querySelector('#email').value,
       message: form.querySelector('#message').value,
-      topic: topicEl ? topicEl.value : ''
+      topic: topicEl ? topicEl.value : '',
+      hp_contact: (form.querySelector('[name="hp_contact"]') || {}).value || ''
     };
     
     // Send to API
@@ -374,7 +404,7 @@ async function submitContactForm(form) {
     } else {
       // Show error message
       if (successMessage) {
-        const translatedError = window.languageManager ? window.languageManager.translate('form.error.server') : 'Sorry, there was an error sending your message. Please try again.';
+        const translatedError = tr(statusToErrorKey(response.status), 'Sorry, there was an error sending your message. Please try again.');
         successMessage.textContent = translatedError;
         successMessage.style.display = 'block';
         successMessage.className = 'success-message error';
@@ -405,7 +435,8 @@ async function submitContactForm(form) {
   const t = (key, fallback) => (window.languageManager ? window.languageManager.translate(key) : fallback);
   const btn = document.createElement('button');
   btn.className = 'theme-toggle';
-  btn.setAttribute('aria-label', 'Toggle light/dark mode');
+  btn.setAttribute('data-i18n-aria', 'aria.theme.toggle');
+  btn.setAttribute('aria-label', t('aria.theme.toggle', 'Toggle light/dark mode'));
   function render() {
     const isLight = root.getAttribute('data-theme') === 'light';
     btn.setAttribute('aria-pressed', String(isLight));
@@ -426,7 +457,8 @@ async function submitContactForm(form) {
 (function() {
   const btn = document.createElement('button');
   btn.className = 'back-to-top';
-  btn.setAttribute('aria-label', 'Back to top');
+  btn.setAttribute('data-i18n-aria', 'aria.back.top');
+  btn.setAttribute('aria-label', tr('aria.back.top', 'Back to top'));
   btn.innerHTML = '&#8593;';
   document.body.appendChild(btn);
   let ticking = false;
@@ -444,15 +476,20 @@ async function submitContactForm(form) {
   fetch('data/reading-status.json').then(r => r.json()).then(data => {
     if (crEl && data.currentlyReading) {
       const b = data.currentlyReading;
-      crEl.innerHTML = `<img src="${b.cover}" alt="${b.title}" width="60" height="90"><div class="currently-reading-info"><h3>${b.title}</h3><p>${b.author}</p><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div><div class="progress-label">${b.progress}% complete</div></div>`;
-      requestAnimationFrame(() => { crEl.querySelector('.progress-fill').style.width = b.progress + '%'; });
+      const progress = Math.max(0, Math.min(100, Number(b.progress) || 0));
+      crEl.innerHTML = `<img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" width="60" height="90"><div class="currently-reading-info"><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.author)}</p><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div><div class="progress-label" data-i18n="reading.complete" data-i18n-params='{"progress":${progress}}'>${progress}% complete</div></div>`;
+      requestAnimationFrame(() => { crEl.querySelector('.progress-fill').style.width = progress + '%'; });
     }
     if (rcEl && data.readingChallenge) {
       const c = data.readingChallenge;
-      const pct = Math.min(100, Math.round(c.read / c.goal * 100));
-      rcEl.innerHTML = `<h3>${c.year} Reading Challenge</h3><div class="challenge-bar"><div class="challenge-fill" style="width:0%"></div></div><div class="challenge-label">${c.read} of ${c.goal} books (${pct}%)</div>`;
+      const read = Number(c.read) || 0;
+      const goal = Number(c.goal) || 1;
+      const year = Number(c.year) || '';
+      const pct = Math.min(100, Math.round(read / goal * 100));
+      rcEl.innerHTML = `<h3 data-i18n="reading.challenge" data-i18n-params='{"year":"${year}"}'>${year} Reading Challenge</h3><div class="challenge-bar"><div class="challenge-fill" style="width:0%"></div></div><div class="challenge-label" data-i18n="reading.books" data-i18n-params='{"read":${read},"goal":${goal},"pct":${pct}}'>${read} of ${goal} books (${pct}%)</div>`;
       requestAnimationFrame(() => { rcEl.querySelector('.challenge-fill').style.width = pct + '%'; });
     }
+    if (window.languageManager) window.languageManager.updatePageLanguage();
   }).catch(() => {});
 })();
 

@@ -1,3 +1,9 @@
+/** Translate with a fallback when the language manager is not ready */
+function t(key, fallback, params = {}) {
+  if (window.languageManager) return window.languageManager.translate(key, params);
+  return Object.keys(params).reduce((text, p) => text.replace('{' + p + '}', params[p]), fallback);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const bar = document.getElementById('readingProgress');
   if (bar) {
@@ -66,7 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const mins = Math.max(1, Math.round(rc.textContent.trim().split(/\s+/).length / 200));
     const span = document.createElement('span');
     span.className = 'read-time';
-    span.textContent = `\u00B7 ${mins} min read`;
+    span.setAttribute('data-i18n', 'post.readtime');
+    span.setAttribute('data-i18n-params', JSON.stringify({ mins }));
+    span.textContent = t('post.readtime', '\u00B7 {mins} min read', { mins });
     pm.appendChild(span);
   }
 
@@ -101,15 +109,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = location.href;
 
     const copyBtn = document.createElement('button');
-    copyBtn.textContent = 'Copy link';
+    copyBtn.setAttribute('data-i18n', 'share.copy');
+    copyBtn.textContent = t('share.copy', 'Copy link');
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => {});
+      navigator.clipboard.writeText(url).then(() => showToast(t('share.copied', 'Link copied!'))).catch(() => {});
     });
     div.appendChild(copyBtn);
 
     if (navigator.share) {
       const shareBtn = document.createElement('button');
-      shareBtn.textContent = 'Share';
+      shareBtn.setAttribute('data-i18n', 'share.share');
+      shareBtn.textContent = t('share.share', 'Share');
       shareBtn.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
       div.appendChild(shareBtn);
     }

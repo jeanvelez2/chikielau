@@ -61,7 +61,9 @@ async function handleApi(req, res, url) {
   try {
     const raw = await readBody(req);
     const type = req.headers['content-type'] || '';
-    req.body = type.includes('application/json') ? (raw ? JSON.parse(raw) : {}) : raw;
+    if (type.includes('application/json')) req.body = raw ? JSON.parse(raw) : {};
+    else if (type.includes('application/x-www-form-urlencoded')) req.body = Object.fromEntries(new URLSearchParams(raw));
+    else req.body = raw;
   } catch {
     return sendJson(res, 400, { error: 'Invalid request body' });
   }

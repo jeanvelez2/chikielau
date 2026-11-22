@@ -1,11 +1,11 @@
 import { Redis } from '@upstash/redis';
-import { adminAuth } from '../_lib/config.js';
+import { requireAdmin } from '../_lib/admin.js';
 
 const redis = Redis.fromEnv();
 
 export default async function handler(req, res) {
-  if (!adminAuth(req)) return res.status(401).json({ error: 'Unauthorized' });
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+  if (!(await requireAdmin(req, res))) return;
   res.setHeader('Cache-Control', 'no-store');
 
   try {
