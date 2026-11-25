@@ -29,6 +29,7 @@ Chikielau is a bilingual (EN/ES) dark-themed book review website with a celestia
 - `about.html` — Bio, reading stats, favorite genres
 - `contact.html` — Contact form
 - `newsletter.html` — Newsletter page
+- `book-club-extravaganza.html` — Event page for the April 19, 2026 Book Club Extravaganza (Studio 1756, Santurce). Teaser on the homepage. Photos live in `assets/images/events/book-club-extravaganza/web/`
 
 ## Social Presence
 

@@ -35,6 +35,7 @@
 |-- js/
 |   |-- script.js              # Menu, modal, forms, theme toggle, reading status
 |   |-- pages.js               # Review list filters, share bar, read time
+|   |-- event-gallery.js       # Photo viewer (native dialog) for the event page
 |   |-- instagram.js           # InstagramFeed class with localStorage caching
 |   |-- translations.js        # i18n (EN/ES), LanguageManager
 |   |-- theme-init.js          # Applies saved theme before first paint
@@ -42,8 +43,8 @@
 |
 |-- partials/                  # header.html, footer.html (injected into pages by the build)
 |-- reviews/                   # One HTML page per review
-|-- scripts/                   # build.cjs, dev-server.cjs (CommonJS)
-|-- tests/                     # api.test.js (npm test), test-contrast.cjs (npm run test:contrast)
+|-- scripts/                   # build.cjs, dev-server.cjs, build-event-images.cjs + event-photos.json (CommonJS)
+|-- tests/                     # api.test.js and pages.test.js (npm test), test-contrast.cjs (npm run test:contrast)
 |-- eslint.config.js           # npm run lint (undefined and unused variables)
 |-- data/reading-status.json   # Currently reading and reading challenge
 |-- documentation/             # Setup guides and AUDIT_FIX_PLAN.md
@@ -62,7 +63,7 @@ All pages are in the root directory, review pages in `reviews/`:
 - `blog.html` - Review listing (`/blog-full` redirects here)
 - `reviews/*.html` - Individual reviews
 - `shop.html`, `shop-full.html` - Hidden (`noindex`, not in nav or sitemap)
-- `about.html`, `contact.html`, `newsletter.html`
+- `about.html`, `contact.html`, `newsletter.html`, `book-club-extravaganza.html`
 - `privacy.html` - Privacy and cookie notice
 - `404.html`, `admin.html` (noindex)
 

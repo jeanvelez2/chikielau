@@ -10,9 +10,10 @@
   "scripts": {
     "dev": "node scripts/dev-server.cjs",
     "build": "node scripts/build.cjs",
-    "test": "node --experimental-test-module-mocks --test tests/api.test.js",
+    "test": "node --experimental-test-module-mocks --test tests/api.test.js tests/pages.test.js",
     "test:contrast": "node tests/test-contrast.cjs",
     "optimize:images": "npx sharp-cli -i assets/images/*.{png,jpg,jpeg} -o assets/images/optimized/ -- resize 1200 1200 --withoutEnlargement",
+    "images:event": "node scripts/build-event-images.cjs",
     "lint": "eslint ."
   },
   "dependencies": {

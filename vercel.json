@@ -2,25 +2,29 @@
   "buildCommand": "npm run build",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/blog", "destination": "/", "statusCode": 302 },
+    { "source": "/blog.html", "destination": "/", "statusCode": 302 },
+    { "source": "/newsletter", "destination": "/", "statusCode": 302 },
+    { "source": "/newsletter.html", "destination": "/", "statusCode": 302 },
     {
       "source": "/blog-post.html",
-      "destination": "/blog",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 302
     },
     {
       "source": "/blog-post",
-      "destination": "/blog",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 302
     },
     {
       "source": "/blog-full.html",
-      "destination": "/blog",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 302
     },
     {
       "source": "/blog-full",
-      "destination": "/blog",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 302
     },
     {
       "source": "/(.*)",

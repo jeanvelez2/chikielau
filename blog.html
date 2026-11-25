@@ -389,7 +389,7 @@
   <!-- CSS -->
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=32">
+  <link rel="stylesheet" href="css/styles.min.css?v=36">
   
   
   <!-- Google Fonts -->
@@ -409,7 +409,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
-          <li><a href="blog.html" class="nav-link active" data-i18n="nav.blog">Blog</a></li>
+          <!-- <li><a href="blog.html" class="nav-link active" data-i18n="nav.blog">Blog</a></li> -->
           <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
           <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
@@ -608,6 +608,7 @@
 <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-content">
+        <!-- Newsletter signup (hidden for now)
         <div class="footer-newsletter">
           <h2 data-i18n="footer.newsletter.title">Join My Book Club</h2>
           <p data-i18n="footer.newsletter.text">Get weekly book recommendations and exclusive content delivered to your inbox!</p>
@@ -622,6 +623,7 @@
             <span class="success-message" role="status"></span>
           </form>
         </div>
+        -->
         <div class="footer-social">
           <h2 data-i18n="footer.social.title">Follow Me</h2>
           <div class="social-icons">
@@ -645,7 +647,8 @@
   </footer>
 
   
-  <!-- Newsletter Modal -->
+  <!-- Newsletter popup hidden for now. Restore together with the footer signup.
+  Newsletter Modal
   <div class="modal-overlay" id="newsletterModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDescription">
     <div class="modal-content">
       <button class="modal-close" aria-label="Close newsletter signup modal">&times;</button>
@@ -665,10 +668,11 @@
       </div>
     </div>
   </div>
+  -->
   
   <!-- JavaScript -->
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=6" defer></script>
+  <script src="js/translations.js?v=12" defer></script>
   <script src="js/script.js?v=8" defer></script>
   <script src="js/pages.js?v=7" defer></script>
 </body>
