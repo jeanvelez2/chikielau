@@ -7,7 +7,7 @@
 - **Backend**: Vercel Serverless Functions (Node.js, ESM `export default`)
 - **APIs**: Instagram API. Basic Display was retired by Meta in December 2024, so the account must be a business or creator account
 - **Data**: Upstash Redis (subscribers, newsletters, rate limits, send progress)
-- **Automation**: GitHub Actions (monthly token refresh backup)
+- **Automation**: GitHub Actions token refresh backup (manual "Run workflow" only while the monthly schedule is off, see `.github/workflows/refresh-instagram-token.yml`)
 - **Email**: Gmail SMTP via nodemailer
 
 ## Dependencies

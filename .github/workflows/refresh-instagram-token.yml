@@ -1,9 +1,11 @@
 name: Refresh Instagram Token
 
 on:
-  schedule:
-    # Backup refresh on the 3rd. The Vercel cron runs on the 1st, and Instagram only refreshes tokens older than 24 hours.
-    - cron: '0 0 3 * *'
+  # The monthly schedule is OFF until the site is deployed on Vercel again (the job calls the live site, so it fails without it).
+  # To turn it back on, remove the leading "# " from the next three lines.
+  # schedule:
+  #   # Backup refresh on the 3rd. The Vercel cron runs on the 1st, and Instagram only refreshes tokens older than 24 hours.
+  #   - cron: '0 0 3 * *'
   workflow_dispatch:
 
 permissions: {}

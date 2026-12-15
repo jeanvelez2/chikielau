@@ -125,7 +125,7 @@ Effort: S under 1 hour, M a few hours, L a day or more.
 ## Part C. Instagram and email setup (you)
 
 - [ ] **Blocker:** account is a business or creator account and the token comes from Instagram API with Instagram Login. `/api/instagram` returns posts on production. If not, hide the feed section until it does.
-- [ ] Token refresh works: run the GitHub workflow manually once and read the result.
+- [ ] Token refresh works: run the GitHub workflow manually once and read the result. Then turn the monthly schedule back on (uncomment the `schedule:` lines in `.github/workflows/refresh-instagram-token.yml`).
 - [ ] SPF, DKIM and DMARC records exist for the sending domain.
 - [ ] Test newsletter sent to your own Gmail, Outlook and Apple Mail addresses. Not in spam, renders in light and dark mode.
 - [ ] Gmail's own Unsubscribe button works. The link in the email body shows a confirm button and unsubscribes.
