@@ -324,3 +324,10 @@
     width: 100%;
   }
 }
+
+/* Free-books disclosure under the review date */
+.post-disclosure {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

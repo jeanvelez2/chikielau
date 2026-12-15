@@ -65,7 +65,7 @@
   <!-- CSS -->
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=36">
+  <link rel="stylesheet" href="css/styles.min.css?v=46">
   
   <!-- Google Fonts -->
   <link rel="stylesheet" href="css/fonts.css?v=13">
@@ -73,7 +73,7 @@
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-i18n="skip.link">Skip to main content</a>
 <header class="site-header">
     <div class="header-container">
       <div class="logo">
@@ -86,6 +86,7 @@
           <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
           <!-- <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li> -->
           <li><a href="about.html" class="nav-link active" data-i18n="nav.about">About</a></li>
+          <li><a href="events.html" class="nav-link" data-i18n="nav.events">Events</a></li>
           <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -158,7 +159,7 @@
       </div>
     </section>
 
-    <!-- My Events Section (bracketed text is placeholder until real details are added) -->
+    <!-- My Events Section -->
     <section class="about-events">
       <div class="container">
         <h2 class="section-title" data-i18n="about.events.title">My Events</h2>
@@ -168,16 +169,22 @@
             <p class="events-intro" data-i18n="about.events.intro2">On April 19, 2026, Studio 1756 in Santurce brought together more than 300 attendees, 22 authors and over 10 local businesses. People took the microphone, browsed tables of books, prints and handmade goods, and had their books signed.</p>
             <div class="events-timeline">
               <div class="events-timeline__item events-timeline__item--latest">
+                <h3 data-i18n="about.events.july.title">July 2026</h3>
+                <p data-i18n="about.events.july.text">A joint event between two book clubs, who talked about two Puerto Rican books together with the authors, at a park in front of the beach.</p>
+              </div>
+              <div class="events-timeline__item">
+                <h3 data-i18n="about.events.june.title">June 2026</h3>
+                <p data-i18n="about.events.june.text">Another gathering with readers and authors, with people taking the microphone and books on display.</p>
+              </div>
+              <div class="events-timeline__item">
                 <h3 data-i18n="about.events.latest.title">April 19, 2026: Book Club Extravaganza</h3>
                 <p data-i18n="about.events.latest.text">At Studio 1756 in Santurce, more than 300 attendees, 22 authors and over 10 local businesses came together.</p>
               </div>
               <div class="events-timeline__item">
                 <h3 data-i18n="about.events.grew.title">How it grew</h3>
-                <p data-i18n="about.events.grew.text">[Placeholder: how the event grew from the first plan to the day itself, for example how many authors and businesses you started with.]</p>
+                <p data-i18n="about.events.grew.text">The April fair began as a thank you to the community and became a celebration of Puerto Rican literature, with local bookstores, book-related businesses and coffee stands alongside the authors and content creators. The gatherings kept going: another event followed in June, and in July came a joint event between two book clubs, who talked about two Puerto Rican books together with the authors at a park in front of the beach.</p>
               </div>
             </div>
-            <h3 class="events-authors__title" data-i18n="about.events.authors.title">Authors who have joined</h3>
-            <p class="events-authors__text" data-i18n="about.events.authors.text">[Placeholder: author names, listed with their permission.]</p>
             <a class="text-link" href="book-club-extravaganza.html" data-i18n="event.teaser.link">See the photos</a>
           </div>
           <figure class="events-note">
@@ -222,7 +229,7 @@
           </div>
           
           <div class="genre-card">
-            <h3 data-i18n="about.genre.romance">Contemporary Romance</h3>
+            <h3 data-i18n="about.genre.romance">Romance</h3>
             <p data-i18n="about.genre.romance.text">Give me all the swoon-worthy moments, witty banter, and heartfelt connections. I believe in the power of love stories that feel authentic and emotionally resonant.</p>
           </div>
           
@@ -296,6 +303,10 @@
                 <img src="assets/images/icons/instagram.svg" alt="">
                 <span>Instagram</span>
               </a>
+              <a href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram" class="social-link">
+                <img src="assets/images/icons/instagram.svg" alt="">
+                <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+              </a>
               <a href="https://tiktok.com/@chikielau" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.tiktok" aria-label="Follow Chikielau on TikTok" class="social-link">
                 <img src="assets/images/icons/tiktok.svg" alt="">
                 <span>TikTok</span>
@@ -325,7 +336,8 @@
               <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
               <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
             </div>
-            <span class="error-message" role="alert"></span>
+            <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+          <span class="error-message" role="alert"></span>
             <span class="success-message" role="status"></span>
           </form>
         </div>
@@ -343,11 +355,15 @@
               <img src="assets/images/icons/goodreads.svg" alt="">
             </a>
           </div>
+          <a class="social-pill" href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram">
+            <img src="assets/images/icons/instagram.svg" alt="">
+            <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+          </a>
         </div>
       </div>
       <div class="footer-info">
         <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
-        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a><a href="terms.html" data-i18n="footer.terms">Terms of Use</a><a href="accessibility.html" data-i18n="footer.accessibility">Accessibility</a></p>
       </div>
     </div>
   </footer>
@@ -368,6 +384,7 @@
             <input type="email" id="modal-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
           </div>
           <button type="submit" class="btn-gold" data-i18n="modal.btn.subscribe">Subscribe</button>
+          <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
           <span class="error-message" role="alert"></span>
           <span class="success-message" role="status"></span>
         </form>
@@ -378,7 +395,7 @@
   
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
   <!-- JavaScript -->
-  <script src="js/translations.js?v=12" defer></script>
+  <script src="js/translations.js?v=32" defer></script>
   <script src="js/script.js?v=8" defer></script>
 </body>
 </html>

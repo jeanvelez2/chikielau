@@ -37,14 +37,14 @@
   </script>
   <script src="../js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="../css/variables.css?v=14">
-  <link rel="stylesheet" href="../css/styles.min.css?v=36">
+  <link rel="stylesheet" href="../css/styles.min.css?v=46">
   <link rel="stylesheet" href="../css/fonts.css?v=13">
   <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-i18n="skip.link">Skip to main content</a>
 <header class="site-header">
     <div class="header-container">
       <div class="logo">
@@ -57,6 +57,7 @@
           <li><a href="../index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
           <!-- <li><a href="../blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li> -->
           <li><a href="../about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="../events.html" class="nav-link" data-i18n="nav.events">Events</a></li>
           <li><a href="../contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -81,6 +82,7 @@
             <time datetime="2025-12-20">December 20, 2025</time>
             <span class="post-author">by Chikielau</span>
           </div>
+          <p class="post-disclosure"><span data-i18n="review.disclosure">Some of the books I review were sent to me free, and others I bought myself. I was not paid for these reviews, and my opinions are my own.</span> <a class="text-link" href="../terms.html" data-i18n="review.disclosure.link">Read the disclosure</a></p>
         </div>
       </header>
       <div class="post-content-wrapper">
@@ -190,7 +192,8 @@
               <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
               <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
             </div>
-            <span class="error-message" role="alert"></span>
+            <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="../privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+          <span class="error-message" role="alert"></span>
             <span class="success-message" role="status"></span>
           </form>
         </div>
@@ -208,16 +211,20 @@
               <img src="../assets/images/icons/goodreads.svg" alt="">
             </a>
           </div>
+          <a class="social-pill" href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram">
+            <img src="../assets/images/icons/instagram.svg" alt="">
+            <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+          </a>
         </div>
       </div>
       <div class="footer-info">
         <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
-        <p><a href="../privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+        <p><a href="../privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a><a href="../terms.html" data-i18n="footer.terms">Terms of Use</a><a href="../accessibility.html" data-i18n="footer.accessibility">Accessibility</a></p>
       </div>
     </div>
   </footer>
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="../js/translations.js?v=12" defer></script>
+  <script src="../js/translations.js?v=32" defer></script>
   <script src="../js/script.js?v=8" defer></script>
   <script src="../js/pages.js?v=7" defer></script>
 </body>

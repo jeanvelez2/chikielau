@@ -176,8 +176,7 @@ main,
 /* Footer and image overlays stay dark in light mode: restore the dark tokens inside them */
 [data-theme="light"] .site-footer,
 [data-theme="light"] .book-cover,
-[data-theme="light"] .event-lightbox,
-[data-theme="light"] .featured-review__cover {
+[data-theme="light"] .event-lightbox {
   --color-black-primary: #12101C;
   --color-black-secondary: #231E33;
   --color-black-tertiary: #322B47;

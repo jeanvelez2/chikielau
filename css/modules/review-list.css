@@ -1,28 +1,4 @@
 /* ===== Review list: a ledger of reviews (title, verdict, rating, genre) ===== */
-.latest-reviews {
-  padding: var(--spacing-2xl) 0 var(--spacing-3xl);
-}
-
-.latest-reviews__inner {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  padding: 0 var(--container-padding);
-}
-
-.latest-reviews__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--spacing-xs) var(--spacing-md);
-  margin-bottom: var(--spacing-lg);
-}
-
-.latest-reviews__header .section-title {
-  text-align: left;
-  margin-bottom: 0;
-}
-
 .review-list {
   list-style: none;
   margin: 0;

@@ -1,0 +1,121 @@
+/* ===== Events index (events.html) ===== */
+/* A dated list, newest first. Each entry is one linked row: photo, date, title,
+   summary. The title link stretches over the whole row, so the row is one target
+   and screen readers hear one link per event. Add entries to the list, no CSS needed. */
+
+.events-index {
+  padding: var(--spacing-xl) 0 var(--spacing-2xl);
+}
+
+.events-index__title {
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.events-index__intro {
+  max-width: 56ch;
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.events-index__list {
+  display: grid;
+  gap: var(--spacing-xl);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.events-index__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-lg);
+  border-top: var(--border-width) solid var(--color-black-tertiary);
+}
+
+.events-index__media img {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-background-secondary);
+}
+
+.events-index__date {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.events-index__name {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+}
+
+.events-index__link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: color var(--transition-speed) var(--transition-easing);
+}
+
+/* Stretched link: the whole row is clickable */
+.events-index__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.events-index__item:hover .events-index__link,
+.events-index__link:focus-visible {
+  color: var(--color-gold-light);
+}
+
+.events-index__link:focus-visible {
+  outline: none;
+}
+
+.events-index__link:focus-visible::after {
+  outline: var(--border-width-thick) solid var(--color-gold-primary);
+  outline-offset: var(--spacing-xs);
+}
+
+.events-index__summary {
+  max-width: 52ch;
+  color: var(--color-text-secondary);
+}
+
+.events-index__follow {
+  margin-top: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+  .events-index {
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+  }
+
+  .events-index__item {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .events-index__link {
+    transition: none;
+  }
+}

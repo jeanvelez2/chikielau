@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book Club Extravaganza, April 19, 2026 at Studio 1756 in Santurce, Puerto Rico: more than 300 attendees, 22 authors and over 10 local businesses.">
+  <meta name="description" content="Book Club Extravaganza in Puerto Rico: a fair celebrating Puerto Rican literature on April 19, 2026 at Studio 1756 in Santurce, followed by events in June and July 2026.">
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="Book Club Extravaganza - Chikielau">
-  <meta property="og:description" content="More than 300 attendees, 22 authors and over 10 local businesses came together at Studio 1756 in Santurce, Puerto Rico on April 19, 2026.">
+  <meta property="og:description" content="A fair celebrating Puerto Rican literature at Studio 1756 in Santurce on April 19, 2026, followed by events in June and July.">
   <meta property="og:image" content="https://chikielau.com/assets/images/events/book-club-extravaganza/web/og-event.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://chikielau.com/book-club-extravaganza.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Book Club Extravaganza - Chikielau">
-  <meta name="twitter:description" content="More than 300 attendees, 22 authors and over 10 local businesses came together at Studio 1756 in Santurce, Puerto Rico on April 19, 2026.">
+  <meta name="twitter:description" content="A fair celebrating Puerto Rican literature at Studio 1756 in Santurce on April 19, 2026, followed by events in June and July.">
   <meta name="twitter:image" content="https://chikielau.com/assets/images/events/book-club-extravaganza/web/og-event.jpg">
 
   <title>Book Club Extravaganza - Chikielau</title>
@@ -79,13 +79,13 @@
   <!-- CSS -->
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=36">
+  <link rel="stylesheet" href="css/styles.min.css?v=46">
   <link rel="stylesheet" href="css/fonts.css?v=13">
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-i18n="skip.link">Skip to main content</a>
 <header class="site-header">
     <div class="header-container">
       <div class="logo">
@@ -98,6 +98,7 @@
           <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
           <!-- <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li> -->
           <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="events.html" class="nav-link active" data-i18n="nav.events">Events</a></li>
           <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -142,14 +143,15 @@
 
     <section class="event-story">
       <div class="container">
-        <p data-i18n="event.story.p1">Tables of books, stickers, prints, crocheted plush and handmade goods lined the room.</p>
-        <p data-i18n="event.story.p2">Throughout the event, people took the microphone to speak to a seated audience, some holding up books. At the tables, attendees browsed, talked with the people sitting there and had books signed.</p>
+        <p data-i18n="event.story.p1">The Book Club Extravaganza grew into a fair celebrating Puerto Rican literature. Local bookstores, book-related businesses and coffee stands filled the room with tables of books, stickers, prints, crocheted plush and handmade goods.</p>
+        <p data-i18n="event.story.p2">We created a space where Puerto Rican authors and content creators presented their work to the audience. Throughout the event, people took the microphone to speak to a seated audience, some holding up books. At the tables, attendees browsed, talked with the people sitting there and had books signed.</p>
       </div>
     </section>
 
     <section class="event-gallery" aria-labelledby="event-mic-title">
       <div class="container">
-        <h2 class="event-gallery__title" id="event-mic-title" data-i18n="event.gallery.mic.title">At the microphone</h2>
+        <h2 class="event-gallery__month" data-i18n="event.gallery.april.title">April 2026</h2>
+        <h3 class="event-gallery__title" id="event-mic-title" data-i18n="event.gallery.mic.title">At the microphone</h3>
         <ul class="event-gallery__grid" role="list">
           <li class="event-gallery__item event-gallery__item--feature">
             <a class="event-gallery__link" href="assets/images/events/book-club-extravaganza/web/mic-1-960.webp">
@@ -182,7 +184,7 @@
 
     <section class="event-gallery event-gallery--flip" aria-labelledby="event-tables-title">
       <div class="container">
-        <h2 class="event-gallery__title" id="event-tables-title" data-i18n="event.gallery.tables.title">At the tables</h2>
+        <h3 class="event-gallery__title" id="event-tables-title" data-i18n="event.gallery.tables.title">At the tables</h3>
         <ul class="event-gallery__grid" role="list">
           <li class="event-gallery__item event-gallery__item--feature">
             <a class="event-gallery__link" href="assets/images/events/book-club-extravaganza/web/table-1-960.webp">
@@ -213,9 +215,18 @@
       </div>
     </section>
 
+    <section class="event-note">
+      <div class="container">
+        <figure class="event-note__figure">
+          <img src="assets/images/events/book-club-extravaganza/web/note-480.webp" alt="Handwritten note on top of postcards that reads “Gracias Chickielau y el crew, los lectores &amp; Booktokers”, signed ER Landron." data-i18n-aria="event.alt.note" data-i18n-aria-attr="alt" width="480" height="640" loading="lazy">
+          <figcaption class="event-note__caption" data-i18n="event.note.caption">A handwritten note thanking Chikielau and the crew.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="event-gallery" aria-labelledby="event-room-title">
       <div class="container">
-        <h2 class="event-gallery__title" id="event-room-title" data-i18n="event.gallery.room.title">Around the room</h2>
+        <h3 class="event-gallery__title" id="event-room-title" data-i18n="event.gallery.room.title">Around the room</h3>
         <ul class="event-gallery__grid" role="list">
           <li class="event-gallery__item event-gallery__item--feature">
             <a class="event-gallery__link" href="assets/images/events/book-club-extravaganza/web/room-1-960.webp">
@@ -246,12 +257,30 @@
       </div>
     </section>
 
-    <section class="event-note">
+    <section class="event-gallery" aria-labelledby="event-june-title">
       <div class="container">
-        <figure class="event-note__figure">
-          <img src="assets/images/events/book-club-extravaganza/web/note-480.webp" alt="Handwritten note on top of postcards that reads “Gracias Chickielau y el crew, los lectores &amp; Booktokers”, signed ER Landron." data-i18n-aria="event.alt.note" data-i18n-aria-attr="alt" width="480" height="640" loading="lazy">
-          <figcaption class="event-note__caption" data-i18n="event.note.caption">A handwritten note thanking Chikielau and the crew.</figcaption>
-        </figure>
+        <h2 class="event-gallery__month" id="event-june-title"><a class="text-link" href="https://www.instagram.com/p/Dbubp19Du6G/?img_index=4" target="_blank" rel="noopener noreferrer" data-i18n="event.gallery.june.title">June 2026</a></h2>
+        <ul class="event-gallery__grid event-gallery__grid--single" role="list">
+          <li class="event-gallery__item">
+            <a class="event-gallery__link" href="assets/images/events/book-club-extravaganza/web/june-960.webp">
+              <img src="assets/images/events/book-club-extravaganza/web/june-480.webp" srcset="assets/images/events/book-club-extravaganza/web/june-480.webp 480w, assets/images/events/book-club-extravaganza/web/june-960.webp 960w" sizes="(min-width: 768px) 32rem, 92vw" alt="Collage titled Evento Junio with four photos: attendees applauding, two women speaking into microphones, and an author smiling behind a table of books." data-i18n-aria="event.alt.june" data-i18n-aria-attr="alt" width="960" height="1280" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="event-gallery" aria-labelledby="event-july-title">
+      <div class="container">
+        <h2 class="event-gallery__month" id="event-july-title"><a class="text-link" href="https://www.instagram.com/p/Dbubp19Du6G/?img_index=6" target="_blank" rel="noopener noreferrer" data-i18n="event.gallery.july.title">July 2026</a></h2>
+        <p class="event-gallery__note" data-i18n="event.gallery.july.note">A joint event between two book clubs, who talked about two Puerto Rican books together with the authors. We gathered at a park in front of the beach, and it was blissful and fun.</p>
+        <ul class="event-gallery__grid event-gallery__grid--single" role="list">
+          <li class="event-gallery__item">
+            <a class="event-gallery__link" href="assets/images/events/book-club-extravaganza/web/july-960.webp">
+              <img src="assets/images/events/book-club-extravaganza/web/july-480.webp" srcset="assets/images/events/book-club-extravaganza/web/july-480.webp 480w, assets/images/events/book-club-extravaganza/web/july-960.webp 960w" sizes="(min-width: 768px) 32rem, 92vw" alt="Collage titled Evento Julio with four photos from a beachside event: a group posing by the ocean, two conversations at a table with books, and a group photo around the table." data-i18n-aria="event.alt.july" data-i18n-aria-attr="alt" width="960" height="1280" loading="lazy">
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -289,7 +318,8 @@
               <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
               <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
             </div>
-            <span class="error-message" role="alert"></span>
+            <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+          <span class="error-message" role="alert"></span>
             <span class="success-message" role="status"></span>
           </form>
         </div>
@@ -307,11 +337,15 @@
               <img src="assets/images/icons/goodreads.svg" alt="">
             </a>
           </div>
+          <a class="social-pill" href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram">
+            <img src="assets/images/icons/instagram.svg" alt="">
+            <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+          </a>
         </div>
       </div>
       <div class="footer-info">
         <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
-        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a><a href="terms.html" data-i18n="footer.terms">Terms of Use</a><a href="accessibility.html" data-i18n="footer.accessibility">Accessibility</a></p>
       </div>
     </div>
   </footer>
@@ -331,6 +365,7 @@
             <input type="email" id="modal-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
           </div>
           <button type="submit" class="btn-gold" data-i18n="modal.btn.subscribe">Subscribe</button>
+          <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
           <span class="error-message" role="alert"></span>
           <span class="success-message" role="status"></span>
         </form>
@@ -352,7 +387,7 @@
 
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
   <!-- JavaScript -->
-  <script src="js/translations.js?v=12" defer></script>
+  <script src="js/translations.js?v=32" defer></script>
   <script src="js/script.js?v=8" defer></script>
   <script src="js/event-gallery.js?v=1" defer></script>
 </body>

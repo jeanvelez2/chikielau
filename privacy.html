@@ -28,13 +28,13 @@
   </script>
   <script src="js/theme-init.js?v=1"></script>
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=36">
+  <link rel="stylesheet" href="css/styles.min.css?v=46">
   <link rel="stylesheet" href="css/fonts.css?v=13">
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-i18n="skip.link">Skip to main content</a>
 <header class="site-header">
     <div class="header-container">
       <div class="logo">
@@ -47,6 +47,7 @@
           <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
           <!-- <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li> -->
           <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="events.html" class="nav-link" data-i18n="nav.events">Events</a></li>
           <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -66,83 +67,99 @@
     <div class="legal-page">
     <div data-lang-block="en" lang="en">
       <h1 data-i18n="footer.privacy">Privacy &amp; Cookies</h1>
-      <p class="legal-updated">Last updated: November 2026</p>
+      <p class="legal-updated">Last updated: December 2026</p>
       <h2>Who runs this site</h2>
-      <p>Chikielau is a personal book review site at chikielau.com. To ask a question or make a request about your data, use the <a href="contact.html">contact form</a>.</p>
-      <h2>What we collect</h2>
+      <p>Chikielau is a personal book review site at chikielau.com, run by an individual in Puerto Rico. To ask a question or make a request about your data, use the <a href="contact.html">contact form</a>.</p>
+      <h2>What I collect</h2>
+      <p>The newsletter sign-up is not open at the moment. The first three items below apply if it opens.</p>
       <ul>
-        <li><strong>Newsletter.</strong> Your email address, the date you confirmed, where you signed up (footer, pop-up or page) and your frequency choice. We only add you after you click the confirmation link in the email we send.</li>
-        <li><strong>Newsletter opens.</strong> Emails contain a tiny image. When it loads, we count the open and keep a one-way hash of your address, not the address itself. Blocking images in your email app stops this.</li>
-        <li><strong>Unsubscribe feedback.</strong> If you pick a reason when you unsubscribe, we keep the reason and the date. We do not keep your email address with it.</li>
-        <li><strong>Contact form.</strong> Name, email, topic and message. They are emailed to the site owner and are not stored on the website.</li>
-        <li><strong>IP address.</strong> Used briefly to limit repeated form submissions. Counters expire within one hour (failed admin sign-in counters within 15 minutes).</li>
+        <li><strong>Newsletter.</strong> Your email address, the date you confirmed, where you signed up (footer, pop-up or page) and your frequency choice. I only add you after you click the confirmation link in the email I send.</li>
+        <li><strong>Newsletter opens.</strong> Emails contain a tiny image. When it loads, I count the open and keep a one-way hash of your address, not the address itself. Blocking images in your email app stops this.</li>
+        <li><strong>Unsubscribe feedback.</strong> If you pick a reason when you unsubscribe, I keep the reason and the date. I do not keep your email address with it.</li>
+        <li><strong>Contact form.</strong> Name, email, topic and message. They are emailed to me and are not stored on the website. The emails stay in my mailbox for as long as needed to reply to you and handle any follow-up.</li>
+        <li><strong>IP address.</strong> Used briefly to limit repeated form submissions. Counters expire within one hour (failed admin sign-in counters within 15 minutes). My hosting service (Vercel) also keeps standard server logs, which include IP addresses, for a limited time set by Vercel.</li>
       </ul>
+      <h2>Photos from events</h2>
+      <p>Event pages show photos taken at book club events, including people who attended. They are published to document the event. If you appear in a photo and want it removed, use the <a href="contact.html">contact form</a> and name the photo. I will remove it within 2 to 3 days and confirm when it is done. I keep a short note of each removal request (the photo and the date) so I can show it was handled. The image files carry no location or camera data. I cannot remove copies that other people have already saved or shared.</p>
       <h2>Cookies and browser storage</h2>
-      <p>This site sets no cookies. It uses your browser's local storage for these items, all on your device:</p>
+      <p>I don't set cookies on this site and I don't use advertising or analytics tools. The site stores a few settings in your browser, all on your device, so it works the way you set it:</p>
       <ul>
         <li><code>preferred_language</code>: your language choice (English or Spanish).</li>
         <li><code>theme</code>: light or dark mode.</li>
         <li><code>newsletter_modal_dismissed</code>: remembers that you closed the newsletter pop-up.</li>
-        <li><code>instagram_feed_cache</code>: keeps the Instagram posts for one hour so the page loads faster.</li>
+        <li><code>instagram_feed_cache</code>: keeps a short-lived copy of my latest Instagram posts (one hour) so the page loads faster.</li>
       </ul>
-      <p>These items are needed for the features you use. There is no advertising or analytics tracking.</p>
+      <p><strong>Do Not Track.</strong> This site does not track you across other sites, so it does not respond to &quot;Do Not Track&quot; signals.</p>
       <h2>Services that handle data</h2>
       <ul>
-        <li><strong>Vercel</strong> hosts the site and runs its server functions.</li>
+        <li><strong>Vercel</strong> hosts the site and runs its server functions. It may process your IP address briefly to run and protect the site.</li>
         <li><strong>Upstash</strong> (Redis) stores the subscriber list, newsletters and the short-lived counters above.</li>
-        <li><strong>Google (Gmail)</strong> sends the site's emails.</li>
-        <li><strong>Instagram (Meta)</strong>: the homepage loads recent posts and their images from Instagram, so Instagram can see your IP address when those images load.</li>
+        <li><strong>Google (Gmail)</strong> sends the site's emails and receives the contact form messages.</li>
+        <li><strong>Instagram (Meta)</strong>: my latest Instagram posts and their images load from Meta's servers, so Meta can see your IP address and browser details when they load.</li>
       </ul>
-      <h2>How long we keep data</h2>
+      <h2>How long I keep data</h2>
       <ul>
         <li>Subscribers: until you unsubscribe, or until your address is removed after repeated delivery rejections.</li>
         <li>Unconfirmed sign-ups: 24 hours.</li>
         <li>Records of who received a newsletter: 90 days.</li>
         <li>Open counts: as long as the newsletter is kept in the archive.</li>
+        <li>Contact-form emails: as long as needed to reply and handle follow-up.</li>
+        <li>Server logs: the period set by Vercel.</li>
+        <li>Event photos: while the event page is online, or until you ask me to remove them.</li>
       </ul>
       <h2>Your choices</h2>
-      <p>Every newsletter has an Unsubscribe link and a Preferences link. Unsubscribing removes your address from the list. To see or delete anything else we hold about you, use the <a href="contact.html">contact form</a>. Depending on where you live (for example the EU, UK or California), you may have legal rights to access, correct or delete your data, and to object to its use.</p>
+      <p>Every newsletter has an Unsubscribe link and a Preferences link. Unsubscribing removes your address from the list. To see or delete anything else I hold about you, use the <a href="contact.html">contact form</a>. I will reply within 30 days, and I may ask you to confirm your identity first. Depending on where you live (for example the EU, UK or California), you may have legal rights to access, correct or delete your data, and to object to its use.</p>
+      <h2>Children</h2>
+      <p>This site is not aimed at children under 13, and I don't knowingly collect their personal data. If you think a child has sent me personal data, tell me through the <a href="contact.html">contact form</a> and I will delete it.</p>
       <h2>Changes</h2>
       <p>If this page changes, the date above changes with it.</p>
     </div>
     <div data-lang-block="es" lang="es">
       <h1>Privacidad y cookies</h1>
-      <p class="legal-updated">Última actualización: noviembre de 2026</p>
+      <p class="legal-updated">Última actualización: diciembre de 2026</p>
       <h2>Quién administra este sitio</h2>
-      <p>Chikielau es un sitio personal de reseñas de libros en chikielau.com. Para hacer una pregunta o una solicitud sobre tus datos, usa el <a href="contact.html">formulario de contacto</a>.</p>
-      <h2>Qué datos recopilamos</h2>
+      <p>Chikielau es un sitio personal de reseñas de libros en chikielau.com, administrado por una persona en Puerto Rico. Para hacer una pregunta o una solicitud sobre tus datos, usa el <a href="contact.html">formulario de contacto</a>.</p>
+      <h2>Qué datos recopilo</h2>
+      <p>La suscripción al boletín no está abierta por ahora. Los tres primeros puntos de abajo aplican si se abre.</p>
       <ul>
-        <li><strong>Boletín.</strong> Tu correo electrónico, la fecha de confirmación, dónde te suscribiste (pie de página, ventana emergente o página) y tu elección de frecuencia. Solo te agregamos después de que hagas clic en el enlace de confirmación que enviamos.</li>
-        <li><strong>Aperturas del boletín.</strong> Los correos incluyen una imagen diminuta. Cuando se carga, contamos la apertura y guardamos un código hash unidireccional de tu dirección, no la dirección en sí. Bloquear las imágenes en tu aplicación de correo lo evita.</li>
-        <li><strong>Comentarios al darte de baja.</strong> Si eliges un motivo, guardamos el motivo y la fecha. No guardamos tu correo junto con él.</li>
-        <li><strong>Formulario de contacto.</strong> Nombre, correo, tema y mensaje. Se envían por correo a la dueña del sitio y no se almacenan en el sitio web.</li>
-        <li><strong>Dirección IP.</strong> Se usa brevemente para limitar envíos repetidos de formularios. Los contadores caducan en una hora (los de inicios de sesión de administración fallidos, en 15 minutos).</li>
+        <li><strong>Boletín.</strong> Tu correo electrónico, la fecha de confirmación, dónde te suscribiste (pie de página, ventana emergente o página) y tu elección de frecuencia. Solo te agrego después de que hagas clic en el enlace de confirmación del correo que te envío.</li>
+        <li><strong>Aperturas del boletín.</strong> Los correos incluyen una imagen diminuta. Cuando se carga, cuento la apertura y guardo un código hash unidireccional de tu dirección, no la dirección en sí. Bloquear las imágenes en tu app de correo lo evita.</li>
+        <li><strong>Comentarios al darte de baja.</strong> Si eliges un motivo, guardo el motivo y la fecha. No guardo tu correo junto con él.</li>
+        <li><strong>Formulario de contacto.</strong> Nombre, correo, tema y mensaje. Se envían por correo a mí y no se almacenan en el sitio web. Los correos permanecen en mi buzón el tiempo necesario para responderte y dar seguimiento.</li>
+        <li><strong>Dirección IP.</strong> Se usa brevemente para limitar envíos repetidos de formularios. Los contadores caducan en una hora (los de inicios de sesión fallidos del panel, en 15 minutos). Mi servicio de alojamiento (Vercel) también guarda registros estándar del servidor, que incluyen direcciones IP, durante un tiempo limitado que define Vercel.</li>
       </ul>
+      <h2>Fotos de eventos</h2>
+      <p>Las páginas de eventos muestran fotos tomadas en eventos de clubes de lectura, incluidas personas que asistieron. Se publican para documentar el evento. Si apareces en una foto y quieres que se elimine, usa el <a href="contact.html">formulario de contacto</a> e indica cuál es la foto. La eliminaré en un plazo de 2 a 3 días y te confirmaré cuando esté hecho. Guardo una nota breve de cada solicitud de eliminación (la foto y la fecha) para poder demostrar que se atendió. Los archivos de imagen no incluyen datos de ubicación ni de la cámara. No puedo eliminar las copias que otras personas ya hayan guardado o compartido.</p>
       <h2>Cookies y almacenamiento del navegador</h2>
-      <p>Este sitio no usa cookies. Usa el almacenamiento local de tu navegador para estos elementos, todos en tu dispositivo:</p>
+      <p>No uso cookies en este sitio ni herramientas de publicidad o analítica. El sitio guarda algunos ajustes en tu navegador, todos en tu dispositivo, para que funcione como lo configuraste:</p>
       <ul>
         <li><code>preferred_language</code>: tu idioma (inglés o español).</li>
         <li><code>theme</code>: modo claro u oscuro.</li>
         <li><code>newsletter_modal_dismissed</code>: recuerda que cerraste la ventana del boletín.</li>
-        <li><code>instagram_feed_cache</code>: guarda las publicaciones de Instagram durante una hora para que la página cargue más rápido.</li>
+        <li><code>instagram_feed_cache</code>: guarda una copia temporal (una hora) de mis últimas publicaciones de Instagram para que la página cargue más rápido.</li>
       </ul>
-      <p>Estos elementos son necesarios para las funciones que usas. No hay publicidad ni seguimiento analítico.</p>
+      <p><strong>No rastrear.</strong> Este sitio no te rastrea a través de otros sitios, por lo que no responde a las señales de &quot;No rastrear&quot;.</p>
       <h2>Servicios que tratan datos</h2>
       <ul>
-        <li><strong>Vercel</strong> aloja el sitio y ejecuta sus funciones de servidor.</li>
-        <li><strong>Upstash</strong> (Redis) guarda la lista de suscriptores, los boletines y los contadores de corta duración.</li>
-        <li><strong>Google (Gmail)</strong> envía los correos del sitio.</li>
-        <li><strong>Instagram (Meta)</strong>: la página de inicio carga publicaciones recientes y sus imágenes desde Instagram, por lo que Instagram puede ver tu dirección IP cuando se cargan.</li>
+        <li><strong>Vercel</strong> aloja el sitio y ejecuta sus funciones de servidor. Puede procesar brevemente tu dirección IP para operar y proteger el sitio.</li>
+        <li><strong>Upstash</strong> (Redis) guarda la lista de suscriptores, los boletines y los contadores de corta duración mencionados arriba.</li>
+        <li><strong>Google (Gmail)</strong> envía los correos del sitio y recibe los mensajes del formulario de contacto.</li>
+        <li><strong>Instagram (Meta)</strong>: mis últimas publicaciones de Instagram y sus imágenes se cargan desde los servidores de Meta, por lo que Meta puede ver tu dirección IP y datos de tu navegador cuando se cargan.</li>
       </ul>
-      <h2>Cuánto tiempo guardamos los datos</h2>
+      <h2>Cuánto tiempo guardo los datos</h2>
       <ul>
-        <li>Suscriptores: hasta que cancelas la suscripción, o hasta que se elimina tu dirección tras rechazos repetidos de entrega.</li>
+        <li>Suscriptores: hasta que te des de baja, o hasta que tu dirección se elimine tras rechazos de entrega repetidos.</li>
         <li>Suscripciones sin confirmar: 24 horas.</li>
         <li>Registros de quién recibió un boletín: 90 días.</li>
-        <li>Recuentos de aperturas: mientras el boletín siga en el archivo.</li>
+        <li>Conteo de aperturas: mientras el boletín esté en el archivo.</li>
+        <li>Correos del formulario de contacto: el tiempo necesario para responder y dar seguimiento.</li>
+        <li>Registros del servidor: el periodo que define Vercel.</li>
+        <li>Fotos de eventos: mientras la página del evento esté en línea, o hasta que me pidas eliminarlas.</li>
       </ul>
       <h2>Tus opciones</h2>
-      <p>Cada boletín incluye un enlace para cancelar la suscripción y otro de preferencias. Al cancelar, tu dirección se elimina de la lista. Para ver o borrar cualquier otro dato que tengamos sobre ti, usa el <a href="contact.html">formulario de contacto</a>. Según donde vivas (por ejemplo la UE, el Reino Unido o California), puedes tener derechos legales para acceder a tus datos, corregirlos o borrarlos, y para oponerte a su uso.</p>
+      <p>Cada boletín tiene un enlace para darte de baja y otro de preferencias. Darte de baja elimina tu dirección de la lista. Para ver o eliminar cualquier otro dato que tenga sobre ti, usa el <a href="contact.html">formulario de contacto</a>. Responderé en un plazo de 30 días y es posible que te pida confirmar tu identidad primero. Según dónde vivas (por ejemplo, la UE, el Reino Unido o California), puedes tener derechos legales para acceder a tus datos, corregirlos o eliminarlos, y para oponerte a su uso.</p>
+      <h2>Menores</h2>
+      <p>Este sitio no está dirigido a menores de 13 años y no recopilo a sabiendas sus datos personales. Si crees que un menor me envió datos personales, avísame por el <a href="contact.html">formulario de contacto</a> y los eliminaré.</p>
       <h2>Cambios</h2>
       <p>Si esta página cambia, la fecha de arriba cambia con ella.</p>
     </div>
@@ -162,7 +179,8 @@
               <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
               <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
             </div>
-            <span class="error-message" role="alert"></span>
+            <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+          <span class="error-message" role="alert"></span>
             <span class="success-message" role="status"></span>
           </form>
         </div>
@@ -180,17 +198,21 @@
               <img src="assets/images/icons/goodreads.svg" alt="">
             </a>
           </div>
+          <a class="social-pill" href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram">
+            <img src="assets/images/icons/instagram.svg" alt="">
+            <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+          </a>
         </div>
       </div>
       <div class="footer-info">
         <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
-        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a><a href="terms.html" data-i18n="footer.terms">Terms of Use</a><a href="accessibility.html" data-i18n="footer.accessibility">Accessibility</a></p>
       </div>
     </div>
   </footer>
 
   <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=12" defer></script>
+  <script src="js/translations.js?v=32" defer></script>
   <script src="js/script.js?v=8" defer></script>
 </body>
 </html>

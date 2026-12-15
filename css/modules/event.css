@@ -103,6 +103,22 @@
   color: var(--color-text-primary);
 }
 
+.event-gallery__note {
+  max-width: 52ch;
+  margin: calc(var(--spacing-xs) * -1) 0 var(--spacing-md);
+  color: var(--color-text-secondary);
+}
+
+/* Month headings (h2) sit above the photo groups (h3) */
+.event-gallery__month {
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
 .event-gallery__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,6 +144,12 @@
 
 .event-gallery__item--feature {
   grid-column: span 2;
+}
+
+/* One collage per group: a single column, capped so it does not fill the page */
+.event-gallery__grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 32rem;
 }
 
 .event-gallery__item img {
@@ -238,6 +260,12 @@
   color: var(--color-text-secondary);
 }
 
+.event-teaser__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+
 @media (min-width: 768px) {
   .event-hero {
     padding: var(--spacing-2xl) 0 var(--spacing-xl);
@@ -282,6 +310,10 @@
   .event-gallery__item--feature img {
     height: 100%;
     aspect-ratio: auto;
+  }
+
+  .event-gallery__grid--single {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Second group puts the large photo on the right for rhythm */

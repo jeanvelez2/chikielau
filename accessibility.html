@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How Chikielau works to be accessible: what is in place, known limits, and how to report a barrier.">
+  <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
+  <link rel="canonical" href="https://chikielau.com/accessibility.html">
+  <meta property="og:title" content="Accessibility - Chikielau">
+  <meta property="og:description" content="How Chikielau works to be accessible: what is in place, known limits, and how to report a barrier.">
+  <meta property="og:image" content="https://chikielau.com/assets/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chikielau.com/accessibility.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Accessibility - Chikielau">
+  <meta name="twitter:description" content="How Chikielau works to be accessible: what is in place, known limits, and how to report a barrier.">
+  <meta name="twitter:image" content="https://chikielau.com/assets/images/og-image.jpg">
+  <title>Accessibility - Chikielau</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Accessibility - Chikielau",
+    "url": "https://chikielau.com/accessibility.html",
+    "description": "How Chikielau works to be accessible: what is in place, known limits, and how to report a barrier.",
+    "isPartOf": { "@type": "WebSite", "name": "Chikielau", "url": "https://chikielau.com" }
+  }
+  </script>
+  <script src="js/theme-init.js?v=1"></script>
+  <link rel="stylesheet" href="css/variables.css?v=14">
+  <link rel="stylesheet" href="css/styles.min.css?v=46">
+  <link rel="stylesheet" href="css/fonts.css?v=13">
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a href="#main" class="skip-link" data-i18n="skip.link">Skip to main content</a>
+<header class="site-header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/images/logo-200-v2.webp" alt="Chikielau Logo - Celestial book lover" width="50" height="50">
+        </a>
+      </div>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <!-- <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">Blog</a></li> -->
+          <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="events.html" class="nav-link" data-i18n="nav.events">Events</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="language-toggle" role="group" aria-label="Language selection">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" data-i18n-aria="aria.toggle.nav" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="legal-page">
+    <div data-lang-block="en" lang="en">
+      <h1 data-i18n="footer.accessibility">Accessibility</h1>
+      <p class="legal-updated">Last updated: December 2026</p>
+      <h2>Our goal</h2>
+      <p>I want everyone to be able to read this site, use its forms and enjoy the event pages. I aim to follow the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. The site has not had a formal audit, so I cannot promise full conformance.</p>
+      <h2>What is in place</h2>
+      <ul>
+        <li>A link to skip to the main content at the top of each page.</li>
+        <li>Menus, forms and the photo viewer work with a keyboard, and the focus is visible.</li>
+        <li>Images have text descriptions.</li>
+        <li>Form fields have labels, and error messages are announced to screen readers.</li>
+        <li>Light and dark themes, checked with an automated color-contrast test.</li>
+        <li>English and Spanish, and the page language changes when you switch.</li>
+        <li>Little motion: only short fades and hover effects.</li>
+        <li>The photo viewer is a native browser dialog, and Esc closes it.</li>
+      </ul>
+      <h2>Known limits</h2>
+      <ul>
+        <li>The June and July event collages contain text inside the image ("Evento Junio", "Evento Julio"), in Spanish only. The text description of each image repeats it.</li>
+        <li>The Instagram posts on the home page come from Instagram. Their images and captions are outside my control and may lack descriptions.</li>
+        <li>I have not tested the site with a range of screen readers and other assistive technology.</li>
+      </ul>
+      <h2>Report a barrier</h2>
+      <p>If something on this site is hard to use, tell me through the <a href="contact.html">contact form</a>. Say which page, what you were trying to do, and the device or assistive technology you use. I will reply as soon as I can and try to fix it.</p>
+      <h2>Changes</h2>
+      <p>If this page changes, the date above changes with it.</p>
+    </div>
+    <div data-lang-block="es" lang="es">
+      <h1>Accesibilidad</h1>
+      <p class="legal-updated">Última actualización: diciembre de 2026</p>
+      <h2>Nuestro objetivo</h2>
+      <p>Quiero que todas las personas puedan leer este sitio, usar sus formularios y disfrutar las páginas de eventos. Mi meta es seguir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA. El sitio no ha tenido una auditoría formal, así que no puedo prometer una conformidad total.</p>
+      <h2>Lo que ya existe</h2>
+      <ul>
+        <li>Un enlace para saltar al contenido principal al inicio de cada página.</li>
+        <li>Los menús, los formularios y el visor de fotos se pueden usar con el teclado, y el foco se ve.</li>
+        <li>Las imágenes tienen descripciones en texto.</li>
+        <li>Los campos de los formularios tienen etiquetas, y los mensajes de error se anuncian a los lectores de pantalla.</li>
+        <li>Temas claro y oscuro, revisados con una prueba automática de contraste de color.</li>
+        <li>Inglés y español, y el idioma de la página cambia cuando lo cambias.</li>
+        <li>Poco movimiento: solo desvanecimientos cortos y efectos al pasar el cursor.</li>
+        <li>El visor de fotos es un cuadro de diálogo nativo del navegador, y Esc lo cierra.</li>
+      </ul>
+      <h2>Limitaciones conocidas</h2>
+      <ul>
+        <li>Los collages de los eventos de junio y julio tienen texto dentro de la imagen ("Evento Junio", "Evento Julio"), solo en español. La descripción en texto de cada imagen lo repite.</li>
+        <li>Las publicaciones de Instagram de la página de inicio vienen de Instagram. Sus imágenes y textos están fuera de mi control y pueden no tener descripciones.</li>
+        <li>No he probado el sitio con una variedad de lectores de pantalla y otras tecnologías de apoyo.</li>
+      </ul>
+      <h2>Reportar una barrera</h2>
+      <p>Si algo en este sitio es difícil de usar, avísame por el <a href="contact.html">formulario de contacto</a>. Indica cuál página, qué intentabas hacer y el dispositivo o la tecnología de apoyo que usas. Responderé lo antes posible e intentaré arreglarlo.</p>
+      <h2>Cambios</h2>
+      <p>Si esta página cambia, la fecha de arriba cambia con ella.</p>
+    </div>
+    </div>
+  </main>
+<footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Newsletter signup (hidden for now)
+        <div class="footer-newsletter">
+          <h2 data-i18n="footer.newsletter.title">Join My Book Club</h2>
+          <p data-i18n="footer.newsletter.text">Get weekly book recommendations and exclusive content delivered to your inbox!</p>
+          <form class="newsletter-form" action="#" method="post">
+            <div class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_contact" tabindex="-1" autocomplete="off"></label></div>
+            <div class="form-group">
+              <label for="footer-email" class="sr-only" data-i18n="footer.newsletter.placeholder">Email address</label>
+              <input type="email" id="footer-email" name="email" autocomplete="email" data-i18n-placeholder="footer.newsletter.placeholder" placeholder="Your email address" required aria-required="true">
+              <button type="submit" class="btn-gold" data-i18n="footer.newsletter.btn">Subscribe</button>
+            </div>
+            <p class="form-note"><span data-i18n="newsletter.page.note">You will get a confirmation email first, and you can unsubscribe at any time.</span> <a class="text-link" href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a></p>
+          <span class="error-message" role="alert"></span>
+            <span class="success-message" role="status"></span>
+          </form>
+        </div>
+        -->
+        <div class="footer-social">
+          <h2 data-i18n="footer.social.title">Follow Me</h2>
+          <div class="social-icons">
+            <a href="https://instagram.com/chikielau" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram" aria-label="Follow Chikielau on Instagram">
+              <img src="assets/images/icons/instagram.svg" alt="">
+            </a>
+            <a href="https://tiktok.com/@chikielau" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.tiktok" aria-label="Follow Chikielau on TikTok">
+              <img src="assets/images/icons/tiktok.svg" alt="">
+            </a>
+            <a href="https://goodreads.com/chikielau" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.goodreads" aria-label="Follow Chikielau on Goodreads">
+              <img src="assets/images/icons/goodreads.svg" alt="">
+            </a>
+          </div>
+          <a class="social-pill" href="https://www.instagram.com/bookclub.extravaganza3/" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.follow.instagram.club" aria-label="Follow Book Club Extravaganza on Instagram">
+            <img src="assets/images/icons/instagram.svg" alt="">
+            <span data-i18n="social.club.label">Book Club Extravaganza on Instagram</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p data-i18n="footer.copyright">&copy; 2026 Chikielau. All rights reserved.</p>
+        <p><a href="privacy.html" data-i18n="footer.privacy">Privacy &amp; Cookies</a><a href="terms.html" data-i18n="footer.terms">Terms of Use</a><a href="accessibility.html" data-i18n="footer.accessibility">Accessibility</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p style="text-align:center;color:#FFF8E7;padding:2rem;">This site works best with JavaScript enabled.</p></noscript>
+  <script src="js/translations.js?v=32" defer></script>
+  <script src="js/script.js?v=8" defer></script>
+</body>
+</html>

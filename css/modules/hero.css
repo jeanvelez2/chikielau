@@ -3,7 +3,7 @@ main {
   min-height: 60vh;
 }
 
-/* ===== Home hero: site promise on the left, latest review on the right ===== */
+/* ===== Home hero: what the site is and the next step ===== */
 .home-hero {
   padding: var(--spacing-xl) 0 var(--spacing-2xl);
 }
@@ -62,127 +62,8 @@ main {
   text-decoration-thickness: 2px;
 }
 
-/* Latest review: cover beside the verdict */
-.featured-review {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: var(--spacing-md);
-  padding: var(--spacing-md);
-  background-color: var(--color-black-secondary);
-  border: 1px solid var(--color-black-tertiary);
-  border-radius: var(--border-radius-md);
-}
-
-.featured-review__cover {
-  align-self: start;
-  aspect-ratio: 2 / 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--spacing-sm);
-  text-decoration: none;
-  background: linear-gradient(160deg, var(--color-black-tertiary), var(--color-black-primary));
-  border: 1px solid rgba(var(--color-gold-rgb), 0.45);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.featured-review__cover:hover,
-.featured-review__cover:focus {
-  text-decoration: none;
-}
-
-.featured-review__cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.featured-review__cover-title {
-  font-family: var(--font-primary);
-  font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.2;
-  color: var(--color-cream-primary);
-}
-
-.featured-review__cover-author {
-  font-size: var(--font-size-sm);
-  color: var(--color-gold-primary);
-}
-
-.featured-review__date {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  margin-bottom: var(--spacing-xs);
-}
-
-.featured-review__title {
-  font-size: var(--font-size-h3);
-  line-height: 1.15;
-  margin-bottom: var(--spacing-xs);
-}
-
-.featured-review__title a {
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.featured-review__title a:hover,
-.featured-review__title a:focus {
-  color: var(--color-gold-light);
-  text-decoration: underline;
-}
-
-.featured-review__author {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-sm);
-}
-
-.featured-review__verdict {
-  max-width: 52ch;
-  line-height: 1.6;
-  margin: var(--spacing-sm) 0;
-}
-
-/* The one hero motion: the rating stars light up in order */
-@keyframes star-light {
-  from { opacity: 0.15; transform: scale(0.7); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .featured-review .star-rating .star {
-    animation: star-light 0.45s var(--transition-easing-smooth) both;
-  }
-  .featured-review .star-rating .star:nth-child(1) { animation-delay: 0.2s; }
-  .featured-review .star-rating .star:nth-child(2) { animation-delay: 0.38s; }
-  .featured-review .star-rating .star:nth-child(3) { animation-delay: 0.56s; }
-  .featured-review .star-rating .star:nth-child(4) { animation-delay: 0.74s; }
-  .featured-review .star-rating .star:nth-child(5) { animation-delay: 0.92s; }
-}
-
 @media (min-width: 768px) {
   .home-hero {
     padding: var(--spacing-2xl) 0 var(--spacing-3xl);
   }
-
-  .home-hero__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: var(--spacing-2xl);
-  }
-
-  .featured-review {
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: var(--spacing-lg);
-    padding: var(--spacing-lg);
-  }
-
-  .featured-review__cover-title {
-    font-size: 1.3rem;
-  }
 }
-
-/* Mobile adjustments for small cards */
-

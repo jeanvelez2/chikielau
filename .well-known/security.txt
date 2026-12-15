@@ -1,0 +1,4 @@
+Contact: https://chikielau.com/contact.html
+Expires: 2027-12-14T23:59:59.000Z
+Preferred-Languages: en, es
+Canonical: https://chikielau.com/.well-known/security.txt

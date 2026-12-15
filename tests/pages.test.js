@@ -201,7 +201,7 @@ test('event page: published, photos have alt text and size, viewer links work', 
   }
 
   const links = [...html.matchAll(/class="event-gallery__link" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(links.length, 15);
+  assert.equal(links.length, 17);
   links.forEach((href) => assert.ok(fs.existsSync(path.join(ROOT, href)), `viewer image missing: ${href}`));
   assert.ok(html.includes('id="eventLightbox"'), 'viewer dialog is present');
   assert.ok(html.includes('js/event-gallery.js'), 'viewer script is loaded');
@@ -224,4 +224,165 @@ test('event page: published, photos have alt text and size, viewer links work', 
   assert.ok(event.location.address.streetAddress && event.location.address.postalCode, 'full street address');
   assert.ok(event.organizer && event.organizer.name, 'organizer');
   assert.ok(event.image, 'image');
+});
+
+// ---- Events index, Events tab, club Instagram link, heading order ----
+
+test('nav: every page with a header has the Events tab, highlighted on the event pages', () => {
+  const problems = [];
+  for (const page of pages) {
+    if (!page.html.includes('<header class="site-header">')) continue;
+    if (!/<a href="(?:\.\.\/)?events\.html" class="nav-link(?: active)?" data-i18n="nav\.events"/.test(page.html)) {
+      problems.push(`${page.file}: Events tab missing`);
+    }
+  }
+  for (const file of ['events.html', 'book-club-extravaganza.html']) {
+    const page = pages.find((p) => p.file === file);
+    if (!page.html.includes('class="nav-link active" data-i18n="nav.events"')) problems.push(`${file}: Events tab not highlighted`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('events page: one h1, entries link to existing pages, JSON-LD and sitemap list the same events', () => {
+  const html = pages.find((p) => p.file === 'events.html').html;
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'exactly one h1');
+  const hrefs = [...html.matchAll(/class="events-index__link" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length >= 1, 'at least one event is listed');
+  const sitemap = activeSitemap();
+  assert.match(sitemap, /<loc>https:\/\/chikielau\.com\/events\.html<\/loc>/, 'events.html is in the sitemap');
+  for (const href of hrefs) {
+    assert.ok(fs.existsSync(path.join(ROOT, href)), `event page missing: ${href}`);
+    assert.ok(sitemap.includes(`/${href}</loc>`), `event page not in the sitemap: ${href}`);
+  }
+  const collection = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]))
+    .find((json) => json['@type'] === 'CollectionPage');
+  assert.ok(collection, 'CollectionPage JSON-LD is present');
+  const listed = collection.mainEntity.itemListElement.map((item) => item.url.replace('https://chikielau.com/', ''));
+  assert.deepEqual(listed, hrefs, 'JSON-LD lists the same events, in the same order, as the page');
+});
+
+test('club Instagram link: in every footer, About and Contact, and opens safely', () => {
+  const CLUB = 'https://www.instagram.com/bookclub.extravaganza3/';
+  const problems = [];
+  for (const page of pages) {
+    const anchors = [...page.html.matchAll(/<a [^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes(`href="${CLUB}"`));
+    const needed = page.html.includes('class="site-footer"') ? 1 : 0;
+    const expected = ['about.html', 'contact.html'].includes(page.file) ? needed + 1 : needed;
+    if (anchors.length !== expected) problems.push(`${page.file}: expected ${expected} club links, found ${anchors.length}`);
+    for (const tag of anchors) {
+      if (!/target="_blank"/.test(tag) || !/rel="noopener noreferrer"/.test(tag)) problems.push(`${page.file}: club link opens unsafely`);
+      if (!/aria-label="[^"]{10,}"/.test(tag)) problems.push(`${page.file}: club link has no accessible name`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('event pages: heading levels never skip a level', () => {
+  const problems = [];
+  for (const file of ['events.html', 'book-club-extravaganza.html']) {
+    const html = pages.find((p) => p.file === file).html;
+    const main = html.match(/<main[\s\S]*?<\/main>/)[0];
+    const levels = [...main.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    if (levels[0] !== 1) problems.push(`${file}: main does not start with an h1`);
+    levels.forEach((level, i) => {
+      if (i > 0 && level > levels[i - 1] + 1) problems.push(`${file}: h${levels[i - 1]} is followed by h${level}`);
+    });
+  }
+  assert.deepEqual(problems, []);
+});
+test('club Instagram link: the visible label is part of the accessible name in both languages', () => {
+  for (const lang of ['en', 'es']) {
+    const label = translations[lang]['social.club.label'].toLowerCase();
+    const name = translations[lang]['aria.follow.instagram.club'].toLowerCase();
+    assert.ok(name.includes(label), `${lang}: accessible name "${name}" must contain the visible label "${label}"`);
+  }
+  for (const file of ['partials/footer.html', 'about.html']) {
+    const html = withoutComments(read(file));
+    assert.ok(/<span data-i18n="social\.club\.label">Book Club Extravaganza on Instagram<\/span>/.test(html), `${file}: visible club label is missing`);
+  }
+});
+test('home page: simple and self-updating, with one clear next step', () => {
+  const html = pages.find((p) => p.file === 'index.html').html;
+  const main = html.match(/<main[\s\S]*?<\/main>/)[0];
+  assert.ok(!/latest-reviews|featured-review|review-row/.test(main), 'no hand-maintained review lists on the home page');
+  assert.ok(/<a href="events\.html" class="btn-gold"/.test(main), 'hero has the events button');
+  assert.ok(main.includes('id="instagram-feed"'), 'Instagram feed container is present');
+  assert.ok(/href="events\.html" data-i18n="event\.teaser\.all"/.test(main), 'event highlight links to the full events list');
+  assert.ok(/href="contact\.html"/.test(main) && /href="about\.html"/.test(main), 'connect strip links to Contact and About');
+  assert.equal((main.match(/<h1[\s>]/g) || []).length, 1, 'exactly one h1');
+  assert.equal((main.match(/class="btn-gold"/g) || []).length, 2, 'only two gold buttons: the hero event button and the Instagram follow');
+});
+// ---- Terms, privacy photos section, security.txt, disclosure ----
+
+test('terms page: English and Spanish blocks, Puerto Rico law, linked from every footer, in the sitemap', () => {
+  const html = read('terms.html');
+  assert.equal((html.match(/data-lang-block="(en|es)"/g) || []).length, 2, 'one English and one Spanish block');
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 2, 'one h1 per language block');
+  assert.match(html, /laws of Puerto Rico/);
+  assert.match(html, /leyes de Puerto Rico/);
+  assert.match(activeSitemap(), /<loc>https:\/\/chikielau\.com\/terms\.html<\/loc>/);
+  const missing = pages.filter((p) => p.html.includes('class="site-footer"') && !/href="(?:\.\.\/)?terms\.html"/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(missing, [], 'pages with a footer but no Terms link');
+});
+
+test('privacy page: covers event photos in both languages', () => {
+  const html = read('privacy.html');
+  assert.match(html, /<h2>Photos from events<\/h2>/);
+  assert.match(html, /<h2>Fotos de eventos<\/h2>/);
+});
+
+test('security.txt: has a contact and an expiry date that is still in the future', () => {
+  const text = read('.well-known/security.txt');
+  assert.match(text, /^Contact: https:\/\/chikielau\.com\/[^\s]+$/m, 'Contact field');
+  const expires = text.match(/^Expires: (\S+)$/m);
+  assert.ok(expires, 'Expires field');
+  assert.ok(new Date(expires[1]).getTime() > Date.now(), `security.txt expired on ${expires[1]}. Renew it.`);
+});
+
+test('review pages: every review carries the free-books disclosure', () => {
+  const missing = pages.filter((p) => p.file.startsWith('reviews/') && !/class="post-disclosure"/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(missing, []);
+});
+test('accessibility page: English and Spanish blocks, in the sitemap, linked from every footer', () => {
+  const html = read('accessibility.html');
+  assert.equal((html.match(/data-lang-block="(en|es)"/g) || []).length, 2, 'one English and one Spanish block');
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 2, 'one h1 per language block');
+  assert.match(html, /<h2>Report a barrier<\/h2>/);
+  assert.match(html, /<h2>Reportar una barrera<\/h2>/);
+  assert.match(activeSitemap(), /<loc>https:\/\/chikielau\.com\/accessibility\.html<\/loc>/);
+  const missing = pages.filter((p) => p.html.includes('class="site-footer"') && !/href="(?:\.\.\/)?accessibility\.html"/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(missing, [], 'pages with a footer but no Accessibility link');
+});
+test('skip link: translated on every page that has one', () => {
+  // admin.html is not a public page: its skip link has its own target and it loads no translations
+  const problems = pages.filter((p) => p.file !== 'admin.html' && /class="skip-link"/.test(p.html) && !/class="skip-link" data-i18n="skip\.link"/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(problems, []);
+  assert.ok(translations.es['skip.link'] && translations.es['skip.link'] !== translations.en['skip.link'], 'Spanish text differs from English');
+});
+test('forms: the contact form and the newsletter page tell people what happens to their data', () => {
+  const contact = pages.find((p) => p.file === 'contact.html').html;
+  assert.match(contact, /<form[\s\S]*class="form-note"[\s\S]*href="privacy\.html"[\s\S]*<\/form>|class="form-note"[\s\S]*href="privacy\.html"[\s\S]*Send Message/, 'contact form has a privacy note before the submit button');
+  assert.ok(translations.es['contact.form.privacy'], 'Spanish note exists');
+  const newsletter = pages.find((p) => p.file === 'newsletter.html').html;
+  assert.match(newsletter, /newsletter-page__note[\s\S]*href="privacy\.html"/, 'newsletter page note links to privacy');
+  // The hidden footer form carries the note too, so it is there when it is restored
+  assert.match(read('partials/footer.html'), /class="form-note"/, 'footer newsletter form has the note');
+});
+
+test('privacy page: has a children section in both languages', () => {
+  const html = read('privacy.html');
+  assert.match(html, /<h2>Children<\/h2>/);
+  assert.match(html, /<h2>Menores<\/h2>/);
+});
+test('terms page: says which language version controls', () => {
+  const html = read('terms.html');
+  assert.match(html, /If the two versions differ, the English version controls\./);
+  assert.match(html, /Si las dos versiones difieren, prevalece la versión en inglés\./);
+});
+test('reviews are offline: redirected, and not listed in the sitemap or the feed', () => {
+  const redirects = JSON.parse(read('vercel.json')).redirects || [];
+  assert.ok(redirects.some((r) => r.source === '/reviews/:path*'), 'vercel.json redirects /reviews/*');
+  assert.ok(!/\/reviews\//.test(read('sitemap.xml')), 'sitemap lists no review pages');
+  assert.ok(!/\/reviews\//.test(read('feed.xml')), 'feed lists no review pages');
 });

@@ -174,20 +174,10 @@
   font-size: 1.25rem;
 }
 
-.events-timeline__item p,
-.events-authors__text {
+.events-timeline__item p {
   max-width: 55ch;
   line-height: 1.7;
   color: var(--color-text-secondary);
-}
-
-.events-authors__title {
-  margin-bottom: var(--spacing-xs);
-  font-size: 1.25rem;
-}
-
-.events-authors__text {
-  margin-bottom: var(--spacing-md);
 }
 
 .events-note {

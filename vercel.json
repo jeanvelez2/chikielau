@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/reviews/:path*", "destination": "/", "statusCode": 302 },
     { "source": "/blog", "destination": "/", "statusCode": 302 },
     { "source": "/blog.html", "destination": "/", "statusCode": 302 },
     { "source": "/newsletter", "destination": "/", "statusCode": 302 },
