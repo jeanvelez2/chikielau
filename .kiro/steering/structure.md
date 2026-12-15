@@ -41,13 +41,14 @@
 |   |-- theme-init.js          # Applies saved theme before first paint
 |   `-- admin.js               # Admin panel
 |
+|-- .well-known/security.txt   # RFC 9116 contact and expiry (renew yearly)
 |-- partials/                  # header.html, footer.html (injected into pages by the build)
-|-- reviews/                   # One HTML page per review
+|-- reviews/                   # One HTML page per review (offline: redirected in vercel.json)
 |-- scripts/                   # build.cjs, dev-server.cjs, build-event-images.cjs + event-photos.json (CommonJS)
 |-- tests/                     # api.test.js and pages.test.js (npm test), test-contrast.cjs (npm run test:contrast)
 |-- eslint.config.js           # npm run lint (undefined and unused variables)
 |-- data/reading-status.json   # Currently reading and reading challenge
-|-- documentation/             # Setup guides and AUDIT_FIX_PLAN.md
+|-- documentation/             # Setup guides, AUDIT_FIX_PLAN.md. Four internal legal notes stay untracked (see product.md)
 |-- .github/workflows/         # refresh-instagram-token.yml, test.yml
 |-- .kiro/                     # steering and hooks
 |-- *.html                     # Pages (root level)
@@ -60,11 +61,12 @@
 
 All pages are in the root directory, review pages in `reviews/`:
 - `index.html` - Homepage
-- `blog.html` - Review listing (`/blog-full` redirects here)
-- `reviews/*.html` - Individual reviews
+- `events.html` - Events index (add new events to its list, its JSON-LD and `sitemap.xml`)
+- `blog.html` - Review listing. Redirected to the home page while reviews are offline
+- `reviews/*.html` - Individual reviews. Offline
 - `shop.html`, `shop-full.html` - Hidden (`noindex`, not in nav or sitemap)
 - `about.html`, `contact.html`, `newsletter.html`, `book-club-extravaganza.html`
-- `privacy.html` - Privacy and cookie notice
+- `privacy.html`, `terms.html`, `accessibility.html` - Legal pages with `data-lang-block="en"` and `"es"` blocks
 - `404.html`, `admin.html` (noindex)
 
 ## Code Organization Patterns

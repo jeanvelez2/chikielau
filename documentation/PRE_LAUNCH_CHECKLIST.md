@@ -119,7 +119,7 @@ Effort: S under 1 hour, M a few hours, L a day or more.
 - [ ] Vercel plan supports the 6-hourly newsletter cron (Pro), or change the schedule.
 - [ ] Custom domain, HTTPS, and `www` to apex redirect work.
 - [ ] First CI run on GitHub is green.
-- [ ] `git log --all -- .env` shows nothing. Rotate any secret that was ever shared in chat, screenshots or commits.
+- [x] `git log --all -- .env` shows nothing (checked December 2026: no env file was ever committed, and a scan for common secret patterns found none). Still rotate any secret that was ever shared in chat, screenshots or commits.
 
 ## Part C. Instagram and email setup (you)
 

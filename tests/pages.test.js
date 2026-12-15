@@ -270,10 +270,13 @@ test('club Instagram link: in every footer, About and Contact, and opens safely'
     const needed = page.html.includes('class="site-footer"') ? 1 : 0;
     const expected = ['about.html', 'contact.html'].includes(page.file) ? needed + 1 : needed;
     if (anchors.length !== expected) problems.push(`${page.file}: expected ${expected} club links, found ${anchors.length}`);
-    for (const tag of anchors) {
+    const full = [...page.html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]).filter((a) => a.includes(`href="${CLUB}"`));
+    anchors.forEach((tag, i) => {
       if (!/target="_blank"/.test(tag) || !/rel="noopener noreferrer"/.test(tag)) problems.push(`${page.file}: club link opens unsafely`);
-      if (!/aria-label="[^"]{10,}"/.test(tag)) problems.push(`${page.file}: club link has no accessible name`);
-    }
+      // The name comes from aria-label, or from the visible text when there is no aria-label
+      const visibleText = (full[i] || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!/aria-label="[^"]{10,}"/.test(tag) && visibleText.length < 10) problems.push(`${page.file}: club link has no accessible name`);
+    });
   }
   assert.deepEqual(problems, []);
 });
@@ -385,4 +388,21 @@ test('reviews are offline: redirected, and not listed in the sitemap or the feed
   assert.ok(redirects.some((r) => r.source === '/reviews/:path*'), 'vercel.json redirects /reviews/*');
   assert.ok(!/\/reviews\//.test(read('sitemap.xml')), 'sitemap lists no review pages');
   assert.ok(!/\/reviews\//.test(read('feed.xml')), 'feed lists no review pages');
+});
+test('contact page: social link names match the text people see', () => {
+  const html = pages.find((p) => p.file === 'contact.html').html;
+  const links = [...html.matchAll(/<a [^>]*class="social-link"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
+  assert.ok(links.length >= 4, 'contact page lists its social links');
+  const problems = [];
+  for (const link of links) {
+    const visible = link.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const label = (link.match(/aria-label="([^"]*)"/) || [])[1];
+    if (label && !label.toLowerCase().includes(visible)) problems.push(`"${label}" does not contain the visible text "${visible}"`);
+  }
+  assert.deepEqual(problems, []);
+});
+test('privacy page: contact-form emails have a fixed retention period in both languages', () => {
+  const html = read('privacy.html');
+  assert.match(html, /12 months after the last message/);
+  assert.match(html, /12 meses después del último mensaje/);
 });
