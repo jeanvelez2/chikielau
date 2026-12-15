@@ -116,7 +116,8 @@ Effort: S under 1 hour, M a few hours, L a day or more.
 - [ ] **Blocker:** `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID` (and `VERCEL_TEAM_ID` if used) are set, and the token is limited to this project.
 - [ ] GitHub secrets `CRON_SECRET` (same value as Vercel) and `VERCEL_DEPLOYMENT_URL` are set.
 - [ ] Optional: `VERCEL_DEPLOY_HOOK_URL` created and set.
-- [ ] Vercel plan supports the 6-hourly newsletter cron (Pro), or change the schedule.
+- [ ] To open newsletter sign-ups, set `NEWSLETTER_SIGNUPS=open` in Vercel. Unset means closed, which matches the privacy page today.
+- [x] The newsletter cron is removed from `vercel.json` while the newsletter is closed, so the free Hobby plan can deploy. When you launch the newsletter, add `/api/cron-newsletter` back (`0 */6 * * *` needs Pro, `0 8 * * *` works on Hobby).
 - [ ] Custom domain, HTTPS, and `www` to apex redirect work.
 - [ ] First CI run on GitHub is green.
 - [x] `git log --all -- .env` shows nothing (checked December 2026: no env file was ever committed, and a scan for common secret patterns found none). Still rotate any secret that was ever shared in chat, screenshots or commits.

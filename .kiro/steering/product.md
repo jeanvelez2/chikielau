@@ -10,7 +10,7 @@ Chikielau is a bilingual (EN/ES) dark-themed website about books and book club e
 - Book reviews (12 pages in `reviews/`) are **offline**: redirected to the home page in `vercel.json` and removed from the sitemap and feed. Steps to bring them back are in `documentation/REVIEW_DISCLOSURE_CHECKLIST.md` (kept local, see below)
 - Newsletter signup (footer form + timed/scroll-triggered modal) is built but **hidden**; no launch planned yet
 - Contact form with Gmail SMTP email delivery via nodemailer, with a privacy note above the submit button
-- Legal pages in EN and ES: Privacy & Cookies, Terms of Use, Accessibility, plus `.well-known/security.txt` (renew before its `Expires` date; a test fails after it)
+- Legal pages in EN and ES: Privacy & Cookies, Terms of Use, Accessibility, plus `.well-known/security.txt` (`npm run build` renews its `Expires` date when fewer than 90 days remain; commit the change)
 - Bilingual support (English/Spanish) with `data-i18n` attributes and localStorage persistence
 - Animated starfield background
 - SEO: Open Graph meta tags, Schema.org JSON-LD structured data

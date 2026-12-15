@@ -406,3 +406,42 @@ test('privacy page: contact-form emails have a fixed retention period in both la
   assert.match(html, /12 months after the last message/);
   assert.match(html, /12 meses después del último mensaje/);
 });
+test('home and About do not claim reviews while the reviews are offline', () => {
+  const home = pages.find((p) => p.file === 'index.html').html;
+  const about = pages.find((p) => p.file === 'about.html').html;
+  assert.ok(!/book reviews?/i.test(home), 'home page does not advertise book reviews');
+  assert.ok(!/SearchAction/.test(home), 'no search action pointing at a redirected page');
+  assert.ok(!/rel="alternate" type="application\/rss\+xml"/.test(home), 'no link to an empty feed');
+  assert.ok(!/Book Reviewer/i.test(about), 'About does not call the owner a book reviewer');
+  assert.ok(!/personal book review site|sitio personal de reseñas/.test(read('privacy.html') + read('terms.html')), 'legal pages describe the site as it is');
+});
+test('security.txt: expiry is under a year away, so the build keeps renewing it', () => {
+  const expires = read('.well-known/security.txt').match(/^Expires: (\S+)$/m)[1];
+  assert.ok(new Date(expires).getTime() < Date.now() + 366 * 24 * 60 * 60 * 1000, 'Expires is more than a year ahead (RFC 9116 recommends under one year)');
+});
+
+test('public pages: no inline style attributes (admin.html is the one exception)', () => {
+  const offenders = pages.filter((p) => p.file !== 'admin.html' && /\sstyle="/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(offenders, []);
+});
+
+test('pages: og:url matches the canonical URL', () => {
+  const problems = [];
+  for (const p of pages) {
+    const canonical = (p.html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+    const og = (p.html.match(/property="og:url" content="([^"]+)"/) || [])[1];
+    if (canonical && og && canonical !== og) problems.push(`${p.file}: canonical ${canonical} but og:url ${og}`);
+  }
+  assert.deepEqual(problems, []);
+});
+test('vercel.json: every cron runs at most once a day, so the free Hobby plan can deploy', () => {
+  const crons = JSON.parse(read('vercel.json')).crons || [];
+  const problems = [];
+  for (const { path: cronPath, schedule } of crons) {
+    const [minute, hour] = schedule.split(/\s+/);
+    // A single number in both fields means one run per day (or less). Lists, ranges and steps mean several runs a day.
+    if (!/^\d+$/.test(minute) || !/^\d+$/.test(hour)) problems.push(`${cronPath}: "${schedule}" runs more than once a day`);
+  }
+  assert.deepEqual(problems, []);
+  assert.ok(!crons.some((c) => c.path === '/api/cron-newsletter'), 'no newsletter cron while the newsletter is closed (see tech.md)');
+});

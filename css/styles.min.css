@@ -597,5 +597,6 @@ html[lang="es"] [data-lang-block="en"], html:not([lang="es"]) [data-lang-block="
 .newsletter-page h1{font-family:var(--font-primary);color:var(--color-gold-primary);margin:0}
 .newsletter-page .newsletter-form{width:100%}
 .newsletter-page__text{color:var(--color-text-primary);font-size:1.15rem}
+.noscript-note{text-align:center;color:var(--color-cream-primary);padding:var(--spacing-lg)}
 .form-note{color:var(--color-text-muted);font-size:var(--font-size-sm);margin:0 0 var(--spacing-sm)}
 .newsletter-page__note{color:var(--color-text-muted);font-size:0.9rem}

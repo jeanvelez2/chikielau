@@ -22,7 +22,7 @@
 - Instagram API function: 128MB memory, 10s max duration. Newsletter send, cron and CSV import: 60s
 - CORS headers: `Access-Control-Allow-Origin: https://chikielau.com` on `/api/*`
 - Global CSP: `script-src 'self'` (no inline scripts anywhere, including API-rendered pages)
-- Cron jobs: `0 0 1 * *` runs `/api/cron-refresh`, `0 */6 * * *` runs `/api/cron-newsletter` (sub-daily crons need the Vercel Pro plan). The GitHub workflow refreshes the token on the 3rd so it never collides with the Vercel cron (Instagram only refreshes tokens older than 24 hours)
+- Cron jobs: `0 0 1 * *` runs `/api/cron-refresh`. Keep every schedule at once a day or less: on the free Hobby plan a more frequent cron fails the deployment (a test checks this). `/api/cron-newsletter` has **no cron while the newsletter is closed**. To launch the newsletter, add it back with a schedule your plan allows (`0 */6 * * *` needs Vercel Pro, `0 8 * * *` works on Hobby) The GitHub workflow refreshes the token on the 3rd so it never collides with the Vercel cron (Instagram only refreshes tokens older than 24 hours)
 
 ## Environment Variables
 
@@ -38,6 +38,7 @@
 - `ADMIN_SECRET` - Admin panel secret
 - `TOKEN_SECRET` - Optional signing key for email links (falls back to `ADMIN_SECRET`). Do not add or change it after emails were sent
 - `MAIL_POSTAL_ADDRESS` - Postal address printed in newsletter emails
+- `NEWSLETTER_SIGNUPS` - Set to `open` to accept new newsletter sign-ups. Unset means closed (`/api/newsletter-subscribe` returns 503). Confirm, preferences and unsubscribe keep working
 - `VERCEL_DEPLOY_HOOK_URL` - Optional redeploy after the Instagram token env var changes
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` - Redis
 

@@ -18,6 +18,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // New sign-ups stay closed until the owner sets NEWSLETTER_SIGNUPS=open. Confirming and unsubscribing are not affected.
+  if (process.env.NEWSLETTER_SIGNUPS !== 'open') {
+    return res.status(503).json({ error: 'Newsletter sign-up is closed' });
+  }
+
   // This endpoint sends email, so a rate limiter outage must not leave it open.
   try {
     const { success } = await ratelimit.limit(clientIp(req));

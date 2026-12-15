@@ -7,6 +7,7 @@ process.env.CRON_SECRET = 'test-cron-secret';
 process.env.GMAIL_USER = 'owner@example.com';
 process.env.GMAIL_APP_PASSWORD = 'unused';
 process.env.SEND_DELAY_MS = '0';
+process.env.NEWSLETTER_SIGNUPS = 'open';
 
 /** Minimal in-memory stand-in for the Upstash client, covering the commands the API uses. */
 class FakeRedis {
@@ -251,6 +252,23 @@ test('newsletter-subscribe: a failed send releases the cooldown so the visitor c
   await subscribe({ method: 'POST', headers: {}, body: { email: 'retry@example.com' } }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(sent.length, 1);
+});
+
+test('newsletter-subscribe: closed unless NEWSLETTER_SIGNUPS=open, and then it sends nothing and stores nothing', async () => {
+  const saved = process.env.NEWSLETTER_SIGNUPS;
+  try {
+    delete process.env.NEWSLETTER_SIGNUPS;
+    let res = makeRes();
+    await subscribe({ method: 'POST', headers: {}, body: { email: 'closed@example.com' } }, res);
+    assert.equal(res.statusCode, 503);
+    assert.equal(sent.length, 0);
+    assert.equal(await redis.get('pending:closed@example.com'), null);
+    res = makeRes();
+    await subscribe({ method: 'GET', headers: {} }, res);
+    assert.equal(res.statusCode, 405, 'the method check still comes first');
+  } finally {
+    process.env.NEWSLETTER_SIGNUPS = saved;
+  }
 });
 
 test('newsletter-subscribe: honeypot sends nothing, limiter outage fails closed', async () => {

@@ -15,9 +15,8 @@ const translations = {
     
     // Hero Section
     'hero.title': 'Where Books Meet the Stars',
-    'hero.tagline': 'Book reviews, bookish moments and book club events from Puerto Rico',
+    'hero.tagline': 'Bookish moments and book club events from Puerto Rico',
     'hero.intro': 'Welcome to my corner of the literary universe. Come meet readers and Puerto Rican authors at our book club events, and follow along on Instagram for daily bookish content.',
-    'hero.btn.shop': 'Book Recommendations',
     'hero.btn.events': 'See the events',
     
     // Featured Posts Section
@@ -57,23 +56,22 @@ const translations = {
     
     // Coming Soon
     'comingsoon.title': 'Coming Soon',
-    'comingsoon.blog': 'Book reviews and cosmic literary adventures are on their way. Stay tuned for honest ratings and thoughtful recommendations.',
     'comingsoon.shop': 'Curated book merchandise and exclusive recommendations are launching soon. Check back for cosmic treasures.',
     
     // About Page
     'about.hero.title': 'Hello, I\'m Chikielau',
-    'about.hero.intro': 'Welcome to my celestial corner of the internet where darkness meets golden light. I\'m a passionate book lover, reviewer, and your guide through the magical world of literature.',
+    'about.hero.intro': 'Welcome to my celestial corner of the internet where darkness meets golden light. I\'m a passionate book lover, reader, and your guide through the magical world of literature.',
     'about.hero.tagline': 'Let\'s explore the universe one page at a time',
     'about.story.title': 'My Story',
     'about.story.p1': 'My love affair with books began in childhood, curled up in my mother\'s library surrounded by the scent of old paper and the whisper of turning pages. That magical space, with its towering shelves and golden afternoon light, became my sanctuary, a place where I could travel to distant worlds, meet unforgettable characters, and discover truths about myself.',
     'about.story.p2': 'Years later, I created Chikielau as a way to share that same magic with fellow book lovers. The name itself is a reflection of my journey, a blend of whimsy and wonder, much like the stories I cherish most. Here, I combine my passion for literature with my love of celestial aesthetics, creating a space that feels both timeless and enchanting.',
-    'about.story.p3': 'What started as a personal reading journal has blossomed into a community of kindred spirits who believe that books have the power to transform us. Through honest reviews, thoughtful recommendations, and genuine conversations about the stories that move us, I hope to help you discover your next favorite book.',
+    'about.story.p3': 'What started as a personal reading journal has blossomed into a community of kindred spirits who believe that books have the power to transform us. Through honest opinions, thoughtful recommendations, and genuine conversations about the stories that move us, I hope to help you discover your next favorite book.',
     'about.story.p4': 'When I\'m not reading (which is rare!), you\'ll find me sipping coffee in cozy cafes and bookstores, hunting for books that truly catches my attention, or photographing beautiful book covers and capturing bookish moments for my social media. I believe that reading is not just a hobby, it\'s a way of life, a form of self-care, and a bridge that connects us all.',
     'about.stats.summary': '150+ books read this year, an average rating of 4.2, 12 favorite genres and 500+ books waiting on my to-read pile.',
     'about.purpose.title': 'My Purpose',
     'about.purpose.statement': 'I want to help you find the book that fits this moment, and make reading a place you want to come back to.',
     'about.purpose.honest.title': 'Honest opinions',
-    'about.purpose.honest.text': 'Every review says what worked for me and what didn\'t.',
+    'about.purpose.honest.text': 'When I talk about a book, I say what worked for me and what didn\'t.',
     'about.purpose.mood.title': 'Books for every mood',
     'about.purpose.mood.text': 'Fantasy, romance, historical and literary fiction, so you can choose by what you feel like reading.',
     'about.purpose.together.title': 'Reading together',
@@ -127,7 +125,6 @@ const translations = {
     'blog.status.all': 'Showing all {total} reviews',
     'blog.status.some': 'Showing {shown} of {total} reviews',
     'blog.status.none': 'No reviews match. Try another genre or a different search.',
-    'comingsoon.newsletter': 'Weekly book recommendations and exclusive content are on the way. Subscribe through the footer to be notified when we launch.',
     'about.genres.title': 'Favorite Genres',
     'about.genres.subtitle': 'While I\'ll read just about anything with a compelling story, these are the genres that truly make my heart sing:',
     'about.genre.literary': 'Literary Fiction',
@@ -197,7 +194,6 @@ const translations = {
     'contact.faq.a4': 'While I focus primarily on reviewing and recommending books, I\'m happy to discuss potential collaborations. Reach out with details about what you\'re looking for, and we can explore possibilities.',
     
     // Accessibility
-    'aria.rating': 'Rating: {rating} out of 5 stars',
     'aria.toggle.nav': 'Toggle navigation menu',
     'aria.close.modal': 'Close newsletter signup modal',
     'aria.follow.instagram': 'Follow Chikielau on Instagram',
@@ -273,9 +269,8 @@ const translations = {
     
     // Hero Section
     'hero.title': 'Donde los Libros Encuentran las Estrellas',
-    'hero.tagline': 'Reseñas, momentos de lectura y eventos de clubes de lectura desde Puerto Rico',
+    'hero.tagline': 'Momentos de lectura y eventos de clubes de lectura desde Puerto Rico',
     'hero.intro': 'Bienvenido a mi rincón del universo literario. Ven a conocer a lectores y autores puertorriqueños en nuestros eventos de clubes de lectura, y sigue mi día a día de libros en Instagram.',
-    'hero.btn.shop': 'Recomendaciones de Libros',
     'hero.btn.events': 'Ver los eventos',
     
     // Featured Posts Section
@@ -315,23 +310,22 @@ const translations = {
     
     // Coming Soon
     'comingsoon.title': 'Próximamente',
-    'comingsoon.blog': 'Las reseñas de libros y aventuras literarias cósmicas están en camino. Mantente atento para calificaciones honestas y recomendaciones reflexivas.',
     'comingsoon.shop': 'Mercancía de libros curada y recomendaciones exclusivas se lanzarán pronto. Vuelve para tesoros cósmicos.',
     
     // About Page
     'about.hero.title': 'Hola, soy Chikielau',
-    'about.hero.intro': 'Bienvenido a mi rincón celestial de internet donde la oscuridad se encuentra con la luz dorada. Soy una apasionada amante de los libros, crítica y tu guía a través del mundo mágico de la literatura.',
+    'about.hero.intro': 'Bienvenido a mi rincón celestial de internet donde la oscuridad se encuentra con la luz dorada. Soy una apasionada amante de los libros, lectora y tu guía a través del mundo mágico de la literatura.',
     'about.hero.tagline': 'Exploremos el universo una página a la vez',
     'about.story.title': 'Mi Historia',
     'about.story.p1': 'Mi historia de amor con los libros comenzó en la infancia, acurrucada en la biblioteca de mi madre rodeada del aroma del papel viejo y el susurro de las páginas al pasar. Ese espacio mágico, con sus estantes imponentes y la luz dorada de la tarde, se convirtió en mi santuario, un lugar donde podía viajar a mundos distantes, conocer personajes inolvidables y descubrir verdades sobre mí misma.',
     'about.story.p2': 'Años después, creé Chikielau como una forma de compartir esa misma magia con otros amantes de los libros. El nombre en sí es un reflejo de mi viaje, una mezcla de fantasía y asombro, muy parecido a las historias que más aprecio. Aquí combino mi pasión por la literatura con mi amor por la estética celestial, creando un espacio que se siente atemporal y encantador.',
-    'about.story.p3': 'Lo que comenzó como un diario de lectura personal ha florecido en una comunidad de almas afines que creen que los libros tienen el poder de transformarnos. A través de reseñas honestas, recomendaciones reflexivas y conversaciones genuinas sobre las historias que nos conmueven, espero ayudarte a descubrir tu próximo libro favorito.',
+    'about.story.p3': 'Lo que comenzó como un diario de lectura personal ha florecido en una comunidad de almas afines que creen que los libros tienen el poder de transformarnos. A través de opiniones honestas, recomendaciones reflexivas y conversaciones genuinas sobre las historias que nos conmueven, espero ayudarte a descubrir tu próximo libro favorito.',
     'about.story.p4': 'Cuando no estoy leyendo (¡lo cual es raro!), me encontrarás tomando cafés en coffee shops y librerias acogedores, buscando libros que verdaderamente capturen mi atención, fotografiando hermosas portadas de libros o momentos "bookish" para mis redes sociales. Creo que leer no es solo un pasatiempo, es una forma de vida, una forma de autocuidado y un puente que nos conecta a todos.',
     'about.stats.summary': 'Más de 150 libros leídos este año, una calificación promedio de 4.2, 12 géneros favoritos y más de 500 libros esperando en mi lista de pendientes.',
     'about.purpose.title': 'Mi Propósito',
     'about.purpose.statement': 'Quiero ayudarte a encontrar el libro que encaja con este momento y hacer de la lectura un lugar al que quieras volver.',
     'about.purpose.honest.title': 'Opiniones honestas',
-    'about.purpose.honest.text': 'Cada reseña dice lo que funcionó para mí y lo que no.',
+    'about.purpose.honest.text': 'Cuando hablo de un libro, digo lo que funcionó para mí y lo que no.',
     'about.purpose.mood.title': 'Libros para cada ánimo',
     'about.purpose.mood.text': 'Fantasía, romance, ficción histórica y literaria, para que elijas según lo que te apetece leer.',
     'about.purpose.together.title': 'Leer en compañía',
@@ -385,7 +379,6 @@ const translations = {
     'blog.status.all': 'Mostrando las {total} reseñas',
     'blog.status.some': 'Mostrando {shown} de {total} reseñas',
     'blog.status.none': 'Ninguna reseña coincide. Prueba otro género o una búsqueda distinta.',
-    'comingsoon.newsletter': 'Pronto habrá recomendaciones semanales de libros y contenido exclusivo. Suscríbete desde el pie de página para enterarte cuando lancemos.',
     'about.genres.title': 'Géneros Favoritos',
     'about.genres.subtitle': 'Aunque leo casi cualquier cosa con una historia convincente, estos son los géneros que realmente hacen cantar mi corazón:',
     'about.genre.literary': 'Ficción Literaria',
@@ -455,7 +448,6 @@ const translations = {
     'contact.faq.a4': 'Aunque me enfoco principalmente en reseñar y recomendar libros, estoy feliz de discutir posibles colaboraciones. Contáctame con detalles sobre lo que buscas, y podemos explorar posibilidades.',
     
     // Accessibility
-    'aria.rating': 'Calificación: {rating} de 5 estrellas',
     'aria.toggle.nav': 'Alternar menú de navegación',
     'aria.close.modal': 'Cerrar modal de suscripción al boletín',
     'aria.follow.instagram': 'Seguir a Chikielau en Instagram',

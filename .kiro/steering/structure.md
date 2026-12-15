@@ -41,7 +41,7 @@
 |   |-- theme-init.js          # Applies saved theme before first paint
 |   `-- admin.js               # Admin panel
 |
-|-- .well-known/security.txt   # RFC 9116 contact and expiry (renew yearly)
+|-- .well-known/security.txt   # RFC 9116 contact and expiry (renewed by npm run build)
 |-- partials/                  # header.html, footer.html (injected into pages by the build)
 |-- reviews/                   # One HTML page per review (offline: redirected in vercel.json)
 |-- scripts/                   # build.cjs, dev-server.cjs, build-event-images.cjs + event-photos.json (CommonJS)

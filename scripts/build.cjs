@@ -103,3 +103,21 @@ if (fs.existsSync(reviewDir)) {
 }
 
 console.log(`HTML: ${count} files updated`);
+
+// 5. Keep .well-known/security.txt valid. RFC 9116 needs an Expires date, so renew it when fewer than 90 days remain.
+try {
+  const securityPath = '.well-known/security.txt';
+  if (fs.existsSync(path.join(ROOT, securityPath))) {
+    const text = read(securityPath);
+    const match = text.match(/^Expires:\s*(\S+)\s*$/m);
+    const msLeft = match ? Date.parse(match[1]) - Date.now() : NaN;
+    if (!(msLeft > 90 * 24 * 60 * 60 * 1000)) {
+      const stamp = `${new Date(Date.now() + 364 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)}T23:59:59.000Z`;
+      write(securityPath, match ? text.replace(/^Expires:.*$/m, `Expires: ${stamp}`) : `${text.trimEnd()}\nExpires: ${stamp}\n`);
+      console.log(`security.txt: Expires renewed to ${stamp}`);
+    }
+  }
+} catch (err) {
+  console.error('security.txt renewal failed:', err.message);
+  process.exit(1);
+}
