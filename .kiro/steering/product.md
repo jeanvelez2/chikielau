@@ -42,4 +42,4 @@ Chikielau is a bilingual (EN/ES) dark-themed website about books and book club e
 
 ## Local-only documents
 
-The repository is public. These files in `documentation/` hold internal legal notes and a photo audit that names people, so they are kept **untracked** and must not be committed: `LEGAL_REVIEW_BRIEF.md`, `EVENT_PHOTO_AUDIT.md`, `PHOTO_CONSENT_TEMPLATES.md`, `REVIEW_DISCLOSURE_CHECKLIST.md`.
+The repository is public. These files in `documentation/` hold internal legal notes and a photo audit that names people, so they are kept **untracked and listed in `.gitignore`**, and must not be committed. Put new private notes in `documentation/private/` or name them `*.private.md`: `LEGAL_REVIEW_BRIEF.md`, `EVENT_PHOTO_AUDIT.md`, `PHOTO_CONSENT_TEMPLATES.md`, `REVIEW_DISCLOSURE_CHECKLIST.md`.

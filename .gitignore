@@ -1,7 +1,46 @@
-# Environment variables
+# Environment variables and secrets
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local-only notes. This repository is public, so legal notes and anything that names people stay out of it.
+# Put new private notes in documentation/private/ or name them *.private.md.
+documentation/private/
+*.private.md
+documentation/EVENT_PHOTO_AUDIT.md
+documentation/LEGAL_REVIEW_BRIEF.md
+documentation/PHOTO_CONSENT_TEMPLATES.md
+documentation/REVIEW_DISCLOSURE_CHECKLIST.md
+
+# Event photos: only the web-ready copies in web/ belong in the repo. Originals carry location and camera data.
+assets/images/events/*/*
+!assets/images/events/*/web/
+*.heic
+*.heif
+SaveClip*
+
+# Personal data exports and signed forms (subscriber exports, releases, scans)
+*.csv
+*.pdf
+*.zip
+*.sql
+releases/
+consent/
+
+# Logs, temp and backup files
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+*.orig
+~$*
+desktop.ini
+tmp/
+temp/
 
 # Node modules
 node_modules/
@@ -19,3 +58,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Local tool settings that may hold tokens
+.kiro/settings/

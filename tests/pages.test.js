@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -444,4 +445,16 @@ test('vercel.json: every cron runs at most once a day, so the free Hobby plan ca
   }
   assert.deepEqual(problems, []);
   assert.ok(!crons.some((c) => c.path === '/api/cron-newsletter'), 'no newsletter cron while the newsletter is closed (see tech.md)');
+});
+test('.gitignore keeps secrets, local legal notes and original photos out of the public repo', () => {
+  const ignore = read('.gitignore');
+  for (const entry of ['.env', '!.env.example', 'documentation/private/', '*.private.md', 'documentation/EVENT_PHOTO_AUDIT.md', 'documentation/LEGAL_REVIEW_BRIEF.md', 'documentation/PHOTO_CONSENT_TEMPLATES.md', 'documentation/REVIEW_DISCLOSURE_CHECKLIST.md', 'assets/images/events/*/*', '!assets/images/events/*/web/', '*.csv', '*.pem']) {
+    assert.ok(ignore.split(/\r?\n/).includes(entry), `.gitignore is missing: ${entry}`);
+  }
+  // No tracked file may be one of the local-only documents (skipped when git is not available)
+  const tracked = spawnSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' });
+  if (tracked.status === 0) {
+    const leaked = tracked.stdout.split('\n').filter((f) => /EVENT_PHOTO_AUDIT|LEGAL_REVIEW_BRIEF|PHOTO_CONSENT_TEMPLATES|REVIEW_DISCLOSURE_CHECKLIST|^documentation\/private\//.test(f));
+    assert.deepEqual(leaked, [], 'local-only documents must not be tracked');
+  }
 });
