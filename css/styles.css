@@ -3077,6 +3077,241 @@ select:focus {
   }
 }
 
+/* ===== Book clubs page (book-clubs.html) ===== */
+/* The one memorable element is the photo wall: photos keep their own shape and flow in columns.
+   Everything else stays quiet: plain lists with thin dividers, one numbered list for the real sequence of joining. */
+
+.clubs-hero {
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+}
+
+.clubs-hero__title {
+  max-width: 18ch;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.clubs-hero__statement {
+  max-width: 34ch;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.clubs-hero__proof {
+  max-width: 52ch;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-secondary);
+}
+
+.clubs-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.clubs-section {
+  padding: var(--spacing-lg) 0;
+}
+
+.clubs-section__title {
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+/* Photo wall */
+.club-wall {
+  column-count: 2;
+  column-gap: var(--spacing-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.club-wall__item {
+  break-inside: avoid;
+  margin-bottom: var(--spacing-xs);
+}
+
+.club-wall__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-background-secondary);
+}
+
+/* The five sections */
+.club-sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.club-sections__item {
+  padding: var(--spacing-md) 0;
+  border-top: var(--border-width) solid var(--color-black-tertiary);
+}
+
+.club-sections__name {
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+.club-sections__tag {
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  color: var(--color-gold-primary);
+}
+
+.club-sections__text {
+  max-width: 52ch;
+  color: var(--color-text-secondary);
+}
+
+.club-sections__meta {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.club-sections__meta span {
+  display: block;
+}
+
+/* Why join */
+.club-why {
+  display: grid;
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.club-why__item {
+  padding-top: var(--spacing-sm);
+  border-top: var(--border-width) solid var(--color-black-tertiary);
+}
+
+.club-why__item h3 {
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+.club-why__item p {
+  max-width: 40ch;
+  color: var(--color-text-secondary);
+}
+
+/* How to join: a real sequence, so the steps are numbered */
+.club-steps {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: 0 0 var(--spacing-lg);
+  padding: 0;
+  list-style: none;
+  counter-reset: club-step;
+}
+
+.club-steps__item {
+  position: relative;
+  padding-left: var(--spacing-xl);
+  counter-increment: club-step;
+}
+
+.club-steps__item::before {
+  content: counter(club-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h3);
+  line-height: 1;
+  color: var(--color-gold-primary);
+}
+
+.club-steps__item h3 {
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-primary);
+}
+
+.club-steps__item p {
+  max-width: 40ch;
+  color: var(--color-text-secondary);
+}
+
+.clubs-section--join {
+  padding-bottom: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .clubs-hero {
+    padding: var(--spacing-2xl) 0 var(--spacing-xl);
+  }
+
+  .clubs-section {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .club-wall {
+    column-count: 3;
+    column-gap: var(--spacing-sm);
+  }
+
+  .club-wall__item {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .club-sections__item {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+
+  .club-sections__name {
+    margin-bottom: 0;
+  }
+
+  .club-why,
+  .club-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .club-wall {
+    column-count: 4;
+  }
+}
+
 /* ===== Extras: back-to-top, view transitions, share/genre pills, mobile carousel ===== */
 /* Back to top */
 .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--color-gold-primary); color: var(--color-black-primary); border: none; border-radius: 50%; font-size: 1.4rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: var(--z-index-sticky); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; }

@@ -269,7 +269,7 @@ test('club Instagram link: in every footer, About and Contact, and opens safely'
   for (const page of pages) {
     const anchors = [...page.html.matchAll(/<a [^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes(`href="${CLUB}"`));
     const needed = page.html.includes('class="site-footer"') ? 1 : 0;
-    const expected = ['about.html', 'contact.html'].includes(page.file) ? needed + 1 : needed;
+    const expected = ['about.html', 'contact.html', 'book-clubs.html'].includes(page.file) ? needed + 1 : needed;
     if (anchors.length !== expected) problems.push(`${page.file}: expected ${expected} club links, found ${anchors.length}`);
     const full = [...page.html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]).filter((a) => a.includes(`href="${CLUB}"`));
     anchors.forEach((tag, i) => {
@@ -284,7 +284,7 @@ test('club Instagram link: in every footer, About and Contact, and opens safely'
 
 test('event pages: heading levels never skip a level', () => {
   const problems = [];
-  for (const file of ['events.html', 'book-club-extravaganza.html']) {
+  for (const file of ['events.html', 'book-club-extravaganza.html', 'book-clubs.html']) {
     const html = pages.find((p) => p.file === file).html;
     const main = html.match(/<main[\s\S]*?<\/main>/)[0];
     const levels = [...main.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
@@ -457,4 +457,38 @@ test('.gitignore keeps secrets, local legal notes and original photos out of the
     const leaked = tracked.stdout.split('\n').filter((f) => /EVENT_PHOTO_AUDIT|LEGAL_REVIEW_BRIEF|PHOTO_CONSENT_TEMPLATES|REVIEW_DISCLOSURE_CHECKLIST|^documentation\/private\//.test(f));
     assert.deepEqual(leaked, [], 'local-only documents must not be tracked');
   }
+});
+test('book clubs page: five sections, described photos that open in the viewer, a safe join link, a nav tab', () => {
+  const html = pages.find((p) => p.file === 'book-clubs.html').html;
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'exactly one h1');
+  const names = [...html.matchAll(/class="club-sections__name">([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(names, ['Extravaganza', 'Pasaporte Literario', 'Extravaganza Society', 'Dark Chapter Extravaganza', 'Unhinged Extravaganza']);
+  assert.equal((html.match(/class="club-sections__tag"/g) || []).length, 5, 'every section has a tagline');
+  assert.equal((html.match(/class="club-sections__text"/g) || []).length, 5, 'every section has a description');
+  const photos = [...html.matchAll(/<img[^>]*assets\/images\/book-clubs\/[^>]*>/g)].map((m) => m[0]);
+  assert.ok(photos.length >= 10, 'the photo wall has photos');
+  for (const tag of photos) {
+    assert.match(tag, /\salt="[^"]{15,}"/, `alt text missing or too short: ${tag.slice(0, 90)}`);
+    assert.match(tag, /\swidth="\d+"\s+height="\d+"/, `width and height missing: ${tag.slice(0, 90)}`);
+    assert.match(tag, /loading="lazy"/, 'photos load lazily');
+  }
+  const links = [...html.matchAll(/class="event-gallery__link" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(links.length, photos.length, 'every photo opens in the viewer');
+  links.forEach((href) => assert.ok(fs.existsSync(path.join(ROOT, href)), `viewer image missing: ${href}`));
+  assert.ok(html.includes('id="eventLightbox"') && html.includes('js/event-gallery.js'), 'viewer dialog and script are present');
+  assert.ok(/id="join"/.test(html) && /href="#join"/.test(html), 'the join button points at the join section');
+  assert.ok(/href="https:\/\/www\.instagram\.com\/bookclub\.extravaganza3\/"[^>]*rel="noopener noreferrer"/.test(html), 'join link goes to the club Instagram and opens safely');
+  assert.match(activeSitemap(), /<loc>https:\/\/chikielau\.com\/book-clubs\.html<\/loc>/, 'in the sitemap');
+  assert.ok(html.includes('class="nav-link active" data-i18n="nav.bookclubs"'), 'tab is highlighted');
+  const headered = pages.filter((p) => p.html.includes('<header class="site-header">'));
+  const missing = headered.filter((p) => !/<a href="(?:\.\.\/)?book-clubs\.html" class="nav-link(?: active)?" data-i18n="nav\.bookclubs"/.test(p.html)).map((p) => p.file);
+  assert.deepEqual(missing, [], 'Book clubs tab on every page with a header');
+});
+
+test('book club photos: only converted copies are tracked, with no camera data in the file names or folders', () => {
+  const dir = path.join(ROOT, 'assets/images/book-clubs');
+  const entries = fs.readdirSync(dir);
+  assert.deepEqual(entries, ['web'], 'only the web folder lives in assets/images/book-clubs');
+  const files = fs.readdirSync(path.join(dir, 'web'));
+  assert.ok(files.every((f) => /^club-\d{2}-(480|960)\.webp$/.test(f)), 'web files are converted WebP copies named club-NN-WIDTH.webp');
 });

@@ -61,6 +61,7 @@
 
 All pages are in the root directory, review pages in `reviews/`:
 - `index.html` - Homepage
+- `book-clubs.html` - Book club page (sections list, photo wall, join steps; photos in `assets/images/book-clubs/web/`)
 - `events.html` - Events index (add new events to its list, its JSON-LD and `sitemap.xml`)
 - `blog.html` - Review listing. Redirected to the home page while reviews are offline
 - `reviews/*.html` - Individual reviews. Offline

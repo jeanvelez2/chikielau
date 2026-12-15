@@ -9,7 +9,7 @@ const write = (f, d) => fs.writeFileSync(path.join(ROOT, f), d);
 // 1. Concatenate CSS modules
 const moduleOrder = [
   'base', 'components', 'blog', 'instagram', 'footer',
-  'hero', 'review-list', 'responsive', 'blog-post', 'shop', 'about', 'contact', 'event', 'events-index', 'extras'
+  'hero', 'review-list', 'responsive', 'blog-post', 'shop', 'about', 'contact', 'event', 'events-index', 'book-clubs', 'extras'
 ];
 try {
   const css = moduleOrder.map(m => {
@@ -46,6 +46,7 @@ const activeMap = {
   'blog.html': 'nav.blog',
   'about.html': 'nav.about',
   'events.html': 'nav.events',
+  'book-clubs.html': 'nav.bookclubs',
   'book-club-extravaganza.html': 'nav.events',
   'shop.html': 'nav.shop',
   'shop-full.html': 'nav.shop',

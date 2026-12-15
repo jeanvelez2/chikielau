@@ -23,6 +23,14 @@ assets/images/events/*/*
 *.heif
 SaveClip*
 
+# Camera photos dropped in the repository root or in a book-clubs folder are originals (4000 px, camera data).
+# Only converted copies in assets/images/book-clubs/web/ belong in the repo.
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[pP][nN][gG]
+assets/images/book-clubs/*
+!assets/images/book-clubs/web/
+
 # Personal data exports and signed forms (subscriber exports, releases, scans)
 *.csv
 *.pdf
