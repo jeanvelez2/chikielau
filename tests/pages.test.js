@@ -533,7 +533,7 @@ test('collaborations viewer: nothing loads from Instagram until asked, and the p
   const html = pages.find((p) => p.file === 'about.html').html;
   assert.ok(!/<iframe/i.test(html), 'no iframe in the static page: the player is created only after the button is pressed');
   assert.ok(html.includes('id="collabDialog"') && html.includes('js/collab-embeds.js'), 'dialog and script are present');
-  assert.equal((html.match(/class="collab-card__title" id="collab-title-\d"/g) || []).length, 6, 'each card title has an id the Watch button can point to');
+  assert.equal((html.match(/class="collab-card__title sr-only" id="collab-title-\d"/g) || []).length, 6, 'each card title has an id the Watch button can point to');
   const script = read('js/collab-embeds.js');
   assert.ok(script.includes("^https:\\/\\/www\\.instagram\\.com\\/(p|reel)\\/"), 'only Instagram post and reel links can be embedded');
   assert.ok(/sandbox/.test(script) && /referrerpolicy/.test(script), 'the player is sandboxed');
@@ -542,7 +542,7 @@ test('collaborations viewer: nothing loads from Instagram until asked, and the p
   assert.match(csp, /(^|; )script-src 'self'(;|$)/, 'scripts are still only from this site');
   assert.ok(!/unsafe-eval|script-src[^;]*https?:/.test(csp), 'no outside scripts');
   const privacy = read('privacy.html');
-  assert.ok(privacy.includes('Watch here') && privacy.includes('Ver aquí'), 'the privacy page explains the embed in both languages');
+  assert.ok(privacy.includes('press its picture') && privacy.includes('pulsas su imagen'), 'the privacy page explains the embed in both languages');
 });
 test('cursor trail: decorative, mouse only, respects reduced motion, absent from admin', () => {
   const js = read('js/cursor-trail.js');
@@ -557,4 +557,22 @@ test('cursor trail: decorative, mouse only, respects reduced motion, absent from
     assert.ok(/js\/cursor-trail\.js\?v=\d+/.test(page.html), `${page.file} loads the trail`);
   }
   assert.ok(!/cursor-trail/.test(pages.find((p) => p.file === 'admin.html').html), 'admin has no trail');
+});
+test('collaboration cards show a self-hosted preview image with alt text and no request to Instagram', () => {
+  const html = read('about.html');
+  const section = html.match(/<section class="about-collabs"[\s\S]*?<\/section>/)[0];
+  const imgs = [...section.matchAll(/<img class="collab-card__image"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(imgs.length, 6, 'one preview image per collaboration');
+  for (const tag of imgs) {
+    assert.ok(/ alt="[^"]{10,}"/.test(tag) && /data-i18n-aria="about\.collabs\.alt\d"/.test(tag), 'descriptive, translatable alt text');
+    assert.ok(/width="\d+" height="\d+" loading="lazy"/.test(tag), 'size attributes and lazy loading');
+    for (const file of tag.match(/assets\/images\/collabs\/web\/[\w.-]+\.webp/g)) {
+      assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} exists`);
+    }
+    assert.ok(!/instagram|cdninstagram/.test(tag), 'previews are not hotlinked');
+  }
+  const translations = read('js/translations.js');
+  for (let n = 1; n <= 6; n++) {
+    assert.equal((translations.match(new RegExp(`'about\\.collabs\\.alt${n}'`, 'g')) || []).length, 2, `alt${n} exists in EN and ES`);
+  }
 });

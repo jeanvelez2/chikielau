@@ -253,13 +253,16 @@
   text-decoration: none;
 }
 
-.collab-card__title {
+.collab-card__image {
   display: block;
-  margin-bottom: var(--spacing-xs);
-  font-family: var(--font-primary);
-  font-size: 1.35rem;
-  font-style: italic;
-  color: var(--color-text-primary);
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin-bottom: var(--spacing-sm);
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
 }
 
 .collab-card__action {
@@ -270,11 +273,7 @@
 }
 
 .collab-card:hover .collab-card__title,
-.collab-card:focus-visible .collab-card__title {
-  color: var(--color-gold-light);
-}
-
-.collab-card:hover .collab-card__action,
+.collab-card:focus-visible .collab-card:hover .collab-card__action,
 .collab-card:focus-visible .collab-card__action {
   color: var(--color-gold-light);
   text-decoration-thickness: 2px;
@@ -291,30 +290,59 @@
   color: var(--color-text-muted);
 }
 /* Collaborations viewer: the Instagram post opens in a dialog, so the page layout does not jump */
-.collab-card__watch {
-  margin-top: var(--spacing-xs);
+.collab-card__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  margin: 0 0 var(--spacing-sm);
   padding: 0;
   border: 0;
   background: none;
-  font: inherit;
-  color: var(--color-gold-primary);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
   cursor: pointer;
 }
 
-.collab-card__watch:hover,
-.collab-card__watch:focus-visible {
-  color: var(--color-gold-light);
-  text-decoration-thickness: 2px;
+.collab-card__open .collab-card__image {
+  margin-bottom: 0;
 }
 
-.collab-card__watch:focus-visible {
+/* Play badge so the picture reads as something to press */
+.collab-card__open::before,
+.collab-card__open::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.collab-card__open::before {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -1.75rem 0 0 -1.75rem;
+  border-radius: 50%;
+  background: rgba(var(--color-gold-rgb), 0.9);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-speed) var(--transition-easing);
+}
+
+.collab-card__open::after {
+  width: 1.1rem;
+  height: 1.3rem;
+  margin: -0.65rem 0 0 -0.4rem;
+  background: var(--color-black-primary);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.collab-card__open:hover::before,
+.collab-card__open:focus-visible::before {
+  transform: scale(1.1);
+}
+
+.collab-card__open:focus-visible {
   outline: var(--border-width-thick) solid var(--color-gold-primary);
   outline-offset: var(--spacing-xs);
 }
-
 .collabs-privacy {
   max-width: 65ch;
   margin: calc(var(--spacing-xs) * -1) 0 var(--spacing-md);
@@ -447,6 +475,10 @@
 .social-icons-large .social-link:hover,
 .social-icons-large .social-link:focus {
   border-color: var(--color-gold-primary);
+}
+
+.about-collabs .social-icons-large {
+  margin-bottom: var(--spacing-md);
 }
 
 .social-icons-large .social-link img {

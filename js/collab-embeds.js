@@ -1,7 +1,7 @@
 /**
  * Collaborations viewer
- * "Watch here" opens an Instagram post in a dialog on the page. Nothing is requested from Instagram
- * until the visitor presses the button. Without JavaScript every card is still a plain link to the post.
+ * Pressing a collaboration picture opens its Instagram post in a dialog on the page. Nothing is requested from Instagram
+ * until the visitor presses the picture. Without JavaScript every card is still a plain link to the post.
  * Only https://www.instagram.com/p/<id>/ and /reel/<id>/ links can be embedded.
  */
 (function () {
@@ -50,15 +50,22 @@
       const src = embedUrl(card.getAttribute('href') || '');
       if (!src) return;
 
+      const image = card.querySelector('.collab-card__image');
+      if (!image) return;
+
+      // The picture becomes the button. Without JavaScript it stays inside the link to the post.
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'collab-card__watch';
-      button.setAttribute('data-i18n', 'about.collabs.watch');
-      button.textContent = translate('about.collabs.watch', 'Watch here');
-      const heading = card.querySelector('.collab-card__title');
-      if (heading && heading.id) button.setAttribute('aria-describedby', heading.id);
+      button.className = 'collab-card__open';
+      button.setAttribute('aria-haspopup', 'dialog');
+      const hint = document.createElement('span');
+      hint.className = 'sr-only';
+      hint.setAttribute('data-i18n', 'about.collabs.watch');
+      hint.textContent = translate('about.collabs.watch', 'Watch here');
+      button.appendChild(image);
+      button.appendChild(hint);
       button.addEventListener('click', () => open(card, button, src));
-      item.appendChild(button);
+      item.insertBefore(button, card);
     });
 
     dialog.querySelectorAll('[data-collab-close]').forEach((control) => {

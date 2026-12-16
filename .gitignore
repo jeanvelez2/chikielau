@@ -32,6 +32,8 @@ assets/images/book-clubs/*
 !assets/images/book-clubs/web/
 assets/images/home/*
 !assets/images/home/web/
+assets/images/collabs/*
+!assets/images/collabs/web/
 
 # Personal data exports and signed forms (subscriber exports, releases, scans)
 *.csv

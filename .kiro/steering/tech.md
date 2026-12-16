@@ -21,7 +21,7 @@
 - Serverless functions in `/api` directory
 - Instagram API function: 128MB memory, 10s max duration. Newsletter send, cron and CSV import: 60s
 - CORS headers: `Access-Control-Allow-Origin: https://chikielau.com` on `/api/*`
-- Global CSP: `script-src 'self'` (no inline scripts anywhere, including API-rendered pages). The only outside source allowed is `frame-src https://www.instagram.com`, for the About page collaboration viewer (`js/collab-embeds.js`), which loads a post only after the visitor presses "Watch here"
+- Global CSP: `script-src 'self'` (no inline scripts anywhere, including API-rendered pages). The only outside source allowed is `frame-src https://www.instagram.com`, for the About page collaboration viewer (`js/collab-embeds.js`), which loads a post only after the visitor presses a collaboration picture
 - Cron jobs: `0 0 1 * *` runs `/api/cron-refresh`. Keep every schedule at once a day or less: on the free Hobby plan a more frequent cron fails the deployment (a test checks this). `/api/cron-newsletter` has **no cron while the newsletter is closed**. To launch the newsletter, add it back with a schedule your plan allows (`0 */6 * * *` needs Vercel Pro, `0 8 * * *` works on Hobby) The GitHub workflow refreshes the token on the 3rd so it never collides with the Vercel cron (Instagram only refreshes tokens older than 24 hours)
 
 ## Environment Variables
