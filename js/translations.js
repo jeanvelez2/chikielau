@@ -18,6 +18,12 @@ const translations = {
     'hero.tagline': 'Bookish moments and book club events from Puerto Rico',
     'hero.intro': 'Welcome to my corner of the literary universe. Come meet readers and Puerto Rican authors at our book club events, and follow along on Instagram for daily bookish content.',
     'hero.btn.events': 'See the events',
+    'hero.btn.club': 'Join the book club',
+    'home.meet.text': 'I am a reader in Puerto Rico who shares honest opinions about the books I love, from fantasy and romance to historical and literary fiction. I also run the Book Club Extravaganza, a monthly club where readers meet, in person and online.',
+    'home.meet.about': 'Read my story',
+    'home.meet.club': 'Join the book club',
+    'home.alt.hero': 'Chikielau in a black hat and a star-and-moon top, reaching for a book on a bookshelf.',
+    'home.alt.meet': 'Chikielau smiling in a bookstore, holding two books.',
     
     // Featured Posts Section
     
@@ -62,6 +68,7 @@ const translations = {
     'about.hero.title': 'Hello, I\'m Chikielau',
     'about.hero.intro': 'Welcome to my celestial corner of the internet where darkness meets golden light. I\'m a passionate book lover, reader, and your guide through the magical world of literature.',
     'about.hero.tagline': 'Let\'s explore the universe one page at a time',
+    'about.alt.hero': 'Chikielau smiling in a sun-face patterned top, standing in front of a pastel mural.',
     'about.story.title': 'My Story',
     'about.story.p1': 'My love affair with books began in childhood, curled up in my mother\'s library surrounded by the scent of old paper and the whisper of turning pages. That magical space, with its towering shelves and golden afternoon light, became my sanctuary, a place where I could travel to distant worlds, meet unforgettable characters, and discover truths about myself.',
     'about.story.p2': 'Years later, I created Chikielau as a way to share that same magic with fellow book lovers. The name itself is a reflection of my journey, a blend of whimsy and wonder, much like the stories I cherish most. Here, I combine my passion for literature with my love of celestial aesthetics, creating a space that feels both timeless and enchanting.',
@@ -236,7 +243,7 @@ const translations = {
     'clubs.s2.tag': 'Pack a book, skip the flight.',
     'clubs.s2.text': 'A reading trip around the world. Each book takes us somewhere new, across genres and in both English and Spanish, so your passport gets a stamp for every story.',
     'clubs.s3.tag': 'English only, all the way.',
-    'clubs.s3.text': 'A section for readers who want to read, talk and laugh in English. Pull up a chair and bring your boldest opinions and your favorite quotes.',
+    'clubs.s3.text': 'A section for readers who want to read, talk and laugh in English. We read authors from the US, Canada and the UK. Pull up a chair and bring your boldest opinions and your favorite quotes.',
     'clubs.s4.tag': 'Lights down, pages turning.',
     'clubs.s4.text': 'Dark literature for readers who like their stories shadowy, unsettling and hard to put down. We dig into the twists, the villains and the endings that stay with you.',
     'clubs.s5.tag': 'Not for the faint of heart.',
@@ -329,6 +336,12 @@ const translations = {
     'hero.tagline': 'Momentos de lectura y eventos de clubes de lectura desde Puerto Rico',
     'hero.intro': 'Bienvenido a mi rincón del universo literario. Ven a conocer a lectores y autores puertorriqueños en nuestros eventos de clubes de lectura, y sigue mi día a día de libros en Instagram.',
     'hero.btn.events': 'Ver los eventos',
+    'hero.btn.club': 'Únete al club de lectura',
+    'home.meet.text': 'Soy una lectora en Puerto Rico que comparte opiniones honestas sobre los libros que ama, desde la fantasía y el romance hasta la ficción histórica y literaria. También dirijo el Book Club Extravaganza, un club mensual donde los lectores se reúnen, en persona y en línea.',
+    'home.meet.about': 'Lee mi historia',
+    'home.meet.club': 'Únete al club de lectura',
+    'home.alt.hero': 'Chikielau con sombrero negro y una blusa de estrellas y lunas, alcanzando un libro en un estante.',
+    'home.alt.meet': 'Chikielau sonríe en una librería con dos libros en las manos.',
     
     // Featured Posts Section
     
@@ -373,6 +386,7 @@ const translations = {
     'about.hero.title': 'Hola, soy Chikielau',
     'about.hero.intro': 'Bienvenido a mi rincón celestial de internet donde la oscuridad se encuentra con la luz dorada. Soy una apasionada amante de los libros, lectora y tu guía a través del mundo mágico de la literatura.',
     'about.hero.tagline': 'Exploremos el universo una página a la vez',
+    'about.alt.hero': 'Chikielau sonríe con una blusa estampada de soles, frente a un mural de colores pastel.',
     'about.story.title': 'Mi Historia',
     'about.story.p1': 'Mi historia de amor con los libros comenzó en la infancia, acurrucada en la biblioteca de mi madre rodeada del aroma del papel viejo y el susurro de las páginas al pasar. Ese espacio mágico, con sus estantes imponentes y la luz dorada de la tarde, se convirtió en mi santuario, un lugar donde podía viajar a mundos distantes, conocer personajes inolvidables y descubrir verdades sobre mí misma.',
     'about.story.p2': 'Años después, creé Chikielau como una forma de compartir esa misma magia con otros amantes de los libros. El nombre en sí es un reflejo de mi viaje, una mezcla de fantasía y asombro, muy parecido a las historias que más aprecio. Aquí combino mi pasión por la literatura con mi amor por la estética celestial, creando un espacio que se siente atemporal y encantador.',
@@ -547,7 +561,7 @@ const translations = {
     'clubs.s2.tag': 'Empaca un libro, olvida el vuelo.',
     'clubs.s2.text': 'Un viaje de lectura por el mundo. Cada libro nos lleva a un lugar nuevo, de distintos géneros y en inglés y en español, para que tu pasaporte reciba un sello por cada historia.',
     'clubs.s3.tag': 'Todo en inglés.',
-    'clubs.s3.text': 'Una sección para quienes quieren leer, conversar y reírse en inglés. Acerca una silla y trae tus opiniones más atrevidas y tus citas favoritas.',
+    'clubs.s3.text': 'Una sección para quienes quieren leer, conversar y reírse en inglés. Leemos autores de Estados Unidos, Canadá y el Reino Unido. Acerca una silla y trae tus opiniones más atrevidas y tus citas favoritas.',
     'clubs.s4.tag': 'Luces bajas, páginas que pasan.',
     'clubs.s4.text': 'Literatura oscura para quienes disfrutan las historias sombrías, inquietantes y difíciles de soltar. Exploramos los giros, los villanos y los finales que se quedan contigo.',
     'clubs.s5.tag': 'No apto para corazones débiles.',

@@ -30,6 +30,8 @@ SaveClip*
 /*.[pP][nN][gG]
 assets/images/book-clubs/*
 !assets/images/book-clubs/web/
+assets/images/home/*
+!assets/images/home/web/
 
 # Personal data exports and signed forms (subscriber exports, releases, scans)
 *.csv

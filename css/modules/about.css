@@ -17,11 +17,13 @@
 }
 
 .about-hero-image img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 50%;
-  border: 2px solid var(--color-gold-primary);
-  box-shadow: var(--shadow-md);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
 }
 
 .about-hero-text h1 {

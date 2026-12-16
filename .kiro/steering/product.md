@@ -23,7 +23,7 @@ Chikielau is a bilingual (EN/ES) dark-themed website about books and book club e
 
 ## Pages
 
-- `index.html` — Homepage: hero with one events button, event highlight, Instagram feed, connect strip. No hand-maintained review lists
+- `index.html` — Homepage: hero with her portrait and a "Join the book club" button, a meet-the-owner section with the purpose points, event highlight, Instagram feed, connect strip. No hand-maintained review lists
 - `book-clubs.html` - The monthly Book Club Extravaganza: five sections, a photo wall that opens in the photo viewer, and how to join (via the club Instagram). Linked from the header "Book clubs" tab. Photos live in `assets/images/book-clubs/web/`
 - `events.html` - Events index, newest first. Linked from the header "Events" tab
 - `blog.html` - Review listing with genre filter and search. Redirected to the home page while reviews are offline

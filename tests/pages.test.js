@@ -310,7 +310,16 @@ test('home page: simple and self-updating, with one clear next step', () => {
   const html = pages.find((p) => p.file === 'index.html').html;
   const main = html.match(/<main[\s\S]*?<\/main>/)[0];
   assert.ok(!/latest-reviews|featured-review|review-row/.test(main), 'no hand-maintained review lists on the home page');
-  assert.ok(/<a href="events\.html" class="btn-gold"/.test(main), 'hero has the events button');
+  assert.ok(/<a href="book-clubs\.html" class="btn-gold"/.test(main), 'hero has the join-the-book-club button');
+  assert.ok(/<a href="events\.html" class="text-link"[^>]*data-i18n="hero\.btn\.events"/.test(main), 'hero still links to the events');
+  const portraits = [...main.matchAll(/<img[^>]*assets\/images\/home\/web\/[^>]*>/g)].map((m) => m[0]);
+  assert.equal(portraits.length, 2, 'two portraits: hero and meet section');
+  for (const tag of portraits) {
+    assert.match(tag, /\salt="[^"]{15,}"/, 'portrait has a description');
+    assert.match(tag, /\swidth="\d+"\s+height="\d+"/, 'portrait has width and height');
+    for (const file of [...tag.matchAll(/assets\/images\/home\/web\/[^\s,"]+/g)].map((m) => m[0])) assert.ok(fs.existsSync(path.join(ROOT, file)), `portrait file missing: ${file}`);
+  }
+  assert.ok(/<section class="home-meet"/.test(main) && (main.match(/class="home-meet__point"/g) || []).length === 3, 'meet section with the three purpose points');
   assert.ok(main.includes('id="instagram-feed"'), 'Instagram feed container is present');
   assert.ok(/href="events\.html" data-i18n="event\.teaser\.all"/.test(main), 'event highlight links to the full events list');
   assert.ok(/href="contact\.html"/.test(main) && /href="about\.html"/.test(main), 'connect strip links to Contact and About');
@@ -465,6 +474,8 @@ test('book clubs page: five sections, described photos that open in the viewer, 
   assert.deepEqual(names, ['Extravaganza', 'Pasaporte Literario', 'Extravaganza Society', 'Dark Chapter Extravaganza', 'Unhinged Extravaganza']);
   assert.equal((html.match(/class="club-sections__tag"/g) || []).length, 5, 'every section has a tagline');
   assert.equal((html.match(/class="club-sections__text"/g) || []).length, 5, 'every section has a description');
+  assert.ok(/Extravaganza Society[\s\S]*?authors from the US, Canada and the UK/.test(html), 'Extravaganza Society says which countries its authors come from');
+  assert.ok(/Estados Unidos, Canadá y el Reino Unido/.test(read('js/translations.js')), 'the Spanish text says it too');
   const photos = [...html.matchAll(/<img[^>]*assets\/images\/book-clubs\/[^>]*>/g)].map((m) => m[0]);
   assert.ok(photos.length >= 10, 'the photo wall has photos');
   for (const tag of photos) {
@@ -491,4 +502,15 @@ test('book club photos: only converted copies are tracked, with no camera data i
   assert.deepEqual(entries, ['web'], 'only the web folder lives in assets/images/book-clubs');
   const files = fs.readdirSync(path.join(dir, 'web'));
   assert.ok(files.every((f) => /^club-\d{2}-(480|960)\.webp$/.test(f)), 'web files are converted WebP copies named club-NN-WIDTH.webp');
+});
+test('About page: the portrait is a rounded rectangle (not an oval) and has a translated description', () => {
+  const html = pages.find((p) => p.file === 'about.html').html;
+  const tag = html.match(/<img[^>]*assets\/images\/home\/web\/owner-about[^>]*>/);
+  assert.ok(tag, 'About uses the new portrait');
+  assert.match(tag[0], /\salt="[^"]{15,}"/);
+  assert.match(tag[0], /data-i18n-aria="about\.alt\.hero"/);
+  for (const file of [...tag[0].matchAll(/assets\/images\/home\/web\/[^\s,"]+/g)].map((m) => m[0])) assert.ok(fs.existsSync(path.join(ROOT, file)), `portrait file missing: ${file}`);
+  const css = read('css/modules/about.css');
+  const rule = css.match(/\.about-hero-image img \{[^}]*\}/)[0];
+  assert.ok(!/border-radius:\s*50%/.test(rule), 'no circular crop on the About portrait');
 });
