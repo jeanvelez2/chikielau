@@ -514,3 +514,47 @@ test('About page: the portrait is a rounded rectangle (not an oval) and has a tr
   const rule = css.match(/\.about-hero-image img \{[^}]*\}/)[0];
   assert.ok(!/border-radius:\s*50%/.test(rule), 'no circular crop on the About portrait');
 });
+test('About page: Collaborations replace Favorite Genres, with six safe links to Instagram posts', () => {
+  const html = pages.find((p) => p.file === 'about.html').html;
+  assert.ok(!/favorite-genres|genre-card|about\.genre/.test(html), 'no Favorite Genres leftovers in About');
+  assert.ok(!/favorite-genres|genre-card|genres-grid/.test(read('css/modules/about.css') + read('css/modules/base.css')), 'no Favorite Genres CSS left');
+  assert.ok(!/'about\.genres?\./.test(read('js/translations.js')), 'no Favorite Genres translations left');
+  const links = [...html.matchAll(/<a class="collab-card"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(links.length, 6, 'six collaboration links');
+  const hrefs = links.map((tag) => tag.match(/href="([^"]+)"/)[1]);
+  assert.deepEqual(hrefs, [
+    'https://www.instagram.com/p/DV6bJFKDsJk/', 'https://www.instagram.com/p/DVMGYR5Dglr/', 'https://www.instagram.com/p/DWjVGywDg3r/',
+    'https://www.instagram.com/p/DbgmFYRoR00/', 'https://www.instagram.com/p/DdMIJ8WIqPn/', 'https://www.instagram.com/p/DgXaYlHoaHR/',
+  ]);
+  links.forEach((tag) => assert.ok(/target="_blank"/.test(tag) && /rel="noopener noreferrer"/.test(tag), 'opens safely'));
+  assert.ok(/href="terms\.html"/.test(html.match(/<section class="about-collabs"[\s\S]*?<\/section>/)[0]), 'the section points to the Terms for the disclosure policy');
+});
+test('collaborations viewer: nothing loads from Instagram until asked, and the policy allows only Instagram frames', () => {
+  const html = pages.find((p) => p.file === 'about.html').html;
+  assert.ok(!/<iframe/i.test(html), 'no iframe in the static page: the player is created only after the button is pressed');
+  assert.ok(html.includes('id="collabDialog"') && html.includes('js/collab-embeds.js'), 'dialog and script are present');
+  assert.equal((html.match(/class="collab-card__title" id="collab-title-\d"/g) || []).length, 6, 'each card title has an id the Watch button can point to');
+  const script = read('js/collab-embeds.js');
+  assert.ok(script.includes("^https:\\/\\/www\\.instagram\\.com\\/(p|reel)\\/"), 'only Instagram post and reel links can be embedded');
+  assert.ok(/sandbox/.test(script) && /referrerpolicy/.test(script), 'the player is sandboxed');
+  const csp = JSON.parse(read('vercel.json')).headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value;
+  assert.match(csp, /(^|; )frame-src https:\/\/www\.instagram\.com(;|$)/, 'frame-src allows Instagram and nothing else');
+  assert.match(csp, /(^|; )script-src 'self'(;|$)/, 'scripts are still only from this site');
+  assert.ok(!/unsafe-eval|script-src[^;]*https?:/.test(csp), 'no outside scripts');
+  const privacy = read('privacy.html');
+  assert.ok(privacy.includes('Watch here') && privacy.includes('Ver aquí'), 'the privacy page explains the embed in both languages');
+});
+test('cursor trail: decorative, mouse only, respects reduced motion, absent from admin', () => {
+  const js = read('js/cursor-trail.js');
+  assert.ok(/pointerType !== 'mouse'/.test(js), 'touch and pen input never spawn stars');
+  assert.ok(/prefers-reduced-motion: reduce/.test(js) && /MAX_STARS/.test(js), 'reduced motion is honored and star count is capped');
+  assert.ok(!/localStorage|fetch\(|cookie/.test(js), 'the trail stores and sends nothing');
+  const css = read('css/modules/cursor-trail.css');
+  assert.ok(/pointer-events:\s*none/.test(css) && /prefers-reduced-motion: reduce/.test(css), 'layer ignores clicks and hides for reduced motion');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/images/trail-star.svg')), 'trail star image exists');
+  assert.ok(!/--cursor-star/.test(read('css/variables.css') + read('css/modules/base.css')), 'old star cursor tokens are gone');
+  for (const page of pages.filter((p) => p.file !== 'admin.html')) {
+    assert.ok(/js\/cursor-trail\.js\?v=\d+/.test(page.html), `${page.file} loads the trail`);
+  }
+  assert.ok(!/cursor-trail/.test(pages.find((p) => p.file === 'admin.html').html), 'admin has no trail');
+});

@@ -76,8 +76,6 @@ main {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--border-radius-md);
-  background: var(--color-background-secondary);
 }
 
 /* Meet the owner and the purpose of the site */

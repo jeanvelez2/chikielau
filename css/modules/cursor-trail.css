@@ -1,0 +1,39 @@
+/* Shooting-star trail behind the mouse pointer (js/cursor-trail.js). Decorative only. */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-index-tooltip);
+}
+
+.cursor-trail__star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--trail-size, 0.75rem);
+  height: var(--trail-size, 0.75rem);
+  margin: calc(var(--trail-size, 0.75rem) / -2) 0 0 calc(var(--trail-size, 0.75rem) / -2);
+  background-color: var(--color-gold-primary);
+  -webkit-mask: url('/assets/images/trail-star.svg') center / contain no-repeat;
+  mask: url('/assets/images/trail-star.svg') center / contain no-repeat;
+  opacity: 0;
+  animation: cursor-trail-shoot var(--transition-speed-slow) var(--transition-easing-smooth) forwards;
+}
+
+@keyframes cursor-trail-shoot {
+  0% {
+    opacity: 0.9;
+    transform: translate(var(--trail-x), var(--trail-y)) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--trail-x) + var(--trail-dx)), calc(var(--trail-y) + var(--trail-dy))) scale(0.2) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail {
+    display: none;
+  }
+}

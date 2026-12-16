@@ -306,3 +306,22 @@ textarea.error {
   top: 0;
 }
 
+
+/* Antique gold picture frame for the lead portrait on the home and About pages.
+   The carved frame is a 9-slice SVG (80px corners) drawn in the brand gold. */
+img.picture-frame {
+  box-sizing: border-box;
+  border: 2.25rem solid var(--color-gold-primary);
+  border-image: url('/assets/images/picture-frame.svg') 80 / 2.25rem round;
+  border-radius: 0;
+  background: var(--color-black-secondary);
+  background-clip: padding-box;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 768px) {
+  img.picture-frame {
+    border-width: 3.25rem;
+    border-image-width: 3.25rem;
+  }
+}

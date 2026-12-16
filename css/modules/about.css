@@ -1,5 +1,5 @@
 /* ===== About Page Styles ===== */
-/* Left-aligned, text-led layout. Gold is kept for the portrait ring and a few key words. */
+/* Left-aligned, text-led layout. Gold is kept for the portrait frame and a few key words. */
 
 .about-hero {
   padding: var(--spacing-xl) 0;
@@ -22,8 +22,6 @@
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--border-radius-md);
-  background: var(--color-background-secondary);
 }
 
 .about-hero-text h1 {
@@ -53,7 +51,7 @@
 .about-purpose .section-title,
 .about-events .section-title,
 .reading-stats .section-title,
-.favorite-genres .section-title,
+.about-collabs .section-title,
 .personal-touches .section-title {
   text-align: left;
 }
@@ -62,7 +60,7 @@
 .about-purpose,
 .about-events,
 .reading-stats,
-.favorite-genres,
+.about-collabs,
 .personal-touches {
   padding: var(--spacing-xl) 0;
 }
@@ -215,7 +213,7 @@
 }
 
 /* Genres and favorite things: plain entries separated by hairlines, no boxes */
-.genres-grid,
+.collabs-grid,
 .touches-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -223,13 +221,12 @@
   margin-top: var(--spacing-lg);
 }
 
-.genre-card,
+.collab-item,
 .touch-item {
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-black-tertiary);
 }
 
-.genre-card h3,
 .touch-item h3 {
   font-family: var(--font-primary);
   font-size: 1.35rem;
@@ -238,13 +235,162 @@
   margin-bottom: var(--spacing-xs);
 }
 
-.genre-card p,
 .touch-item p {
   max-width: 55ch;
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
+/* Collaborations: each entry is one link to an Instagram post */
+.collabs-grid {
+  list-style: none;
+  margin-bottom: var(--spacing-lg);
+  padding-left: 0;
+}
+
+.collab-card {
+  display: block;
+  text-decoration: none;
+}
+
+.collab-card__title {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-text-primary);
+}
+
+.collab-card__action {
+  color: var(--color-gold-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.collab-card:hover .collab-card__title,
+.collab-card:focus-visible .collab-card__title {
+  color: var(--color-gold-light);
+}
+
+.collab-card:hover .collab-card__action,
+.collab-card:focus-visible .collab-card__action {
+  color: var(--color-gold-light);
+  text-decoration-thickness: 2px;
+}
+
+.collab-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-gold-primary);
+  outline-offset: var(--spacing-xs);
+}
+
+.collabs-note {
+  max-width: 65ch;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+/* Collaborations viewer: the Instagram post opens in a dialog, so the page layout does not jump */
+.collab-card__watch {
+  margin-top: var(--spacing-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-gold-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.collab-card__watch:hover,
+.collab-card__watch:focus-visible {
+  color: var(--color-gold-light);
+  text-decoration-thickness: 2px;
+}
+
+.collab-card__watch:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-gold-primary);
+  outline-offset: var(--spacing-xs);
+}
+
+.collabs-privacy {
+  max-width: 65ch;
+  margin: calc(var(--spacing-xs) * -1) 0 var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.collab-dialog-open {
+  overflow: hidden;
+}
+
+.collab-dialog {
+  width: min(36rem, 94vw);
+  max-height: 94vh;
+  padding: var(--spacing-md);
+  border: var(--border-width) solid var(--color-black-tertiary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-black-secondary);
+  color: var(--color-text-primary);
+}
+
+.collab-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-black-primary) 85%, transparent);
+}
+
+.collab-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.collab-dialog__title {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h4);
+  font-style: italic;
+}
+
+.collab-dialog__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: var(--border-width) solid var(--color-black-tertiary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.collab-dialog__close:hover,
+.collab-dialog__close:focus-visible {
+  border-color: var(--color-gold-primary);
+}
+
+.collab-dialog__note {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.collab-dialog__iframe {
+  display: block;
+  width: 100%;
+  height: min(68vh, 44rem);
+  border: 0;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-background-secondary);
+}
+
+.collab-dialog__link {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+}
 .about-cta {
   padding: var(--spacing-xl) 0 var(--spacing-2xl);
 }

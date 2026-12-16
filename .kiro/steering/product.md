@@ -30,7 +30,7 @@ Chikielau is a bilingual (EN/ES) dark-themed website about books and book club e
 - `reviews/*.html` — One page per book review. Offline (redirected)
 - `privacy.html`, `terms.html`, `accessibility.html` — Legal pages, each with EN and ES blocks. Linked from the footer on every page
 - `shop.html` / `shop-full.html` - Hidden and `noindex` until there are real products. Not in the nav or sitemap
-- `about.html` — Bio, reading stats, favorite genres
+- `about.html` — Bio, reading stats, collaborations (six Instagram posts)
 - `contact.html` — Contact form
 - `newsletter.html` — Newsletter page
 - `book-club-extravaganza.html` — Event page for the Book Club Extravaganza: April 19, 2026 at Studio 1756 in Santurce, then June and July 2026 follow-up events. Teaser on the homepage. Photos live in `assets/images/events/book-club-extravaganza/web/`

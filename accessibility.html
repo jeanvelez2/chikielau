@@ -27,8 +27,8 @@
   }
   </script>
   <script src="js/theme-init.js?v=1"></script>
-  <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/styles.min.css?v=51">
+  <link rel="stylesheet" href="css/variables.css?v=15">
+  <link rel="stylesheet" href="css/styles.min.css?v=60">
   <link rel="stylesheet" href="css/fonts.css?v=13">
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +79,7 @@
         <li>Form fields have labels, and error messages are announced to screen readers.</li>
         <li>Light and dark themes, checked with an automated color-contrast test.</li>
         <li>English and Spanish, and the page language changes when you switch.</li>
-        <li>Little motion: only short fades and hover effects.</li>
+        <li>Little motion: short fades, hover effects and a small trail of stars behind the mouse pointer. The trail is hidden if your device asks for reduced motion, and it does not appear on touch screens.</li>
         <li>The photo viewer is a native browser dialog, and Esc closes it.</li>
       </ul>
       <h2>Known limits</h2>
@@ -106,13 +106,14 @@
         <li>Los campos de los formularios tienen etiquetas, y los mensajes de error se anuncian a los lectores de pantalla.</li>
         <li>Temas claro y oscuro, revisados con una prueba automática de contraste de color.</li>
         <li>Inglés y español, y el idioma de la página cambia cuando lo cambias.</li>
-        <li>Poco movimiento: solo desvanecimientos cortos y efectos al pasar el cursor.</li>
+        <li>Poco movimiento: desvanecimientos cortos, efectos al pasar el cursor y un pequeño rastro de estrellas detrás del puntero del ratón. El rastro se oculta si tu dispositivo pide menos movimiento y no aparece en pantallas táctiles.</li>
         <li>El visor de fotos es un cuadro de diálogo nativo del navegador, y Esc lo cierra.</li>
       </ul>
       <h2>Limitaciones conocidas</h2>
       <ul>
         <li>Los collages de los eventos de junio y julio tienen texto dentro de la imagen ("Evento Junio", "Evento Julio"), solo en español. La descripción en texto de cada imagen lo repite.</li>
         <li>Las publicaciones de Instagram de la página de inicio vienen de Instagram. Sus imágenes y textos están fuera de mi control y pueden no tener descripciones.</li>
+        <li>Las publicaciones de colaboración que puedes ver en la página Acerca de usan el reproductor de Instagram, así que sus controles y subtítulos están fuera de mi control. Cada una también tiene un enlace para abrirla en Instagram.</li>
         <li>No he probado el sitio con una variedad de lectores de pantalla y otras tecnologías de apoyo.</li>
       </ul>
       <h2>Reportar una barrera</h2>
@@ -169,7 +170,8 @@
   </footer>
 
   <noscript><p class="noscript-note">This site works best with JavaScript enabled.</p></noscript>
-  <script src="js/translations.js?v=40" defer></script>
-  <script src="js/script.js?v=8" defer></script>
+  <script src="js/translations.js?v=43" defer></script>
+  <script src="js/script.js?v=9" defer></script>
+  <script src="js/cursor-trail.js?v=1" defer></script>
 </body>
 </html>

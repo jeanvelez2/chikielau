@@ -75,7 +75,7 @@ body .instagram-gallery,
 body .shop-section,
 body .about-story,
 body .reading-stats,
-body .favorite-genres,
+body .about-collabs,
 body .personal-touches,
 body .contact-form-section,
 body .contact-faq {
@@ -617,6 +617,24 @@ textarea.error {
 }
 
 
+/* Antique gold picture frame for the lead portrait on the home and About pages.
+   The carved frame is a 9-slice SVG (80px corners) drawn in the brand gold. */
+img.picture-frame {
+  box-sizing: border-box;
+  border: 2.25rem solid var(--color-gold-primary);
+  border-image: url('/assets/images/picture-frame.svg') 80 / 2.25rem round;
+  border-radius: 0;
+  background: var(--color-black-secondary);
+  background-clip: padding-box;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 768px) {
+  img.picture-frame {
+    border-width: 3.25rem;
+    border-image-width: 3.25rem;
+  }
+}
 /* ===== Featured Blog Posts Section ===== */
 /* Artistic/asymmetric grid layout with dark backgrounds and gold accents */
 .featured-posts {
@@ -1202,8 +1220,6 @@ main {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--border-radius-md);
-  background: var(--color-background-secondary);
 }
 
 /* Meet the owner and the purpose of the site */
@@ -2005,7 +2021,7 @@ main {
 }
 
 /* ===== About Page Styles ===== */
-/* Left-aligned, text-led layout. Gold is kept for the portrait ring and a few key words. */
+/* Left-aligned, text-led layout. Gold is kept for the portrait frame and a few key words. */
 
 .about-hero {
   padding: var(--spacing-xl) 0;
@@ -2028,8 +2044,6 @@ main {
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--border-radius-md);
-  background: var(--color-background-secondary);
 }
 
 .about-hero-text h1 {
@@ -2059,7 +2073,7 @@ main {
 .about-purpose .section-title,
 .about-events .section-title,
 .reading-stats .section-title,
-.favorite-genres .section-title,
+.about-collabs .section-title,
 .personal-touches .section-title {
   text-align: left;
 }
@@ -2068,7 +2082,7 @@ main {
 .about-purpose,
 .about-events,
 .reading-stats,
-.favorite-genres,
+.about-collabs,
 .personal-touches {
   padding: var(--spacing-xl) 0;
 }
@@ -2221,7 +2235,7 @@ main {
 }
 
 /* Genres and favorite things: plain entries separated by hairlines, no boxes */
-.genres-grid,
+.collabs-grid,
 .touches-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -2229,13 +2243,12 @@ main {
   margin-top: var(--spacing-lg);
 }
 
-.genre-card,
+.collab-item,
 .touch-item {
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-black-tertiary);
 }
 
-.genre-card h3,
 .touch-item h3 {
   font-family: var(--font-primary);
   font-size: 1.35rem;
@@ -2244,13 +2257,162 @@ main {
   margin-bottom: var(--spacing-xs);
 }
 
-.genre-card p,
 .touch-item p {
   max-width: 55ch;
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
+/* Collaborations: each entry is one link to an Instagram post */
+.collabs-grid {
+  list-style: none;
+  margin-bottom: var(--spacing-lg);
+  padding-left: 0;
+}
+
+.collab-card {
+  display: block;
+  text-decoration: none;
+}
+
+.collab-card__title {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-text-primary);
+}
+
+.collab-card__action {
+  color: var(--color-gold-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.collab-card:hover .collab-card__title,
+.collab-card:focus-visible .collab-card__title {
+  color: var(--color-gold-light);
+}
+
+.collab-card:hover .collab-card__action,
+.collab-card:focus-visible .collab-card__action {
+  color: var(--color-gold-light);
+  text-decoration-thickness: 2px;
+}
+
+.collab-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-gold-primary);
+  outline-offset: var(--spacing-xs);
+}
+
+.collabs-note {
+  max-width: 65ch;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+/* Collaborations viewer: the Instagram post opens in a dialog, so the page layout does not jump */
+.collab-card__watch {
+  margin-top: var(--spacing-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-gold-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.collab-card__watch:hover,
+.collab-card__watch:focus-visible {
+  color: var(--color-gold-light);
+  text-decoration-thickness: 2px;
+}
+
+.collab-card__watch:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-gold-primary);
+  outline-offset: var(--spacing-xs);
+}
+
+.collabs-privacy {
+  max-width: 65ch;
+  margin: calc(var(--spacing-xs) * -1) 0 var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.collab-dialog-open {
+  overflow: hidden;
+}
+
+.collab-dialog {
+  width: min(36rem, 94vw);
+  max-height: 94vh;
+  padding: var(--spacing-md);
+  border: var(--border-width) solid var(--color-black-tertiary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-black-secondary);
+  color: var(--color-text-primary);
+}
+
+.collab-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-black-primary) 85%, transparent);
+}
+
+.collab-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.collab-dialog__title {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-h4);
+  font-style: italic;
+}
+
+.collab-dialog__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: var(--border-width) solid var(--color-black-tertiary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.collab-dialog__close:hover,
+.collab-dialog__close:focus-visible {
+  border-color: var(--color-gold-primary);
+}
+
+.collab-dialog__note {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.collab-dialog__iframe {
+  display: block;
+  width: 100%;
+  height: min(68vh, 44rem);
+  border: 0;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-background-secondary);
+}
+
+.collab-dialog__link {
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+}
 .about-cta {
   padding: var(--spacing-xl) 0 var(--spacing-2xl);
 }
@@ -3432,6 +3594,45 @@ select:focus {
   }
 }
 
+/* Shooting-star trail behind the mouse pointer (js/cursor-trail.js). Decorative only. */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-index-tooltip);
+}
+
+.cursor-trail__star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--trail-size, 0.75rem);
+  height: var(--trail-size, 0.75rem);
+  margin: calc(var(--trail-size, 0.75rem) / -2) 0 0 calc(var(--trail-size, 0.75rem) / -2);
+  background-color: var(--color-gold-primary);
+  -webkit-mask: url('/assets/images/trail-star.svg') center / contain no-repeat;
+  mask: url('/assets/images/trail-star.svg') center / contain no-repeat;
+  opacity: 0;
+  animation: cursor-trail-shoot var(--transition-speed-slow) var(--transition-easing-smooth) forwards;
+}
+
+@keyframes cursor-trail-shoot {
+  0% {
+    opacity: 0.9;
+    transform: translate(var(--trail-x), var(--trail-y)) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--trail-x) + var(--trail-dx)), calc(var(--trail-y) + var(--trail-dy))) scale(0.2) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail {
+    display: none;
+  }
+}
 /* ===== Extras: back-to-top, view transitions, share/genre pills, mobile carousel ===== */
 /* Back to top */
 .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--color-gold-primary); color: var(--color-black-primary); border: none; border-radius: 50%; font-size: 1.4rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: var(--z-index-sticky); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; }
